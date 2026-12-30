@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เมืองบริหารแบบโซโล่</title>
+<meta name="description" content="แตะบ้านแต่ละหลังเพื่อเปิดหลังคาดูข้างใน เปิดเสียงฟังชาวเมืองคุยกัน แล้วเดินเล่นในเมืองของนุ้ยได้เลย">
+<meta property="og:title" content="เมืองบริหารแบบโซโล่">
+<meta property="og:description" content="แตะบ้านแต่ละหลังเพื่อเปิดหลังคาดูข้างใน เปิดเสียงฟังชาวเมืองคุยกัน แล้วเดินเล่นในเมืองของนุ้ยได้เลย">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#12331f;--grass:#7cc760;--deep:#17472c;--sun:#ffd738;--coral:#e2543c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:16px/1.6 Anuphan,"Leelawadee UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.15;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.2;font-weight:700}
+h3{font-size:19px;line-height:1.35}
+#stage{position:relative;height:clamp(460px,76vh,860px);background:var(--grass);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#head{position:absolute;left:0;top:0;pointer-events:none;background:var(--deep);color:#fff;padding:14px 24px 16px max(4vw,16px);border-radius:0 0 18px 0;max-width:88vw}
+#head h1{font-size:clamp(25px,3vw,36px)}
+#zoom{position:absolute;right:16px;bottom:16px;display:grid;gap:8px}
+button,select,input[type=text]{font:600 16px/1.2 Anuphan,"Leelawadee UI",sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--deep);background:#fff;color:var(--ink);padding:8px 14px}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--sun)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+#zoom button{width:46px;padding:0;font-size:24px}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.in{max-width:1180px;margin:auto}
+#bar{background:var(--deep);color:#fff;padding-block:14px}
+#bar .in{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.seg{display:flex;gap:6px}
+#bar label{display:flex;align-items:center;gap:10px}
+#bar input{accent-color:var(--sun);width:130px;height:44px}
+#film{margin-left:auto;background:var(--coral);border-color:var(--coral);color:#fff}
+#room{background:var(--sun)}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px}
+.scroll button{flex:none}
+.scroll button[aria-pressed=true]{background:var(--deep);color:#fff}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 56px;margin-top:20px}
+.two p{font-size:17px;max-width:60ch;margin-top:8px}
+.two a{display:inline-block;margin-top:12px;color:var(--ink);font-weight:700;padding-block:8px}
+.form{display:grid;gap:12px;align-content:start}
+.form label{display:grid;gap:4px;font-weight:600}
+.form input,.form select{width:100%}
+#hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:8px 18px;border-radius:10px;display:none;white-space:nowrap}
+.filming{overflow:hidden}
+.filming #stage{position:fixed;inset:0;height:100%;z-index:9}
+.filming #head,.filming #zoom{display:none}
+.filming.tip #hint{display:block}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" role="img" aria-label="เมืองจำลองมีอาคาร 9 หลัง สถานปฏิบัติธรรมสไตล์จีน และตัวละครเดินไปมา"></canvas>
+  <div id="head"><h1>เมืองบริหารแบบโซโล่</h1><p>ธุรกิจคนเดียว ไม่ต้องเหนื่อยคนเดียว</p></div>
+  <div id="zoom"><button id="zin" aria-label="ซูมเข้า">+</button><button id="zout" aria-label="ซูมออก">−</button></div>
+  <div id="hint">แตะหน้าจอเพื่อออก</div>
+</div>
+
+<div id="bar" class="band"><div class="in">
+  <button id="play" aria-pressed="false">หยุดเดิน</button>
+  <div class="seg" id="sky"><button data-s="0">กลางวัน</button><button data-s="1">เย็น</button><button data-s="2">กลางคืน</button></div>
+  <button id="roof" aria-pressed="false">เปิดหลังคาทั้งเมือง</button>
+  <button id="mus" aria-pressed="false">เปิดดนตรี</button>
+  <button id="snd" aria-pressed="false">เปิดเสียงพูด</button>
+  <button id="follow" aria-pressed="false">ตามดูนุ้ย</button>
+  <label for="num">ชาวเมือง <input id="num" type="range" min="0" max="40" value="18"> <span id="numv">18</span> คน</label>
+  <button id="film">โหมดถ่ายคลิป</button>
+</div></div>
+
+<section id="room" class="band"><div class="in">
+  <div class="scroll" id="tabs"></div>
+  <div class="two">
+    <div><h2 id="rname"></h2><p id="rtext"></p><a id="rlink" href="#"></a></div>
+    <div class="form">
+      <label for="nm">เปลี่ยนชื่ออาคารนี้<input id="nm" type="text" maxlength="24" autocomplete="off"></label>
+      <label for="sw" id="swl">สลับที่กับ<select id="sw"></select></label>
+      <button id="reset">คืนผังเดิม</button>
+      <span>ชื่อและตำแหน่งที่แก้จะจำไว้ในเบราว์เซอร์เครื่องนี้</span>
+    </div>
+  </div>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i), cv=$('c'), g=cv.getContext('2d'), R=Math.random, pick=a=>a[R()*a.length|0];
+const YT='https://www.youtube.com/@Nuisolopreneur';
+// ---------- ห้อง : แก้ชื่อ คำอธิบาย สี และของในห้องได้ตรงนี้ ----------
+// กล่อง = [x, y, กว้าง, ลึก, สูง, สี, ความสูงจากพื้น]  (ห้องหนึ่งกว้าง 6 x 6)
+const books=(x,y,z)=>['#e2543c','#ffd738','#3f8fd2','#fff','#7a4fb0','#f08a2c'].map((c,i)=>[x+.12+i*.27,y+.12,.2,.3,.42,c,z]);
+const shelf=(x,y)=>[[x,y,1.8,.5,1.7,'#8a5a34'],[x+.08,y+.5,1.64,.02,.5,'#5d3a1f',.15],[x+.08,y+.5,1.64,.02,.5,'#5d3a1f',.95],...books(x,y+.36,.15),...books(x,y+.36,.95)];
+const desk=(x,y,c='#a86d3d',s='#6fd3ff')=>[[x,y,1.8,.9,.65,c],[x+.45,y+.2,.9,.08,.6,'#26303d',.72],[x+.5,y+.28,.8,.02,.48,s,.78],[x+.55,y+.5,.7,.25,.05,'#e9edf2',.65]];
+const plant=(x,y)=>({x,y,f:'plant'}), tree=(x,y,s=1)=>({x,y,f:'tree',s});
+const K={
+ temple:{n:'สถานปฏิบัติธรรม',t:'ที่ปฏิบัติงานธรรมกิจและงานสังคมสงเคราะห์ มีลานหินหน้าอาคาร กระถางธูป เบาะนั่ง และโต๊ะเตรียมของช่วยเหลือผู้อื่น ก่อนเข้าทุกคนเปลี่ยนเป็นชุดขาว-น้ำเงิน'},
+ seminar:{n:'ศูนย์สัมมนา',fl:'#7f9fd8',wl:'#e9eefb',rf:'#2f5fb8',h:2.6,t:'ที่เติมความรู้ เข้าสัมมนาได้ทั้งแบบออนไลน์และไปนั่งฟังในงานจริง มีเวที จอใหญ่ และโต๊ะเรียนออนไลน์',o:[
+  [[1.2,.5,4,1,.2,'#8a5a34'],[1.5,.5,3,.05,1.25,'#fff',.55],[1.7,.56,1.1,.02,.55,'#3f8fd2',.95],[3.1,.56,1.1,.02,.14,'#e2543c',1.35],[3.1,.56,.8,.02,.14,'#ffd738',1.05],[4.6,1,.4,.35,.75,'#c98d56',.2]],
+  [[.5,1.9,.8,1.1,.6,'#a86d3d'],[.6,2,.08,.8,.5,'#26303d',.65],[.69,2.05,.02,.7,.4,'#7ee08a',.7]],
+  ...[2.1,3].flatMap(y=>[1.9,2.9,3.9].map(x=>[[x,y,.6,.5,.35,'#e2543c'],[x,y+.4,.6,.12,.6,'#c9422c']]))],
+  top(X,Y,z){hip(X,Y,z,1.5,this.rf);for(const x of[.5,1.7,4,5.2])box(X+x,Y+5.72,.26,.26,z,'#fff');box(X+.3,Y+5.68,5.4,.4,.22,'#fff',z-.1)}},
+ dhamma:{n:'ลานธรรม',fl:'#79b85c',wl:'#4f8f47',g:1,gh:.35,quiet:1,sp:[[2.1,5.25],[3.9,5.25]],t:'ลานสงบใต้ร่มไม้ หน้าสถานปฏิบัติธรรม มีทางเดินหินให้เดินช้าๆ รอบลาน และเบาะนั่งสมาธิตรงกลาง สูดกลิ่นแมกไม้ ฟังเสียงใบไม้ แล้วค่อยกลับไปทำงาน',o:[
+  {x:0,y:.05,f:'ring'},{x:5.1,y:.95,f:'pond',s:.52},tree(.75,.8,1.9),tree(2.3,.55,1.25),tree(3.6,.5,1.45),tree(.55,2.4,1.3),tree(.6,4.1,1.05),tree(5.4,2.6,1.1),{x:.9,y:5.2,f:'bush'},{x:5.2,y:5.2,f:'bush'},{x:3,y:5.6,f:'scent'}],
+  cast(X,Y){const L=[];['#fff','#f3e3c3','#fff','#d9e6f7'].forEach((c,i)=>{const u=i*1.571+.785;L.push({x:X+2.95+Math.cos(u)*.85,y:Y+3.1+Math.sin(u)*.85,c,h:HR[i],k:SK[i%3],long:i%2==0,sit:1,zen:1})});
+   for(let i=0;i<3;i++){const u=T*.13+i*2.094,x=-Math.sin(u),y=Math.cos(u);L.push({x:X+2.95+Math.cos(u)*2.02,y:Y+3.1+Math.sin(u)*2.02,c:['#fff','#e9d8f5','#f3e3c3'][i],h:HR[3-i],k:SK[i],long:i!=1,zen:1,mv:1,ph:T*2.6+i,f:x-y>0?1:-1,up:x+y<0})}return L}},
+ open:{n:'ครัวเปิดวีแกน',fl:'#e9a878',wl:'#a86d3d',g:1,gh:.3,lit:1,sp:[[2.2,5],[2.9,5.15],[3.6,5.05]],t:'ครัวเปิดหน้าครัววีแกน มีทีมงาน 2 คนทำเมนูตัวอย่างจากพืชให้เห็นทุกขั้นตอน ใครเดินผ่านก็แวะมากินและคุยกันได้ว่าผัก ถั่ว เห็ด ทำอะไรอร่อยได้บ้าง',l:['ดูคลิปในช่อง',YT],o:[
+  [[.7,.5,4.6,.12,1.35,'#4d9a45'],[1.1,.63,.5,.02,.5,'#fff',.7],[1.9,.63,.5,.02,.5,'#ffd738',.7],[2.7,.63,.5,.02,.5,'#e2543c',.7],[3.5,.63,.5,.02,.5,'#fff',.7],[4.3,.63,.5,.02,.5,'#f08a2c',.7]],
+  ...[.9,2.3,3.7].map((x,i)=>[[x,1.75,1.4,.75,.62,'#fff'],[x,1.72,1.4,.8,.07,'#8a5a34',.62],...[[[x+.2,1.9,.4,.4,.15,'#46a04a',.69],[x+.75,1.95,.4,.35,.13,'#e2543c',.69]],[[x+.15,1.9,.5,.35,.05,'#e0b27a',.69],[x+.25,1.98,.25,.2,.12,'#f08a2c',.74],[x+.85,1.95,.35,.35,.16,'#7a4fb0',.69]],[[x+.8,1.95,.4,.35,.14,'#ffd738',.69]]][i]]),
+  {x:4.25,y:2.35,f:'wok'},...[[1.2,3.9],[4.5,3.9]].map(([x,y])=>[[x-.12,y-.12,.24,.24,.45,'#8a5a34'],[x-.5,y-.5,1,1,.08,'#fff3dc',.45],[x-.3,y-.3,.3,.3,.1,'#46a04a',.53],[x+.08,y+.05,.3,.3,.1,'#e2543c',.53]]),plant(.7,5.1),plant(5.3,5.1),{x:3,y:5.7,f:'bulbs'}],
+  cast(X,Y){const e=(x,y,c,i,f)=>({x:X+x,y:Y+y,c,h:HR[i%4],k:SK[i%3],long:i%2==0,f,eat:1,ph:T*2+i});return[
+   {x:X+2.5,y:Y+1.25,c:'#fff',h:HR[1],k:SK[0],chef:1,mv:1,ph:T*7,f:-1,bob:1},{x:X+4.1,y:Y+1.25,c:'#fff',h:HR[0],k:SK[1],long:1,chef:1,mv:1,ph:T*5,f:1,bob:1},
+   e(1.1,3.1,'#3f8fd2',0,1),e(.45,3.8,'#d873a8',1,1),e(4.6,3.1,'#ffd738',2,-1),e(5.25,3.75,'#2fa39a',3,-1)]},
+  talk:[[1.1,3.1,'อร่อยมาก ไม่คิดว่าเป็นผักล้วน','f'],[4.1,1.25,'เต้าหู้ผัดเห็ดมาแล้วค่ะ','f'],[4.6,3.1,'ถั่วกับเห็ดอร่อยขนาดนี้เลย','f'],[.45,3.8,'หวานผักธรรมชาติ ขอสูตรหน่อย','m'],[2.5,1.25,'จานนี้ทำจากพืชทั้งจานครับ','m'],[5.25,3.75,'พรุ่งนี้พาแม่มากินด้วย','m']]},
+ studio:{n:'สตูดิโอ YouTube',fl:'#6d7fc0',wl:'#8fa2e0',h:2.4,t:'ทำทั้งคลิปยาวและคลิปสั้น เล่าเรื่องแบ่งปัน และถ่ายคลิปจัดเมนูทำอาหาร มีฉากคุยหน้ากล้องกับโต๊ะสาธิตอาหารอยู่ในที่เดียว',l:['เปิดช่อง YouTube',YT],o:[
+  [[.9,.5,2.6,.08,1.6,'#ffd738',0]],[[.9,.6,2.6,1.5,.05,'#ffe27a']],[[1.8,1.1,.8,.7,.5,'#e2543c'],[1.8,1.1,.8,.15,.6,'#c9422c',.5]],
+  [[4,.7,1.5,.8,.65,'#fff'],[4.2,.85,.4,.4,.2,'#3f9a48',.65],[4.8,.9,.4,.35,.18,'#f08a2c',.65]],{x:2.4,y:3,f:'cam'},{x:.9,y:2.6,f:'light'},{x:4.4,y:2.7,f:'light'}],
+  top(X,Y,z){flat(X,Y,z,'#3a4a86');z+=.2;box(X+1.2,Y+3.1,.15,.15,.5,'#26303d',z);box(X+4.5,Y+3.1,.15,.15,.5,'#26303d',z);box(X+.9,Y+3.1,4.1,.25,2.1,'#e5281e',z+.4);poly('#fff',P(X+2.4,Y+3.36,z+.8),P(X+2.4,Y+3.36,z+2.1),P(X+3.7,Y+3.36,z+1.45))}},
+ home:{n:'บ้านนุ้ย ดูแลกาย-ใจ',fl:'#dba566',wl:'#ffe6b8',rf:'#dd5a3f',h:2,t:'บ้านกลางเมือง ที่ดูแลทั้งร่างกาย จิตใจ และงานบ้าน มีเสื่อยืดเหยียด เครื่องซักผ้า ไม้กวาด และมุมนั่งพัก',l:['รู้จักช่องนี้',YT],o:[
+  [[.6,.5,.9,.8,.95,'#fff'],[.8,1.3,.5,.03,.5,'#6fb7e0',.2],[1.6,.5,.9,.8,.95,'#eef2f5'],[1.75,.6,.6,.5,.28,'#f39ac0',.95]],shelf(2.9,.5),{x:5.1,y:.8,f:'broom'},
+  [[.7,2.3,1.7,.8,.05,'#7a4fb0'],[.75,2.4,.3,.6,.16,'#c6a8ec',.05]],[[4.4,2,.9,1.7,.42,'#3f8fd2'],[5.1,2,.25,1.7,.8,'#2f6fa8'],[4.5,2.1,.55,.5,.12,'#ffd738',.42]],[[3,1.9,1,1.2,.04,'#fff6dc']],plant(5.2,4.2)],
+  top(X,Y,z){hip(X,Y,z,1.7,this.rf);box(X+4.3,Y+3.2,.55,.55,1.3,'#fff3dc',z+.6);box(X+4.2,Y+3.1,.75,.75,.15,'#8a5a34',z+1.9)}},
+ shop:{n:'ร้านอีบุ๊ก',fl:'#f3cf63',wl:'#ffb3a1',h:2.2,t:'อีบุ๊กทำสติ๊กเกอร์ไลน์ และ Claude Design 101 สำหรับคนที่อยากลงมือทำสินค้าชิ้นแรก',l:['ดูอีบุ๊ก','https://nuijanya.github.io/claude/'],o:[
+  shelf(.6,.5),[[2.8,.47,2.4,.05,1.2,'#fff',.4],[3,.53,.5,.03,.45,'#7cc760',.95],[3.75,.53,.5,.03,.45,'#e2543c',.95],[4.5,.53,.5,.03,.45,'#3f8fd2',.95],[3.35,.53,.5,.03,.4,'#ffd738',.48],[4.1,.53,.5,.03,.4,'#7a4fb0',.48]],[[1.4,2.2,3,.7,.75,'#fff'],[1.4,2.9,3,.03,.2,'#e2543c',.5],[1.7,2.35,.6,.4,.35,'#26303d',.75],[3.2,2.35,.5,.35,.2,'#3f8fd2',.75]],plant(5.2,3.1)],
+  top(X,Y,z){flat(X,Y,z,'#e2543c');for(let i=0;i<9;i++)poly(i%2?'#fff':'#e2543c',P(X+.3+i*.6,Y+5.7,z-.3),P(X+.9+i*.6,Y+5.7,z-.3),P(X+.9+i*.6,Y+6.3,z-.8),P(X+.3+i*.6,Y+6.3,z-.8));z+=.2;[['#3f8fd2',0],['#ffd738',.4],['#7cc760',.8]].forEach(([c,q],i)=>box(X+1.7+i*.15,Y+2.2,2.4-i*.2,1.7,.4,c,z+q))}},
+ estate:{n:'ตึกอสังหาฯ ปล่อยเช่า',fl:'#d9c6a5',wl:'#f4f1e8',h:5.6,t:'งานอสังหาริมทรัพย์ เป็นเอเจนต์ดูแลบ้านและคอนโด พาชมห้อง ปล่อยเช่า และทำสัญญา ข้างในมีโมเดลตึกกับโต๊ะคุยงาน',o:[
+  desk(.7,.7),[[1.2,1.8,.7,.6,.45,'#e2543c']],[[2.9,1,2.4,1.2,.5,'#fff'],[3.05,1.2,.5,.5,1.1,'#3f8fd2',.5],[3.8,1.15,.5,.5,1.6,'#f08a2c',.5],[4.6,1.3,.5,.5,.8,'#7cc760',.5]],[[.7,2.6,1.7,.7,.42,'#2fa39a']],plant(5.2,3.1)],
+  top(X,Y,z){for(let q=1.45;q<z-.3;q+=1.4){box(X+.3,Y+5.7,2,.4,.12,'#e2a03c',q);box(X+3.7,Y+5.7,2,.4,.12,'#e2a03c',q)}flat(X,Y,z,'#e2a03c');box(X+1,Y+1,1.6,1.4,.7,'#d7dde6',z+.2);const[a,b]=P(X+3.4,Y+3.4,z+1.1);g.fillStyle='#26303d';g.fillRect(a-22,b,3,20);g.fillRect(a+19,b,3,20);tag('ให้เช่า',a,b,'#ffd738','#12331f',17)}},
+ kitchen:{n:'ครัววีแกน Whole Food',fl:'#e6efdc',wl:'#b9e2a6',h:2.1,t:'ทำอาหารวีแกนแบบ Plant-based และ Whole Food จากผัก ถั่ว ธัญพืช และผลไม้ บนดาดฟ้ามีแปลงผักไว้เก็บสด',l:['ดูคลิปในช่อง',YT],o:[
+  [[.6,.5,3.4,.8,.75,'#fff'],[.6,.5,3.4,.85,.08,'#8a5a34',.75],[1,.7,.7,.45,.06,'#26303d',.83],[1.1,.72,.5,.4,.25,'#e2543c',.88],[2.5,.65,.4,.4,.2,'#3f9a48',.83],[3,.7,.35,.35,.18,'#f08a2c',.83]],[[4.3,.5,1,.9,1.7,'#dfe8ee'],[4.4,1.4,.06,.05,.7,'#7d8b98',.6]],
+  [[1.8,2.2,2,1.1,.55,'#c98d56'],[2.1,2.4,.6,.5,.06,'#fff',.55],[2.2,2.5,.4,.3,.14,'#3f9a48',.6],[3,2.6,.5,.4,.16,'#e2543c',.55]],[[.5,2,.7,.7,.4,'#a86d3d'],[.6,2.1,.5,.5,.15,'#f08a2c',.4]],[[.5,2.9,.7,.7,.4,'#a86d3d'],[.6,3,.5,.5,.18,'#46a04a',.4]],[[4.5,2.2,.8,.7,.4,'#a86d3d'],[4.6,2.3,.6,.5,.18,'#7a4fb0',.4]]],
+  top(X,Y,z){flat(X,Y,z,'#4d9a45');z+=.2;for(const y of[.9,2.4,3.9]){box(X+.8,Y+y,3.4,.9,.25,'#8a5a34',z);for(let i=0;i<5;i++){const[a,b]=P(X+1.2+i*.65,Y+y+.45,z+.3);ell(['#46a04a','#6cc05a','#2f7d3b'][i%3],a,b-3,8,7);ell(['#e2543c','#f08a2c','#ffd738'][(y*2|0)%3],a+2,b-5,2.6,2.6)}}box(X+4.6,Y+1,.6,.6,1.2,'#fff',z);smoke(...P(X+4.9,Y+1.3,z+1.3))}},
+ garden:{n:'สวนใจนิ่ง Sound Bath',fl:'#5aa94a',wl:'#3d8a3a',g:1,quiet:1,lit:1,sp:[[2.2,5.15],[3.8,5.15]],t:'นอนฟังเสียงขันคริสตัลและฆ้องกันทั้งครอบครัว ใส่ผ้าปิดตา ห่มผ้าพาดเฉพาะช่วงเอวเพื่อกันลม ตามแนวคิดของการเก็บพลังงานไว้กับตัว',o:[
+  {x:0,y:.06,f:'waves'},{x:.75,y:1.35,f:'gong'},tree(1.9,.5,1),tree(5.4,.6,1.15),tree(.6,4.9,.85),{x:5.35,y:5.1,f:'bush'},
+  ...[[1.75,'#ffd9ec'],[2.3,'#dff3ff'],[2.95,'#fff3c4'],[3.5,'#e6dcff']].map(([y,c],i)=>({x:1.75-(i%3?0:.15),y,f:'bowl',c,s:[.85,1.1,1,.8][i]})),
+  ...[['#e9a13b','#3f8fd2','#17130f',1,0],['#c6a8ec','#fff','#3b2a1f',1,1],['#7fd0c0','#ffd738','#17130f',.78,0],['#f39ac0','#e2543c','#3b2a1f',.68,1]].map(([mat,c,h,s,long],i)=>({x:2.75,y:.95+i*.98,f:'lie',mat,c,h,s,long,i,dx:1}))],
+  cast:(X,Y)=>[{x:X+.95,y:Y+2.65,c:'#fff',h:HR[0],k:SK[0],long:1,sit:1,zen:1,mal:1,f:1}]}
+};
+const BASE=['seminar','dhamma','shop','studio','home','kitchen','estate','garden','open'];
+const TX=8,TY=-12; // มุมของสถานปฏิบัติธรรม พื้นที่ 10 x 10 อยู่นอกผังเมือง
+// นุ้ยเดินวนไปแต่ละที่ตามลำดับนี้ พร้อมคำพูดเมื่อไปถึง
+const DAY=[['temple','มาช่วยงานธรรมกิจค่ะ'],['seminar','วันนี้มาเก็บความรู้ใหม่'],['kitchen','วันนี้ทำเมนู Whole Food'],['open','มาชิมกันค่ะ จานนี้จากพืชล้วนๆ เลย'],['dhamma','เดินช้าๆ หายใจลึกๆ'],['estate','นัดลูกค้าดูห้องเช่าค่ะ'],['studio','เล่าเรื่องแบ่งปันลงช่องค่ะ'],['home','กวาดบ้าน แล้วยืดตัวสักหน่อย']];
+// ---------- ตัวละคร ----------
+const TEAM=[
+ {n:'นุ้ย',c:'#8db2f0',h:'#17130f',nui:1,s:['ไม่ต้องเหนื่อยคนเดียวค่ะ','ทำทีละอย่าง ใจนิ่งๆ']},
+ {n:'CEO',c:'#17472c',h:'#3b2a1f',s:['เช็กตารางลงคลิปแล้ว','วันนี้ทำทีละเรื่องพอ']},
+ {n:'ตัดต่อ',c:'#7a4fb0',h:'#5d3a1f',s:['ตัดช่วงเงียบออกก่อน','ซับไทยเสร็จแล้ว']},
+ {n:'การตลาด',c:'#e2543c',h:'#17130f',long:1,s:['ปกนี้น่าคลิกไหม','ลงคลิปตอนเที่ยงนะ']},
+ {n:'บัญชี',c:'#f08a2c',h:'#26303d',s:['จดรายรับรายจ่ายครบแล้ว','ใบเสร็จอยู่ไหนนะ']},
+ {n:'ทนาย',c:'#2f3b52',h:'#6b4a2f',s:['อ่านสัญญาก่อนเซ็นนะ']},
+ {n:'คาปิ',capy:1,s:['ขอนอนก่อนนะ','ไม่ต้องรีบ']}];
+const SAY=['อยากเริ่มธุรกิจคนเดียวบ้าง','ลานธรรมไปทางไหนคะ','ไปช่วยงานที่สถานปฏิบัติธรรมกัน','เมืองนี้น่าอยู่จัง','หิวแล้ว ไปครัวกัน'];
+const YUM=['อร่อย กินแล้วอยากทำเองเลย','ผักล้วนแต่อิ่มจริง','ขออีกจานได้ไหมคะ','เห็ดย่างหอมมาก'];
+const SH=['#e2543c','#ffd738','#3f8fd2','#fff','#f08a2c','#d873a8','#7a4fb0','#2fa39a'],HR=['#17130f','#3b2a1f','#6b4a2f','#26303d'],SK=['#f6d3b3','#edc19d','#d9a27a'];
+
+let names={},lay=[...BASE],sel='home',all=false,at='',trail=false,sky=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,T=0;
+try{const s=JSON.parse(localStorage.getItem('soloCity')||'{}');names=s.names||{};if(s.lay&&[...s.lay].sort().join()===[...BASE].sort().join())lay=s.lay}catch(e){}
+const save=()=>{try{localStorage.setItem('soloCity',JSON.stringify({names,lay}))}catch(e){}};
+const nm=k=>names[k]||K[k].n, isOpen=k=>K[k].g||all||k==sel||k==at, lot=i=>[2+i%3*8,2+(i/3|0)*8];
+
+// ---------- วาดกล่องสามมิติ ----------
+const P=(x,y,z=0)=>[(x-y)*24,(x+y)*12-z*24], memo={};
+const sh=(c,f)=>memo[c+f]||=(()=>{if(c.length<5)c='#'+[...c.slice(1)].map(a=>a+a).join('');return'rgb('+[1,3,5].map(i=>Math.min(255,parseInt(c.substr(i,2),16)*f|0))+')'})();
+const poly=(c,...p)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fill()};
+const box=(x,y,w,d,h,c,z=0)=>{const t=z+h;
+ poly(sh(c,.86),P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,t),P(x,y+d,t));
+ poly(sh(c,.7),P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,t),P(x+w,y,t));
+ poly(sh(c,1),P(x,y,t),P(x+w,y,t),P(x+w,y+d,t),P(x,y+d,t))};
+const ell=(c,x,y,a,b)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()};
+const F={
+ tree(x,y,o){const[a,b]=P(x,y),s=o.s||1;ell('rgba(18,51,31,.22)',a+6,b+2,20*s,8*s);g.fillStyle='#8a5a34';g.fillRect(a-3*s,b-22*s,6*s,23*s);
+  ell('#2f7d3b',a,b-34*s,20*s,18*s);ell('#46a04a',a-4*s,b-40*s,16*s,14*s);ell('#6cc05a',a-7*s,b-46*s,8*s,6*s)},
+ plant(x,y){box(x-.2,y-.2,.4,.4,.4,'#e2543c');const[a,b]=P(x,y,.5);ell('#2f7d3b',a+5,b-7,6,10);ell('#46a04a',a-5,b-7,6,10);ell('#6cc05a',a,b-12,5,11)},
+ cam(x,y){const[a,b]=P(x,y);g.strokeStyle='#26303d';g.lineWidth=2.5;g.beginPath();for(const d of[-9,0,9]){g.moveTo(a,b-24);g.lineTo(a+d,b+(d?0:4))}g.stroke();box(x-.25,y-.3,.5,.55,.42,'#26303d',1);ell('#6fd3ff',a+5,b-39,4,5)},
+ light(x,y){const[a,b]=P(x,y);g.strokeStyle='#26303d';g.lineWidth=2.5;g.beginPath();g.moveTo(a,b);g.lineTo(a,b-40);g.moveTo(a-7,b+2);g.lineTo(a+7,b+2);g.stroke();box(x-.4,y-.1,.8,.2,.7,'#fffbe6',1.5)},
+ screen(x,y){const h=T*8%360|0;poly(`hsl(${h} 60% 62%)`,P(x,y,.4),P(x+3.7,y,.4),P(x+3.7,y,1.62),P(x,y,1.62));poly('#fff',P(x+1.5,y,.7),P(x+1.5,y,1.35),P(x+2.3,y,1.02))},
+ pond(x,y,o){let[a,b]=P(x,y);if(o?.s){g.save();g.translate(a,b);g.scale(o.s,o.s);a=b=0}ell('#d9d2bd',a,b,46,24);ell('#3f9fd0',a,b,40,20);ell('#7fc9e8',a-10,b-5,16,6);ell('#46a04a',a+14,b+6,7,3.5);ell('#f39ac0',a+14,b+3,3,3);if(o?.s)g.restore()},
+ lamp(x,y){const[a,b]=P(x,y);g.fillStyle='#26303d';g.fillRect(a-1.5,b-44,3,45);ell('#fff3b0',a,b-46,5,6)}};
+
+F.broom=(x,y)=>{const[a,b]=P(x,y);g.strokeStyle='#8a5a34';g.lineWidth=2.5;g.beginPath();g.moveTo(a+5,b-38);g.lineTo(a,b-10);g.stroke();poly('#f0b83a',[a-3,b-11],[a+3,b-10],[a+5,b+2],[a-7,b+1])};
+F.bush=(x,y)=>{const[a,b]=P(x,y);ell('rgba(18,51,31,.2)',a+3,b+1,13,5);ell('#2f7d3b',a+5,b-6,9,8);ell('#46a04a',a-4,b-7,10,9);for(const[d,e]of[[-8,-9],[-1,-12],[5,-8],[-3,-4]])ell('#fff',a+d,b+e,1.8,1.8)};
+F.ring=(x,y)=>{const[a,b]=P(x+2.95,y+3.05),q=33.94;g.strokeStyle='#e6dfcd';g.lineWidth=15;g.beginPath();g.ellipse(a,b,2.02*q,1.01*q,0,0,7);g.stroke();
+ for(let i=0;i<26;i++){const u=i*.2417;ell(i%2?'#c9c0aa':'#f6f1e4',a+Math.cos(u)*2.02*q,b+Math.sin(u)*1.01*q,5.6,2.9)}
+ poly('#e6dfcd',P(x+2.5,y+5),P(x+3.5,y+5),P(x+3.5,y+5.95),P(x+2.5,y+5.95));ell('#a86d3d',a,b+2,1.42*q,.71*q);ell('#d39a62',a,b,1.42*q,.71*q);ell('#dfae7a',a,b,1.1*q,.55*q);
+ for(let i=0;i<4;i++){const u=i*1.571+.785,[c,d]=P(x+2.95+Math.cos(u)*.85,y+3.1+Math.sin(u)*.85);ell('#b3261e',c,d+2,13,6.5);ell('#d8473a',c,d,13,6.5)}};
+F.scent=(x,y)=>{const[a,b]=P(x-.05,y-2.6);g.lineCap='round';for(let i=0;i<5;i++){const u=(T*.09+i*.2)%1,x0=a-72+i*36,y0=b-26-u*46;g.globalAlpha=Math.sin(u*3.14)*.6;g.strokeStyle='#f4ffe6';g.lineWidth=2.2;g.beginPath();g.moveTo(x0-13,y0);g.bezierCurveTo(x0-5,y0-8,x0+3,y0+8,x0+13,y0-1);g.stroke()}
+ for(let i=0;i<9;i++){const u=(T*.11+i*.111)%1;g.globalAlpha=Math.min(1,(1-u)*3);ell(i%3?'#c8e06a':'#ffc7d9',a-88+i*22+Math.sin(u*9+i)*9,b-78+u*88,2.6,1.6)}g.globalAlpha=1};
+F.wok=(x,y)=>{const[a,b]=P(x,y,.72),t=Math.sin(T*5)*2;for(const d of[-6,0,6])ell(d?'#ff8a2b':'#ffd738',a+d,b-1,3,3+Math.abs(t));ell('#26303d',a,b-7,14,7);ell('#46a04a',a-3,b-9-Math.max(0,t),6,3);ell('#f08a2c',a+5,b-9-Math.max(0,-t),3,2.4);g.strokeStyle='#26303d';g.lineWidth=3;g.beginPath();g.moveTo(a+13,b-8);g.lineTo(a+23,b-13);g.stroke();smoke(a,b-14)};
+F.bulbs=(x,y)=>{for(const o of[.45,5.55]){const[a,b]=P(x-3+o,y);g.fillStyle='#5d3a1f';g.fillRect(a-1.5,b-50,3,50)}const p=P(x-2.55,y,2.05),q=P(x+2.55,y,2.05),m=[(p[0]+q[0])/2,(p[1]+q[1])/2+22];g.strokeStyle='#26303d';g.lineWidth=1.2;g.beginPath();g.moveTo(...p);g.quadraticCurveTo(...m,...q);g.stroke();for(let i=1;i<9;i++){const u=i/9,z=k=>(1-u)*(1-u)*p[k]+2*u*(1-u)*m[k]+u*u*q[k];ell(['#ffd738','#fff','#ff8a6b'][i%3],z(0),z(1)+3,3,3.4)}};
+F.gong=(x,y)=>{const[a,b]=P(x,y);g.strokeStyle='#6b3d1f';g.lineWidth=3.5;g.lineCap='round';g.beginPath();g.moveTo(a-17,b-3);g.lineTo(a-17,b-46);g.lineTo(a+17,b-38);g.lineTo(a+17,b+6);g.stroke();const w=Math.sin(T*1.5)*.8;ell('#a8762a',a+1+w,b-20,13,14.5);ell('#e9b440',a+w,b-20,12.4,14);ell('#ffd978',a+w,b-20,5,5.8)};
+F.bowl=(x,y,o)=>{const[a,b]=P(x,y),s=o.s*10;ell('rgba(18,51,31,.22)',a+2,b+1,s,s*.5);g.fillStyle=sh(o.c,.86);g.beginPath();g.moveTo(a-s,b-s*.9);g.quadraticCurveTo(a-s*.9,b+s*.35,a,b+s*.35);g.quadraticCurveTo(a+s*.9,b+s*.35,a+s,b-s*.9);g.fill();ell('#fff',a,b-s*.9,s,s*.46);ell(sh(o.c,.93),a,b-s*.86,s*.82,s*.34)};
+F.waves=(x,y)=>{const[a,b]=P(x+1.75,y+2.6,.15);g.lineWidth=2;for(let i=0;i<5;i++){const u=(T*.13+i/5)%1;g.strokeStyle=`rgba(255,250,205,${(1-u)*.75})`;g.beginPath();g.ellipse(a,b,12+u*112,6+u*56,0,0,7);g.stroke()}};
+// คนนอนหงาย ปิดตา ห่มผ้าพาดเฉพาะเอว
+F.lie=(x,y,o)=>{box(x-.4,y-.42,.4+1.85*o.s+.2,.84,.1,o.mat);const[a,b]=P(x,y,.2),br=Math.sin(T*1.3+o.i)*.5;g.save();g.translate(a,b);g.rotate(.4636);g.scale(o.s,o.s);
+ rr(-15,-8,12,16,4,'#fff');if(o.long)rr(-12,-10,15,20,8,o.h);
+ rr(25,-6,21,5,2.4,'#6d7590');rr(25,1,21,5,2.4,'#6d7590');ell('#f6d3b3',47,-3.5,3,2.6);ell('#f6d3b3',47,3.5,3,2.6);
+ rr(9,-10,18,4,2,'#f6d3b3');rr(9,6,18,4,2,'#f6d3b3');rr(7,-7.5-br*.4,21,15+br*.8,5,o.c);
+ ell(o.h,-1.5,0,9.6,9.2);ell('#f6d3b3',1,0,8,8);rr(-3,-8,5.6,16,2.4,'#4b3a86');g.strokeStyle='#b5523a';g.lineWidth=1.2;g.beginPath();g.arc(4.4,0,2,-1.1,1.1);g.stroke();
+ rr(18.5,-11.5-br,10.5,23+br*2,2.5,'#fff6e0');g.fillStyle='#e2843c';g.fillRect(20.7,-11.5-br,1.6,23+br*2);g.fillRect(25,-11.5-br,1.6,23+br*2);g.restore()};
+F.bamboo=(x,y)=>{const[a,b]=P(x,y);for(const[d,h]of[[-8,58],[-1,72],[7,50]]){g.strokeStyle='#5fa544';g.lineWidth=3.2;g.beginPath();g.moveTo(a+d,b);g.lineTo(a+d+3,b-h);g.stroke();for(let i=1;i<5;i++){ell('#3f8f3d',a+d+8,b-h*i/4.6-4,8,2.4);ell('#6cc05a',a+d-5,b-h*i/4.6,7,2.2)}}};
+const smoke=(a,b)=>{for(let i=0;i<4;i++){const u=(T*.35+i/4)%1;g.globalAlpha=(1-u)*.5;ell('#fff',a+Math.sin(u*5+i)*5,b-u*34,2.5+u*6,2+u*5)}g.globalAlpha=1};
+const lantern=(x,y,z,r=1)=>{const[a,b]=P(x,y,z);g.fillStyle='#8a1c14';g.fillRect(a-.7,b-13*r,1.4,6*r);ell('#d8281c',a,b,6.5*r,7.5*r);ell('#ff6a4d',a-2*r,b-1,2.2*r,5*r);g.fillStyle='#ffc93c';g.fillRect(a-3.4*r,b-8.4*r,6.8*r,2.4*r);g.fillRect(a-3.4*r,b+6*r,6.8*r,2.4*r);g.fillRect(a-.8,b+8*r,1.6,6*r)};
+const flat=(X,Y,z,c)=>box(X+.2,Y+.2,5.6,5.6,.22,c,z);
+const hip=(X,Y,z,h,c)=>{const q=(x,y,t=0)=>P(X+x,Y+y,z+t),l=q(1.8,3,h),r=q(4.2,3,h),a=q(0,0),b=q(6,0),d=q(6,6),e=q(0,6);
+ poly(sh(c,1.12),a,b,r,l);poly(sh(c,1.2),a,l,e);poly(sh(c,.94),e,d,r,l);poly(sh(c,.74),b,d,r);
+ g.strokeStyle='rgba(0,0,0,.13)';g.lineWidth=1;g.beginPath();for(let n=1;n<5;n++){const u=n/5,m=(p,t)=>[p[0]+(t[0]-p[0])*u,p[1]+(t[1]-p[1])*u];g.moveTo(...m(e,l));g.lineTo(...m(d,r));g.lineTo(...m(b,r))}g.stroke();
+ g.strokeStyle=sh(c,1.3);g.lineWidth=2.5;g.lineCap='round';g.beginPath();g.moveTo(...e);g.lineTo(...l);g.lineTo(...r);g.lineTo(...d);g.moveTo(...r);g.lineTo(...b);g.stroke()};
+// หลังคาจีน ชายคาโค้งงอนขึ้นที่มุม
+const curl=(x0,y0,x1,y1,z,h,ins,c)=>{const N=14,lift=u=>.7*Math.abs(2*u-1)**5,ym=(y0+y1)/2,l=P(x0+ins,ym,z+h),r=P(x1-ins,ym,z+h),
+ ex=y=>[...Array(N+1)].map((_,i)=>P(x0+(x1-x0)*i/N,y,z+lift(i/N))),ey=x=>[...Array(N+1)].map((_,i)=>P(x,y0+(y1-y0)*i/N,z+lift(i/N)));
+ const fr=ex(y1),rt=ey(x1);poly(sh(c,1.12),...ex(y0),r,l);poly(sh(c,1.18),...ey(x0),l);poly(sh(c,.96),...fr,r,l);poly(sh(c,.74),...rt,r);
+ g.lineWidth=1.3;g.strokeStyle='rgba(120,50,0,.35)';g.beginPath();fr.forEach((p,i)=>{g.moveTo(...p);g.lineTo(l[0]+(r[0]-l[0])*i/N,l[1]+(r[1]-l[1])*i/N)});rt.forEach(p=>{g.moveTo(...p);g.lineTo(...r)});g.stroke();
+ g.lineJoin='round';g.lineCap='round';g.lineWidth=3.6;g.strokeStyle='#1f8a6d';g.beginPath();[...fr,...rt.slice(0,-1).reverse()].forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();
+ g.lineWidth=4;g.strokeStyle='#b3261e';g.beginPath();g.moveTo(l[0]-5,l[1]-9);g.quadraticCurveTo(l[0]-2,l[1],l[0]+7,l[1]+3);g.lineTo(r[0]-7,r[1]-3);g.quadraticCurveTo(r[0]+2,r[1]-5,r[0]+5,r[1]-13);g.stroke()};
+const RED='#c62f22',TILE='#f0a92e';
+function hall(){const X=TX,Y=TY,f=(a,b,z,t,c,y=4.3)=>poly(c,P(X+a,Y+y,z),P(X+b,Y+y,z),P(X+b,Y+y,t),P(X+a,Y+y,t));
+ box(X+1,Y+.8,8,4.4,.35,'#e8e2d2');box(X+3.9,Y+5.2,2.2,.35,.23,'#d8d0bd');box(X+3.9,Y+5.5,2.2,.35,.12,'#d8d0bd');
+ box(X+1.5,Y+1.2,7,3.1,2.4,RED,.35);
+ for(const[a,b]of[[1.9,3.5],[6.5,8.1]]){f(a,b,.6,2.3,'#7d1a12');g.strokeStyle='#ffc93c';g.lineWidth=1.5;g.beginPath();for(let i=0;i<=4;i++){const x=a+(b-a)*i/4;g.moveTo(...P(X+x,Y+4.3,.6));g.lineTo(...P(X+x,Y+4.3,2.3))}for(let i=0;i<=4;i++){const z=.6+1.7*i/4;g.moveTo(...P(X+a,Y+4.3,z));g.lineTo(...P(X+b,Y+4.3,z))}g.stroke()}
+ f(4,6,.35,2.35,'#5a120c');f(4.15,5.85,.35,2.2,'#ffd76a');f(4.4,5.6,.35,1,'#8a3b1c');f(4.4,5.6,.95,1.05,'#ffc93c');for(const x of[4.6,5,5.4]){const[a,b]=P(X+x,Y+4.3,1.25);ell(x==5?'#fff3b0':'#e2543c',a,b,4,5)}
+ for(const x of[1.4,3.6,6.1,8.3])box(X+x,Y+4.75,.3,.3,2.4,'#dc3a2a',.35);
+ box(X+1.2,Y+4.7,7.6,.4,.3,'#1f8a6d',2.55);
+ curl(X+.5,Y+.3,X+9.5,Y+5.7,2.8,1.5,1.6,TILE);
+ box(X+2.7,Y+1.7,4.6,2.3,.75,RED,3.6);box(X+2.7,Y+4,4.6,.03,.16,'#ffc93c',4.1);
+ curl(X+1.8,Y+.9,X+8.2,Y+4.9,4.35,1.5,1.4,TILE);
+ for(const x of[2.6,7.3])lantern(X+x,Y+5.3,2.05,1.1)}
+function temple(add){const X=TX,Y=TY,wall=(x,y,w,d,h)=>{box(x,y,w,d,h,'#fff4e0');box(x-.06,y-.06,w+.12,d+.12,.16,TILE,h)};
+ for(let n=0;n<10;n++){add(X+Y+n*.01,()=>wall(X+n,Y,1,.2,1.3));add(X+Y+n*.01,()=>wall(X,Y+n,.2,1,1.3));if(n<3||n>6)add(X+n+.5+Y+9.8,()=>wall(X+n,Y+9.8,1,.2,.55));add(X+9.8+Y+n+.5,()=>wall(X+9.8,Y+n,.2,1,.55))}
+ add(X+Y+5.8,hall);
+ add(X+Y+11.6,()=>{const x=X+5,y=Y+6.6;box(x-.45,y-.4,.9,.8,.2,'#b9b4a6');box(x-.38,y-.32,.76,.64,.4,'#a8762a',.2);const[a,b]=P(x,y,.75);ell('#7a5218',a,b,10,5);g.strokeStyle='#d8281c';g.lineWidth=1.4;g.beginPath();for(const d of[-4,0,4]){g.moveTo(a+d,b);g.lineTo(a+d*1.2,b-11)}g.stroke();smoke(a,b-12)});
+ for(const[x,y]of[[1.4,7],[2.3,7],[1.4,7.8],[2.3,7.8]])add(X+Y+x+y-.6,()=>box(X+x-.28,Y+y-.28,.56,.56,.14,'#ffc93c'));
+ add(X+Y+15.4,()=>{const x=X+7.6,y=Y+7;box(x,y,1.5,1,.55,'#a86d3d');box(x+.1,y+.1,.5,.45,.4,'#e0b27a',.55);box(x+.75,y+.1,.5,.45,.55,'#fff',.55);box(x+.2,y+.6,.4,.3,.22,'#46a04a',.55);box(x+.8,y+.6,.4,.3,.22,'#f08a2c',.55)});
+ for(const[x,y]of[[.7,6.2],[9.2,5.9],[.7,9.1],[9.2,9.2]])add(X+Y+x+y,()=>F.bamboo(X+x,Y+y));
+ for(const x of[3.3,6.5])add(X+x+.15+Y+9.9,()=>{box(X+x,Y+9.7,.32,.32,2.5,RED);box(X+x-.08,Y+9.62,.48,.48,.3,'#e8e2d2')});
+ add(X+Y+14.95,()=>{box(X+2.9,Y+9.75,4.3,.22,.5,'#1f8a6d',2.05);box(X+4.35,Y+9.97,1.4,.03,.4,'#ffc93c',2.1);curl(X+2.4,Y+9.1,X+7.7,Y+10.6,2.6,.9,.9,TILE);lantern(X+3.9,Y+10.1,1.85,.8);lantern(X+6.2,Y+10.1,1.85,.8)})}
+function shell(X,Y,r){const h=r.h,w=sky==2?'#ffe08a':'#bfe8f7';box(X+.3,Y+.3,5.4,5.4,h,r.wl);
+ const f=(a,b,z,t,c)=>poly(c,P(X+a,Y+5.7,z),P(X+b,Y+5.7,z),P(X+b,Y+5.7,t),P(X+a,Y+5.7,t)),d=(a,b,z,t,c)=>poly(c,P(X+5.7,Y+a,z),P(X+5.7,Y+b,z),P(X+5.7,Y+b,t),P(X+5.7,Y+a,t));
+ for(let z=.6;z<h-.7;z+=1.4){for(const a of h>4&&z>1?[.7,2.5,4.2]:[.7,4.2]){f(a-.08,a+1.18,z-.08,z+.93,'#fff');f(a,a+1.1,z,z+.85,w)}for(const a of[.7,2.45,4.2]){d(a-.08,a+1.18,z-.08,z+.93,'#e4e7ea');d(a,a+1.1,z,z+.85,sh(w,.85))}}
+ f(2.3,3.7,0,1.5,'#fff');f(2.42,3.58,0,1.4,'#8a4f2b');f(2.97,3.03,0,1.4,'#5d3a1f');r.top(X,Y,h)}
+
+let items=[],lamps=[];
+function build(){items=[];lamps=[];const add=(d,f)=>items.push({d,f});temple(add);
+ lay.forEach((k,i)=>{const r=K[k],[X,Y]=lot(i),q=.3,h=r.g?r.gh||.55:1.9,put=add;{const add=(d,f)=>put(d,()=>isOpen(k)&&f());if(!r.g)put(X+Y+6.25,()=>isOpen(k)||shell(X,Y,r));
+  for(let n=0;n<6;n++){const a=Math.max(n,q),b=Math.min(n+1,6-q),L=b-a;
+   add(X+n+.5+Y+q,()=>box(X+a,Y+q,L,.15,h,r.wl));add(X+q+Y+n+.5,()=>box(X+q,Y+a,.15,L,h,r.wl));
+   if(n!=2&&n!=3)add(X+n+.5+Y+5.7,()=>box(X+a,Y+5.55,L,.15,.3,r.wl));add(X+5.7+Y+n+.5,()=>box(X+5.55,Y+a,.15,L,.3,r.wl))}
+  for(const o of r.o){const p=Array.isArray(o)?o:[o],b=p[0];
+   add(b.f?X+b.x+Y+b.y+(b.dx||0):X+Y+b[0]+b[2]/2+b[1]+b[3]/2,()=>p.forEach(e=>e.f?F[e.f](X+e.x,Y+e.y,e):box(X+e[0],Y+e[1],...e.slice(2))))}}});
+ for(const x of[2,8,16,24])for(const y of[2,10,18]){const X=x-.05+(x==2?-.05:.1),Y=y-.1;lamps.push([X,Y]);add(X+Y,()=>F.lamp(X,Y))}
+ let s=7;const rn=()=>(s=s*16807%2147483647)/2147483647;
+ for(let i=0;i<190;i++){const a=rn()*54-16,b=rn()*54-16;if(a>-1.2&&a<27.2&&b>-1.2&&b<27.2||a>6.6&&a<19.4&&b>-13.4&&b<1)continue;const z=.8+rn()*.6;add(a+b,()=>F.tree(a,b,{s:z}))}
+ items.sort((a,b)=>a.d-b.d)}
+
+function ground(){
+ poly('#cfc6b0',P(TX-.3,TY-.3),P(TX+10.3,TY-.3),P(TX+10.3,TY+10.3),P(TX-.3,TY+10.3));poly('#e6dfcd',P(TX,TY),P(TX+10,TY),P(TX+10,TY+10),P(TX,TY+10));
+ g.strokeStyle='rgba(90,70,40,.16)';g.lineWidth=1;g.beginPath();for(let n=1;n<10;n++){g.moveTo(...P(TX+n,TY));g.lineTo(...P(TX+n,TY+10));g.moveTo(...P(TX,TY+n));g.lineTo(...P(TX+10,TY+n))}g.stroke();
+ poly('#d9573f',P(TX+4.3,TY+5.9),P(TX+5.7,TY+5.9),P(TX+5.7,TY+9.8),P(TX+4.3,TY+9.8));
+ poly('#c9b48a',P(-.3,-.3),P(26.3,-.3),P(26.3,26.3),P(-.3,26.3));poly('#f0dcae',P(0,0),P(26,0),P(26,26),P(0,26));
+ poly('#e6dfcd',P(12,-1.8),P(14,-1.8),P(14,.1),P(12,.1));
+ g.strokeStyle='#fff';g.lineWidth=1.6;g.setLineDash([9,9]);g.beginPath();for(const c of[1,9,17,25]){g.moveTo(...P(c,0));g.lineTo(...P(c,26));g.moveTo(...P(0,c));g.lineTo(...P(26,c))}g.stroke();g.setLineDash([]);
+ const kq=lay.indexOf('kitchen');if(kq<6&&lay[kq+3]=='open'){const[X,Y]=lot(kq);for(let a=0;a<6;a++)for(let b=0;b<2;b++)poly((a+b)%2?'#e9a878':'#f3c39c',P(X+a,Y+6+b),P(X+a+1,Y+6+b),P(X+a+1,Y+7+b),P(X+a,Y+7+b))}
+ lay.forEach((k,i)=>{const[X,Y]=lot(i),r=K[k];poly(k==sel?'#ffd738':'#8bd06c',P(X,Y),P(X+6,Y),P(X+6,Y+6),P(X,Y+6));
+  poly(r.fl,P(X+.3,Y+.3),P(X+5.7,Y+.3),P(X+5.7,Y+5.7),P(X+.3,Y+5.7));
+  g.strokeStyle='rgba(18,51,31,.1)';g.lineWidth=1;g.beginPath();if(!r.g)for(let n=1;n<6;n++){g.moveTo(...P(X+n,Y+.3));g.lineTo(...P(X+n,Y+5.7));g.moveTo(...P(X+.3,Y+n));g.lineTo(...P(X+5.7,Y+n))}g.stroke();
+  poly('#fff6dc',P(X+2,Y+5.7),P(X+4,Y+5.7),P(X+4,Y+6.1),P(X+2,Y+6.1))})}
+
+// ---------- ชุดประจำแต่ละที่ : เปลี่ยนตอนกำลังจะเข้า และเปลี่ยนกลับตอนออก ----------
+// c = สีเสื้อ, p = สีกางเกง, v = เสื้อตัวใน (ใส่สูททับ), a = ผ้ากันเปื้อน, tail = รวบผมหางม้า, own = เฉพาะนุ้ย
+const NAVY='#1d3f94',FIT={
+ temple:{c:'#fff',p:NAVY,skirt:NAVY,zh:1,tail:1,shoe:'#111'},
+ dhamma:{c:'#fff',p:'#fff',tail:1},
+ seminar:{c:'#33415f',p:'#33415f',v:'#fff',shoe:'#111',chic:['#e8234f','#ff4fa0','#ff7a1a','#7a35d8']},
+ estate:{c:'#c79a5b',p:'#4a3a2c',v:'#fff',shoe:'#111'},
+ kitchen:{a:'#4d9a45',tail:1},
+ open:{a:'#e2843c',tail:1,own:1},
+ studio:{c:'#f27fa5',p:'#fff',own:1},
+ home:{c:'#c6a8ec',p:'#c6a8ec',tail:1},
+ garden:{c:'#cdeadf',p:'#cdeadf'}};
+
+// ---------- เสียงพูด (ไฟล์ในโฟลเดอร์ audio) ทีละคน ไม่พูดทับกัน ----------
+// n = นุ้ย, f = ผู้หญิง, m = ผู้ชาย, c = คาปิ  ประโยคใหม่ที่ยังไม่มีไฟล์เสียงจะขึ้นเป็นข้อความอย่างเดียว
+const VO={"n|ไม่ต้องเหนื่อยคนเดียวค่ะ": "n0", "n|ทำทีละอย่าง ใจนิ่งๆ": "n1", "m|เช็กตารางลงคลิปแล้ว": 2, "m|วันนี้ทำทีละเรื่องพอ": 3, "m|ตัดช่วงเงียบออกก่อน": 4, "m|ซับไทยเสร็จแล้ว": 5, "f|ปกนี้น่าคลิกไหม": 6, "f|ลงคลิปตอนเที่ยงนะ": 7, "m|จดรายรับรายจ่ายครบแล้ว": 8, "m|ใบเสร็จอยู่ไหนนะ": 9, "m|อ่านสัญญาก่อนเซ็นนะ": 10, "c|ขอนอนก่อนนะ": 11, "c|ไม่ต้องรีบ": 12, "n|มาช่วยงานธรรมกิจค่ะ": "n13", "n|วันนี้มาเก็บความรู้ใหม่": "n14", "n|วันนี้ทำเมนู Whole Food": "n15", "n|มาชิมกันค่ะ จานนี้จากพืชล้วนๆ เลย": "n16", "n|เดินช้าๆ หายใจลึกๆ": "n17", "n|นัดลูกค้าดูห้องเช่าค่ะ": "n18", "n|เล่าเรื่องแบ่งปันลงช่องค่ะ": "n19", "n|กวาดบ้าน แล้วยืดตัวสักหน่อย": "n20", "f|อยากเริ่มธุรกิจคนเดียวบ้าง": 21, "m|อยากเริ่มธุรกิจคนเดียวบ้าง": 22, "f|ลานธรรมไปทางไหนคะ": 23, "f|ไปช่วยงานที่สถานปฏิบัติธรรมกัน": "24b", "m|ไปช่วยงานที่สถานปฏิบัติธรรมกัน": "25b", "f|เมืองนี้น่าอยู่จัง": 26, "m|เมืองนี้น่าอยู่จัง": 27, "f|หิวแล้ว ไปครัวกัน": 28, "m|หิวแล้ว ไปครัวกัน": 29, "f|อร่อย กินแล้วอยากทำเองเลย": 30, "m|อร่อย กินแล้วอยากทำเองเลย": 31, "f|ผักล้วนแต่อิ่มจริง": 32, "m|ผักล้วนแต่อิ่มจริง": 33, "f|ขออีกจานได้ไหมคะ": 34, "f|เห็ดย่างหอมมาก": 35, "m|เห็ดย่างหอมมาก": 36, "f|อร่อยมาก ไม่คิดว่าเป็นผักล้วน": 37, "m|อร่อยมาก ไม่คิดว่าเป็นผักล้วน": 38, "f|เต้าหู้ผัดเห็ดมาแล้วค่ะ": 39, "f|ถั่วกับเห็ดอร่อยขนาดนี้เลย": 40, "m|ถั่วกับเห็ดอร่อยขนาดนี้เลย": 41, "f|หวานผักธรรมชาติ ขอสูตรหน่อย": 42, "m|หวานผักธรรมชาติ ขอสูตรหน่อย": 43, "m|จานนี้ทำจากพืชทั้งจานครับ": 44, "f|พรุ่งนี้พาแม่มากินด้วย": 45, "m|พรุ่งนี้พาแม่มากินด้วย": 46};
+let snd=false,turn=0,busy=false,freeAt=0,tk=null;const au=new Audio();au.preservesPitch=false;
+// ดนตรีคลอ: Bach Prelude in C + ลม + นก (audio/music.mp3) เบาลงเองตอนมีคนพูด
+const bg=new Audio();bg.loop=true;bg.preload='none';bg.src='audio/music.mp3';let mus=false;
+const duck=dt=>{if(mus)bg.volume+=((busy?.4:1)-bg.volume)*Math.min(1,dt*3)};
+const music=on=>{mus=on;$('mus').setAttribute('aria-pressed',on);$('mus').textContent=on?'ปิดดนตรี':'เปิดดนตรี';if(on)bg.play().catch(()=>{if(mus&&bg.paused&&!document.hidden)music(false)});else bg.pause()};
+document.addEventListener('visibilitychange',()=>{if(!mus)return;if(document.hidden)bg.pause();else bg.play().catch(()=>music(false))});
+const hush=()=>{turn++;busy=false;au.pause()};
+au.onended=au.onerror=()=>{busy=false;freeAt=performance.now()+700};
+function voice(v,w,x,y,rate,first){if(!snd)return true;const id=VO[v+'|'+w];if(id==null)return !busy;const[a,b]=toS(x,y),far=Math.hypot(a-W/2,b-H/2)/Math.max(W,H);
+ if(!first&&(busy||performance.now()<freeAt||a<0||a>W||b<0||b>H))return false;
+ const n=++turn;busy=true;au.src=`audio/${id}.mp3`;au.playbackRate=rate;au.volume=Math.max(.3,1-far);au.play().catch(()=>{if(n==turn)busy=false});return true}
+const utter=(p,w,first)=>voice(p.nui?'n':p.capy?'c':p.long?'f':'m',w,p.x,p.y,p.vr,first),polite=(L,p)=>L.filter(w=>p.long||!/ค่ะ|คะ/.test(w));
+
+// ---------- คนเดิน ----------
+const C=[1,9,17,25],SPOT=[[1.7,4.6],[3,3.9],[4.2,4.7],[2.4,5],[3.7,4.3]];let ppl=[];
+function mk(o={}){const i=R()*4|0,j=R()*4|0,p={c:pick(SH),h:pick(HR),k:pick(SK),long:R()<.5,s:SAY,...o,i,j,ox:R()*1.1-.55,oy:R()*1.1-.55,v:(o.capy?.8:1.1)+R()*.7,q:[],w:R()*2,ph:R()*6,f:1,up:0,say:'',st:0,nx:4+R()*25};
+ p.vr=p.nui||p.capy?1:.94+R()*.13;if(!p.n)p.s=polite(SAY,p);p.x=C[i]+p.ox;p.y=C[j]+p.oy;if(p.nui){p.x=13;p.y=14.2;p.i=1;p.j=2;p.fit='home';p.q=[[13,15.7],[13,17,0,0,0,'-'],[9+p.ox,17+p.oy]];p.w=3}return p}
+function plan(p){const go=(i,j)=>{while(p.i!=i||p.j!=j){const h=p.i!=i&&(p.j==j||R()<.5);h?p.i+=Math.sign(i-p.i):p.j+=Math.sign(j-p.j);p.q.push([C[p.i]+p.ox,C[p.j]+p.oy])}};
+ const job=p.nui?DAY[p.day=((p.day??-1)+1)%DAY.length]:null,k=job?job[0]:pick(['temple','open',...lay]);
+ if(!job&&R()<.25)return go(R()*4|0,R()*4|0);
+ const e=t=>[...t,job?9:3+R()*6,job?.[1]||(k=='open'&&!p.capy?pick(polite(YUM,p)):''),k];
+ if(k=='temple'){const x=TX+5+p.ox*.6,s=job?[6.3,6.2]:pick([[3.3,6.4],[7.2,6.2],[6.4,8.7],[2.9,7.4]]);go(p.i<=1?1:2,0);p.q.push([x,.2,0,0,0,k],[x,-2.2],[x,-3.1],e([TX+s[0],TY+s[1]]),[x,-3.1],[x,-2.2],[x,.2,0,0,0,'-']);p.i=R()<.5?1:2;p.q.push([C[p.i]+p.ox,1+p.oy]);return}
+ const n=lay.indexOf(k),a=n%3,b=n/3|0,s=pick(K[k].sp||SPOT),X=2+a*8,Y=2+b*8,dx=X+3+p.ox*.7,o=a+(R()<.5?1:0);
+ go(p.i<=a?a:a+1,b+1);p.q.push([dx,C[b+1]+p.oy,0,0,0,k],[dx,Y+5.7],e([X+s[0],Y+s[1]]),[dx,Y+5.7],[dx,C[b+1]+p.oy,0,0,0,'-']);p.i=o;p.q.push([C[o]+p.ox,C[b+1]+p.oy])}
+function step(p,dt){p.nx-=dt;if(p.nx<0){const w=pick(p.s);if(p.hid)p.nx=5;else if(utter(p,w)){p.say=w;p.st=3.2;p.nx=16+R()*30}else p.nx=1+R()*6}p.st-=dt;
+ if(p.w>0){p.w-=dt;p.mv=0;p.ph+=dt*2;if(p.w<=0){p.eat=p.zen=0}return}if(!p.q.length)plan(p);const t=p.q[0];if(!t)return;
+ const dx=t[0]-p.x,dy=t[1]-p.y,d=Math.hypot(dx,dy),m=p.v*dt;p.mv=1;p.ph+=dt*p.v*7;
+ const a=dx-dy;if(Math.abs(a)>.05)p.f=a>0?1:-1;p.up=dx+dy<-.02;
+ if(d<=m){p.x=t[0];p.y=t[1];if(t[5]&&!p.capy){const n=t[5]=='-'?'':FIT[t[5]]&&(p.nui||!FIT[t[5]].own)?t[5]:'';if(n!=(p.fit||'')){p.fit=n;p.mag=T;p.w=.55}}if(t[2]){p.w=t[2];p.up=0;p.eat=t[4]=='open'&&!p.capy;p.zen=t[4]=='dhamma';if(K[t[4]].quiet&&!p.nui)p.nx=Math.max(p.nx,14);if(t[3]&&utter(p,t[3],p.nui)){p.say=t[3];p.st=p.nui?6:3.4;p.nx=20}}p.q.shift()}else{p.x+=dx/d*m;p.y+=dy/d*m}}
+const rr=(x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+function man(p){const[a,b]=P(p.x,p.y),sw=p.mv?Math.sin(p.ph)*3.5:0,bob=p.mv?Math.abs(Math.cos(p.ph))*1.5:0;
+ ell('rgba(18,51,31,.25)',a,b,10,4.5);g.save();g.translate(a,b-bob);g.scale(p.f,1);
+ if(p.capy){rr(-9+sw*.5,-6,4,7,1,'#6f4a2c');rr(4-sw*.5,-6,4,7,1,'#6f4a2c');rr(-13,-19,25,15,7,'#a8703f');rr(5,-26,14,13,5,'#b98150');rr(15,-20,5,6,2,'#6f4a2c');ell('#17130f',12,-21,1.3,1.6);ell('#8a5a34',7,-26,2,2.4);ell('#f08a2c',10,-29,3.4,3.2);g.restore();return}
+ const o=FIT[p.fit]||{},lady=p.nui||p.long,chic=lady&&o.chic&&o.chic[p.nui?0:Math.round((p.vr||1)*100)%4],sk=lady&&(o.skirt||chic);
+ g.lineCap='round';if(p.sit){g.translate(0,8);ell('#e9e2d0',-5,-10,9,4.4);ell('#f4eedf',5,-9.5,9,4.4)}else{g.lineWidth=sk?3.2:4;g.strokeStyle=sk?p.k:o.p||(p.nui?'#3a4660':'#3c4252');g.beginPath();g.moveTo(-3,-11);g.lineTo(-3+sw,-1);g.moveTo(3,-11);g.lineTo(3-sw,-1);g.stroke();if(o.shoe){ell(o.shoe,-2+sw,-.6,3.6,2);ell(o.shoe,4-sw,-.6,3.6,2);if(chic){g.lineWidth=1.3;g.strokeStyle=o.shoe;g.beginPath();g.moveTo(-5+sw,-1);g.lineTo(-5+sw,1.6);g.moveTo(1-sw,-1);g.lineTo(1-sw,1.6);g.stroke()}}}
+ if(sk)g.translate(0,-5);
+ const hair=lady&&!o.tail,tail=lady&&o.tail;if(hair&&!p.up)rr(-9.5,-37,19,21,7,p.h);if(tail&&!p.up){g.fillStyle=p.h;g.beginPath();g.moveTo(-6,-40);g.bezierCurveTo(-17,-42-sw*.3,-17+sw*.5,-28,-13+sw*.7,-20);g.bezierCurveTo(-10,-24,-9,-30,-6,-34);g.fill();ell(o.zh?NAVY:'#e2543c',-8,-38,2.3,2.6)}
+ g.lineWidth=3.4;g.strokeStyle=p.k;g.beginPath();g.moveTo(-7,-20);g.lineTo(-8-sw*.8-(p.sit?3:0),-12);if(!p.eat&&!p.mal){g.moveTo(7,-20);g.lineTo(8+sw*.8+(p.sit?3:0),-12)}g.stroke();
+ const cl=chic||o.c||p.c,arm=(w,c,t)=>{g.lineWidth=w;g.strokeStyle=c;g.beginPath();g.moveTo(-6.6,-20.5);g.lineTo(-6.6-(1.4+sw*.8)*t,-20.5+8*t);g.moveTo(6.6,-20.5);g.lineTo(6.6+(1.4+sw*.8)*t,-20.5+8*t);g.stroke()};
+ if(o.zh)arm(6.2,'#c9d1e2',.42);if(chic)arm(4.6,sh(chic,.9),.8);
+ rr(-7.5,-24,15,14,5,sh(cl,1));rr(3.5,-23,4,12,3,sh(cl,o.zh?.93:.84));
+ // เสื้อเชิ้ตแขนสั้น สอดชายในกระโปรงน้ำเงินคลุมเข่า
+ if(o.zh){arm(5,'#fff',.4);if(sk){g.fillStyle=o.skirt;g.beginPath();g.moveTo(-6.6,-14.6);g.lineTo(6.6,-14.6);g.lineTo(9.8+sw*.25,.2);g.quadraticCurveTo(0,2,-9.8+sw*.25,.2);g.fill();g.lineWidth=.8;g.strokeStyle='#16306f';g.beginPath();for(const x of[-4,0,4]){g.moveTo(x,-12.6);g.lineTo(x*1.4+sw*.2,.8)}g.stroke()}g.fillStyle='#16306f';g.fillRect(-6.8,-15.4,13.6,2);if(!p.up)rr(-.4,-15.6,3.2,2.4,.6,'#e9b440')}
+ // สูทเข้ารูป + กระโปรงสั้นทรงสอบ
+ if(chic){g.fillStyle=chic;g.beginPath();g.moveTo(-6.4,-13);g.lineTo(6.4,-13);g.lineTo(7.4,-7);g.lineTo(6.2+sw*.2,-1.6);g.lineTo(-6.2+sw*.2,-1.6);g.lineTo(-7.4,-7);g.fill();g.fillStyle=sh(chic,.8);g.fillRect(-7.2,-12.2,14.4,1.3);rr(-7,-15.4,14,2.1,.8,'#17130f');if(!p.up){rr(-.4,-15.8,3.2,2.9,.7,'#ffd24a');poly(sh(chic,.55),[3,-1.6],[4.4,-1.6],[3.5,-6])}}
+ if(o.v&&!p.up){poly(o.v,[-2,-24],[5.4,-24],[1.8,-16]);if(chic){g.lineWidth=1.5;g.strokeStyle=sh(chic,.72);g.beginPath();g.moveTo(-2.6,-23.5);g.lineTo(1.8,-15.8);g.lineTo(6,-23.5);g.stroke();ell('#ffd24a',1.7,-20.6,1.1,1.1)}else poly('#e2543c',[1.2,-23],[2.6,-23],[2.3,-16],[1.6,-16])}
+ if(o.a&&!p.up){rr(-5,-20,10.5,12,2.5,o.a);g.lineWidth=1.4;g.strokeStyle=o.a;g.beginPath();g.moveTo(-4,-19);g.lineTo(-3,-24);g.moveTo(4.6,-19);g.lineTo(4,-24);g.stroke()}
+ if(sk){rr(-1.4,-26,5,4,1.5,sh(p.k,.9));g.translate(0,-2.4)}if(p.chef)rr(-5,-20,10,11,2,'#4d9a45');ell(p.k,0,-31,9,9.2);
+ g.fillStyle=p.h;if(p.up){ell(p.h,0,-32,9.6,9.8);if(hair)rr(-9.5,-34,19,19,6,p.h)}
+ else{g.beginPath();g.arc(0,-32,9.6,Math.PI*.98,Math.PI*2.02);g.quadraticCurveTo(4,-38,-1,-37);g.quadraticCurveTo(-6,-36,-9.6,-31);g.fill();
+  if(p.zen){g.lineWidth=1.3;g.strokeStyle='#2a211d';g.beginPath();g.arc(0,-31,1.8,.3,2.8);g.moveTo(7.3,-30.5);g.arc(5.6,-31,1.8,.3,2.8);g.stroke()}else{ell('#2a211d',0,-30.5,1.1,1.6);ell('#2a211d',5.6,-30.5,1.1,1.6)}g.lineWidth=1.1;g.strokeStyle='#b5523a';g.beginPath();g.arc(2.8,-27.4,2,.2,2.9);g.stroke();
+  if(chic){ell('#d3123f',2.9,-26,2.3,1.3);ell('#ffd24a',-7.6,-27,1.5,1.5)}if(p.nui){g.lineWidth=1.1;g.strokeStyle='#b07f2c';g.beginPath();g.roundRect(-2.8,-33,5,4.8,2);g.roundRect(3.4,-33,4.8,4.8,2);g.stroke()}}
+ if(o.tail&&lady&&p.up){rr(-3+sw*.3,-38,6,19,3,p.h);ell(o.zh?NAVY:'#e2543c',0,-38,3.6,2.2)}
+ if(sk)g.translate(0,2.4);
+ // ปกคอจีนกุ๊นน้ำเงิน กระดุมผ่าหน้า และโบว์น้ำเงินผูกที่ปก
+ if(o.zh&&!p.up){g.lineWidth=1.3;g.strokeStyle=NAVY;g.fillStyle='#fff';g.beginPath();g.roundRect(-3.2,-24.4,8.8,3,1.2);g.fill();g.stroke();g.lineWidth=.8;g.strokeStyle='#aab6d3';g.beginPath();g.moveTo(1.2,-21);g.lineTo(1.2,-15.6);g.stroke();for(const y of[-18.4,-16.6])ell(NAVY,1.2,y,.8,.8);
+  if(lady){g.lineWidth=1.7;g.strokeStyle=NAVY;g.beginPath();g.moveTo(.8,-21);g.lineTo(-1.4,-16.6);g.moveTo(1.6,-21);g.lineTo(3.8,-16.6);g.stroke();for(const d of[-1,1]){g.fillStyle=NAVY;g.beginPath();g.moveTo(1.2,-21.4);g.quadraticCurveTo(1.2+d*3,-25,1.2+d*6,-23.8);g.quadraticCurveTo(1.2+d*6.8,-21.4,1.2+d*6,-19);g.quadraticCurveTo(1.2+d*3,-18.4,1.2,-21.4);g.fill()}ell('#4a72d6',1.2,-21.4,1.6,1.7)}}
+ if(p.mag&&T-p.mag<.9){const u=(T-p.mag)/.9;g.globalAlpha=1-u;for(let i=0;i<8;i++){const q=i*.785+u*2,r=8+u*14,x=Math.cos(q)*r,y=-20+Math.sin(q)*r*1.2,z=2.6*(1-u)+1;poly(i%2?'#ffd738':'#fff',[x,y-z*1.7],[x+z*.5,y],[x,y+z*1.7],[x-z*.5,y]);poly(i%2?'#ffd738':'#fff',[x-z*1.7,y],[x,y-z*.5],[x+z*1.7,y],[x,y+z*.5])}g.globalAlpha=1}
+ if(p.chef){rr(-7,-49,14,9,4,'#fff');ell('#fff',-4,-48,5,4.5);ell('#fff',4,-48,5,4.5);rr(-7.5,-43,15,5,1.5,'#e9edf2')}
+ if(p.eat&&!p.up){const l=Math.max(0,Math.sin(p.ph))*7;g.lineWidth=3.4;g.strokeStyle=p.k;g.beginPath();g.moveTo(7,-20);g.lineTo(11,-15-l*.6);g.stroke();ell('#46a04a',7,-15.5,5,2.4);g.fillStyle='#fff';g.beginPath();g.arc(7,-15.5,5.6,0,3.15);g.fill();g.lineWidth=1.3;g.strokeStyle='#8a5a34';g.beginPath();g.moveTo(11,-15-l*.6);g.lineTo(6,-18-l);g.stroke()}
+ if(p.mal){const l=Math.sin(T*1.4)*4;g.lineWidth=3.4;g.strokeStyle=p.k;g.beginPath();g.moveTo(7,-20);g.lineTo(15,-17+l*.4);g.stroke();g.lineWidth=2;g.strokeStyle='#8a5a34';g.beginPath();g.moveTo(14,-19+l*.4);g.lineTo(23+l,-12);g.stroke();ell('#e2843c',23+l,-12,3,3)}
+ g.restore()}
+
+// ---------- กล้องและภาพรวม ----------
+let W=1,H=1,D=1,zoom=1,cam=[30,250],goal=null;const S=()=>Math.min(W/1380,H/880)*zoom;
+const toS=(x,y,z)=>{const[a,b]=P(x,y,z),s=S();return[(a-cam[0])*s+W/2,(b-cam[1])*s+H/2]};
+const clampCam=()=>{cam[0]=Math.max(-620,Math.min(720,cam[0]));cam[1]=Math.max(-120,Math.min(620,cam[1]))};
+let zoomed=false;
+function size(){W=cv.clientWidth;H=cv.clientHeight;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;if(!zoomed)zoom=W<760?1+(760-W)/230:1}
+function tag(t,x,y,bg,fg,f){g.font=`700 ${f}px Anuphan,"Leelawadee UI",sans-serif`;g.textAlign='center';g.textBaseline='middle';const w=g.measureText(t).width+f*1.1,h=f*1.75;rr(x-w/2,y-h/2,w,h,h*.3,bg);g.fillStyle=fg;g.fillText(t,x,y+1)}
+const glow=(x,y,r,c)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)};
+const inLot=p=>{for(let i=0;i<9;i++){const[X,Y]=lot(i);if(p.x>X+.3&&p.x<X+5.7&&p.y>Y+.3&&p.y<Y+5.65)return lay[i]}return''};
+function draw(){const s=S();const me=ppl.find(p=>p.nui);at=inLot(me);if(trail){goal=P(me.x,me.y,1)}ppl.forEach(p=>{const k=inLot(p);p.hid=k&&!isOpen(k)});const seen=ppl.filter(p=>!p.hid);g.setTransform(D,0,0,D,0,0);g.fillStyle='#7cc760';g.fillRect(0,0,W,H);
+ g.setTransform(s*D,0,0,s*D,(W/2-cam[0]*s)*D,(H/2-cam[1]*s)*D);ground();
+ const m=[...seen,...lay.flatMap((k,i)=>K[k].cast?K[k].cast(...lot(i)):[])].map(p=>({d:p.x+p.y,p})).sort((a,b)=>a.d-b.d);let j=0;
+ for(const it of items){while(j<m.length&&m[j].d<it.d)man(m[j++].p);it.f()}while(j<m.length)man(m[j++].p);
+ g.setTransform(D,0,0,D,0,0);
+ if(sky){g.globalCompositeOperation='multiply';g.fillStyle=sky==1?'#ffc48f':'#5a6bb0';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';const q=sky==1?.5:1;
+  for(const[x,y]of lamps){const[a,b]=toS(x,y,1.9);glow(a,b,58*s,`rgba(255,200,90,${.5*q})`)}
+  lay.forEach((k,i)=>{const[X,Y]=lot(i),[a,b]=toS(X+3,Y+2.6,.5);if(!K[k].g||K[k].lit)glow(a,b+(isOpen(k)?0:46*s),125*s,`rgba(255,190,90,${.42*q})`)});for(const[x,y,z,r]of[[2.6,5.3,2,55],[7.3,5.3,2,55],[5,4.3,1.2,75],[3.9,10.1,1.8,42],[6.2,10.1,1.8,42]]){const[a,b]=toS(TX+x,TY+y,z);glow(a,b,r*s,`rgba(255,130,60,${.6*q})`)}g.globalCompositeOperation='source-over'}
+ const f=Math.max(13,Math.min(17,15*s));
+ const over=(p,z)=>toS(p.x,p.y,p.capy?1.6:z);
+ for(const p of seen)if(p.n&&s>.7&&!(p.st>0))tag(p.n,...over(p,2.1),'#fff','#12331f',13);
+ [...lay,'temple'].forEach((k,i)=>{const[X,Y]=lot(i),o=k=='temple'?0:isOpen(k),[a,b]=k=='temple'?toS(TX+5,TY+2.9,8):o?toS(X+.3,Y+.3,2.35):toS(X+3,Y+3,K[k].h+(k=='studio'?3.3:k=='library'?3:2.4));tag(nm(k),a,b,k==sel?'#ffd738':k=='temple'?'#b3261e':'#17472c',k==sel?'#12331f':'#fff',f)});
+ lay.forEach((k,i)=>{const t=K[k].talk;if(!t||(snd?!tk||tk.e<T:T%4.4>3.4))return;const[X,Y]=lot(i),[x,y,w]=snd?tk.l:t[(T/4.4|0)%t.length];if(s<.5)return;tag(w,...toS(X+x,Y+y,2.6),'#fff','#12331f',13)});
+ for(const p of seen.reverse())if(p.st>0&&(s>.5||p.nui))tag(p.say,...over(p,2.4),'#fff','#12331f',13)}
+let last=0;function loop(t){const dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;
+ duck(dt);if(goal){for(const i of[0,1])cam[i]+=(goal[i]-cam[i])*Math.min(1,dt*6);if(Math.hypot(goal[0]-cam[0],goal[1]-cam[1])<1)goal=null}
+ if(run){T+=dt;ppl.forEach(p=>step(p,dt));if(snd&&!busy&&R()<dt*.45){const i=lay.findIndex(k=>K[k].talk),l=pick(K[lay[i]].talk),[X,Y]=lot(i);if(voice(l[3],l[2],X+l[0],Y+l[1],1))tk={l,e:T+3.4}}}if(cv.getBoundingClientRect().bottom>0)draw();requestAnimationFrame(loop)}
+
+// ---------- ปุ่มและแผงข้อมูล ----------
+function crowd(n){const v=ppl.filter(p=>!p.n);while(v.length<n)v.push(mk());v.length=n;ppl=[...ppl.filter(p=>p.n),...v];$('numv').textContent=n}
+function panel(){const r=K[sel];$('tabs').innerHTML=['temple',...lay].map(k=>`<button data-k="${k}" aria-pressed="${k==sel}"></button>`).join('');[...$('tabs').children].forEach(b=>b.textContent=nm(b.dataset.k));
+ $('rname').textContent=nm(sel);$('rtext').textContent=r.t;const a=$('rlink');a.hidden=!r.l;a.style.display=r.l?'':'none';if(r.l){a.textContent=r.l[0];a.href=r.l[1]}
+ if(document.activeElement!=$('nm'))$('nm').value=nm(sel);
+ $('swl').style.display=sel=='temple'?'none':'';$('sw').innerHTML='<option value="">เลือกห้อง</option>'+lay.filter(k=>k!=sel).map(k=>`<option value="${k}"></option>`).join('');[...$('sw').options].slice(1).forEach(o=>o.textContent=nm(o.value))}
+function choose(k,move){sel=k;panel();if(move&&!trail){const[X,Y]=lot(lay.indexOf(k));goal=zoom>1.05?(k=='temple'?P(TX+5,TY+5,1.5):P(X+3,Y+3)):null}}
+$('tabs').onclick=e=>{const k=e.target.dataset.k;if(k)choose(k,1)};
+$('nm').oninput=e=>{const v=e.target.value.trim();v?names[sel]=v:delete names[sel];save();panel()};
+$('sw').onchange=e=>{const k=e.target.value;if(!k)return;const a=lay.indexOf(sel),b=lay.indexOf(k);[lay[a],lay[b]]=[lay[b],lay[a]];save();build();choose(sel,1)};
+$('reset').onclick=()=>{names={};lay=[...BASE];save();build();panel()};
+$('roof').onclick=()=>{all=!all;$('roof').setAttribute('aria-pressed',all);$('roof').textContent=all?'ปิดหลังคา':'เปิดหลังคาทั้งเมือง'};
+$('mus').onclick=()=>music(!mus);
+$('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd);$('snd').textContent=snd?'ปิดเสียงพูด':'เปิดเสียงพูด';if(!snd)return hush();const p=ppl.find(p=>p.nui);p.say=p.s[0];p.st=3.2;p.nx=20;utter(p,p.say,1)};
+$('follow').onclick=()=>{trail=!trail;$('follow').setAttribute('aria-pressed',trail);zoomed=true;zoom=trail?Math.max(zoom,2.2):(W<760?1+(760-W)/230:1);goal=trail?null:[30,250]};
+$('num').oninput=e=>crowd(+e.target.value);
+const pl=()=>$('play').textContent=run?'หยุดเดิน':'เดินต่อ';$('play').onclick=()=>{run=!run;pl()};
+const sk=()=>[...$('sky').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==sky));$('sky').onclick=e=>{if(e.target.dataset.s){sky=+e.target.dataset.s;sk()}};
+const zm=f=>{zoomed=true;zoom=Math.max(.8,Math.min(4.5,zoom*f))};$('zin').onclick=()=>zm(1.3);$('zout').onclick=()=>zm(1/1.3);
+const B=document.body;let filmAt=0;
+function film(on){B.classList.toggle('filming',on);B.classList.toggle('tip',on);if(on){filmAt=Date.now();setTimeout(()=>B.classList.remove('tip'),2200);document.documentElement.requestFullscreen?.().catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+$('film').onclick=()=>film(true);addEventListener('keydown',e=>{if(e.key=='Escape')film(false)});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)film(false)});
+let dr=null;cv.onpointerdown=e=>{dr=[e.clientX,e.clientY,0];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!dr)return;const dx=e.clientX-dr[0],dy=e.clientY-dr[1];dr[2]+=Math.abs(dx)+Math.abs(dy);dr[0]=e.clientX;dr[1]=e.clientY;if(trail&&dr[2]>8){trail=false;$('follow').setAttribute('aria-pressed',false)}goal=null;cam[0]-=dx/S();cam[1]-=dy/S();clampCam()};
+cv.onpointercancel=()=>dr=null;
+cv.onpointerup=e=>{const d=dr;dr=null;if(!d||d[2]>8)return;if(B.classList.contains('filming')){if(Date.now()-filmAt>400)film(false);return}
+ const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ const p=ppl.find(p=>{if(p.hid)return 0;const[a,b]=toS(p.x,p.y,.8);return Math.hypot(a-x,b-y)<16*Math.max(1,S())});if(p){p.say=pick(p.s);p.st=3.2;p.nx=20;utter(p,p.say,1);return}
+ const a=((x-W/2)/S()+cam[0])/24,B0=((y-H/2)/S()+cam[1]);
+ const hit=(u,v,n,h)=>{for(let z=0;z<=h;z+=.4){const b=(B0+z*24)/12,X=(a+b)/2,Y=(b-a)/2;if(X>=u&&X<=u+n&&Y>=v&&Y<=v+n)return 1}};
+ const i=[8,7,5,6,4,2,3,1,0].find(i=>hit(...lot(i),6,isOpen(lay[i])?0:K[lay[i]].h+1));if(i>=0)choose(lay[i]);else if(hit(TX,TY,10,4))choose('temple')};
+
+ppl=TEAM.map(mk);crowd(18);for(let i=0;i<1200;i++)ppl.forEach(p=>p.nui||step(p,.05));ppl.forEach(p=>{p.st=0});
+build();panel();pl();sk();size();const ro=new ResizeObserver(size);ro.observe(cv);requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
