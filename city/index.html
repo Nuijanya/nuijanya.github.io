@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>เมืองบริหารแบบโซโล่</title>
-<meta name="description" content="แตะบ้านแต่ละหลังเพื่อเปิดหลังคาดูข้างใน เปิดเสียงฟังชาวเมืองคุยกัน แล้วเดินเล่นในเมืองของนุ้ยได้เลย">
+<meta name="description" content="แตะบ้านเพื่อดูข้างใน แตะคนเพื่อฟังว่าเขาคิดอะไรอยู่ แล้วเดินเล่นในเมืองของนุ้ยได้เลย">
 <meta property="og:title" content="เมืองบริหารแบบโซโล่">
-<meta property="og:description" content="แตะบ้านแต่ละหลังเพื่อเปิดหลังคาดูข้างใน เปิดเสียงฟังชาวเมืองคุยกัน แล้วเดินเล่นในเมืองของนุ้ยได้เลย">
+<meta property="og:description" content="แตะบ้านเพื่อดูข้างใน แตะคนเพื่อฟังว่าเขาคิดอะไรอยู่ แล้วเดินเล่นในเมืองของนุ้ยได้เลย">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&display=swap">
 <style>
@@ -32,24 +32,19 @@ button[aria-pressed=true]{background:var(--sun)}
 #bar{background:var(--deep);color:#fff;padding-block:14px}
 #bar .in{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
 .seg{display:flex;gap:6px}
-#bar label{display:flex;align-items:center;gap:10px}
-#bar input{accent-color:var(--sun);width:130px;height:44px}
-#film{margin-left:auto;background:var(--coral);border-color:var(--coral);color:#fff}
-#room{background:var(--sun)}
-.scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px}
+#bar .in{gap:10px}
+#tabs{margin-top:4px}
+#card{position:absolute;left:max(4vw,16px);bottom:16px;width:min(420px,calc(100% - 94px));background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 6px 24px rgba(18,51,31,.28)}
+#card[hidden],#hint[hidden]{display:none}
+#card h2{font-size:21px;padding-right:44px}
+#card p{margin-top:6px;line-height:1.55}
+#card a{display:inline-block;margin-top:4px;padding-block:8px;color:var(--ink);font-weight:700}
+#shut{position:absolute;right:8px;top:8px;width:44px;padding:0;border:0;font-size:24px;background:none}
+#hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:var(--sun);font-weight:700;padding:10px 18px;border-radius:12px;white-space:nowrap;pointer-events:none}
+body{background:var(--deep)}
+.scroll{display:flex;flex-wrap:wrap;gap:8px;width:100%}
 .scroll button{flex:none}
-.scroll button[aria-pressed=true]{background:var(--deep);color:#fff}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 56px;margin-top:20px}
-.two p{font-size:17px;max-width:60ch;margin-top:8px}
-.two a{display:inline-block;margin-top:12px;color:var(--ink);font-weight:700;padding-block:8px}
-.form{display:grid;gap:12px;align-content:start}
-.form label{display:grid;gap:4px;font-weight:600}
-.form input,.form select{width:100%}
-#hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:8px 18px;border-radius:10px;display:none;white-space:nowrap}
-.filming{overflow:hidden}
-.filming #stage{position:fixed;inset:0;height:100%;z-index:9}
-.filming #head,.filming #zoom{display:none}
-.filming.tip #hint{display:block}
+@media(max-width:760px){.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 0}#card{left:12px;bottom:12px;width:calc(100% - 86px);padding:12px 14px}#card h2{font-size:18px}#card p{font-size:15px}#hint{left:12px;transform:none;font-size:15px;padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -57,32 +52,19 @@ button[aria-pressed=true]{background:var(--sun)}
   <canvas id="c" role="img" aria-label="เมืองจำลองมีอาคาร 9 หลัง สถานปฏิบัติธรรมสไตล์จีน และตัวละครเดินไปมา"></canvas>
   <div id="head"><h1>เมืองบริหารแบบโซโล่</h1><p>ธุรกิจคนเดียว ไม่ต้องเหนื่อยคนเดียว</p></div>
   <div id="zoom"><button id="zin" aria-label="ซูมเข้า">+</button><button id="zout" aria-label="ซูมออก">−</button></div>
-  <div id="hint">แตะหน้าจอเพื่อออก</div>
+  <div id="hint">แตะบ้าน หรือแตะคน ได้เลย</div>
+  <div id="card" role="status" hidden><button id="shut" aria-label="ปิดคำอธิบาย">×</button><h2 id="rname"></h2><p id="rtext"></p><a id="rlink" href="#" target="_blank" rel="noopener"></a></div>
 </div>
 
 <div id="bar" class="band"><div class="in">
-  <button id="play" aria-pressed="false">หยุดเดิน</button>
+  <button id="play" hidden>หยุดเดิน</button>
   <div class="seg" id="sky"><button data-s="0">กลางวัน</button><button data-s="1">เย็น</button><button data-s="2">กลางคืน</button></div>
   <button id="roof" aria-pressed="false">เปิดหลังคาทั้งเมือง</button>
   <button id="mus" aria-pressed="false">เปิดดนตรี</button>
   <button id="snd" aria-pressed="false">เปิดเสียงพูด</button>
   <button id="follow" aria-pressed="false">ตามดูนุ้ย</button>
-  <label for="num">ชาวเมือง <input id="num" type="range" min="0" max="40" value="18"> <span id="numv">18</span> คน</label>
-  <button id="film">โหมดถ่ายคลิป</button>
-</div></div>
-
-<section id="room" class="band"><div class="in">
   <div class="scroll" id="tabs"></div>
-  <div class="two">
-    <div><h2 id="rname"></h2><p id="rtext"></p><a id="rlink" href="#"></a></div>
-    <div class="form">
-      <label for="nm">เปลี่ยนชื่ออาคารนี้<input id="nm" type="text" maxlength="24" autocomplete="off"></label>
-      <label for="sw" id="swl">สลับที่กับ<select id="sw"></select></label>
-      <button id="reset">คืนผังเดิม</button>
-      <span>ชื่อและตำแหน่งที่แก้จะจำไว้ในเบราว์เซอร์เครื่องนี้</span>
-    </div>
-  </div>
-</div></section>
+</div></div>
 
 <script>
 {
@@ -154,10 +136,8 @@ const SAY=['อยากเริ่มธุรกิจคนเดียว�
 const YUM=['อร่อย กินแล้วอยากทำเองเลย','ผักล้วนแต่อิ่มจริง','ขออีกจานได้ไหมคะ','เห็ดย่างหอมมาก'];
 const SH=['#e2543c','#ffd738','#3f8fd2','#fff','#f08a2c','#d873a8','#7a4fb0','#2fa39a'],HR=['#17130f','#3b2a1f','#6b4a2f','#26303d'],SK=['#f6d3b3','#edc19d','#d9a27a'];
 
-let names={},lay=[...BASE],sel='home',all=false,at='',trail=false,sky=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,T=0;
-try{const s=JSON.parse(localStorage.getItem('soloCity')||'{}');names=s.names||{};if(s.lay&&[...s.lay].sort().join()===[...BASE].sort().join())lay=s.lay}catch(e){}
-const save=()=>{try{localStorage.setItem('soloCity',JSON.stringify({names,lay}))}catch(e){}};
-const nm=k=>names[k]||K[k].n, isOpen=k=>K[k].g||all||k==sel||k==at, lot=i=>[2+i%3*8,2+(i/3|0)*8];
+let lay=[...BASE],sel='home',all=false,at='',trail=false,sky=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,T=0;
+const nm=k=>K[k].n, isOpen=k=>K[k].g||all||k==sel||k==at, lot=i=>[2+i%3*8,2+(i/3|0)*8];
 
 // ---------- วาดกล่องสามมิติ ----------
 const P=(x,y,z=0)=>[(x-y)*24,(x+y)*12-z*24], memo={};
@@ -372,37 +352,31 @@ let last=0;function loop(t){const dt=Math.max(0,Math.min(.05,(t-last)/1000));las
  if(run){T+=dt;ppl.forEach(p=>step(p,dt));if(snd&&!busy&&R()<dt*.45){const i=lay.findIndex(k=>K[k].talk),l=pick(K[lay[i]].talk),[X,Y]=lot(i);if(voice(l[3],l[2],X+l[0],Y+l[1],1))tk={l,e:T+3.4}}}if(cv.getBoundingClientRect().bottom>0)draw();requestAnimationFrame(loop)}
 
 // ---------- ปุ่มและแผงข้อมูล ----------
-function crowd(n){const v=ppl.filter(p=>!p.n);while(v.length<n)v.push(mk());v.length=n;ppl=[...ppl.filter(p=>p.n),...v];$('numv').textContent=n}
+function crowd(n){const v=ppl.filter(p=>!p.n);while(v.length<n)v.push(mk());v.length=n;ppl=[...ppl.filter(p=>p.n),...v]}
 function panel(){const r=K[sel];$('tabs').innerHTML=['temple',...lay].map(k=>`<button data-k="${k}" aria-pressed="${k==sel}"></button>`).join('');[...$('tabs').children].forEach(b=>b.textContent=nm(b.dataset.k));
- $('rname').textContent=nm(sel);$('rtext').textContent=r.t;const a=$('rlink');a.hidden=!r.l;a.style.display=r.l?'':'none';if(r.l){a.textContent=r.l[0];a.href=r.l[1]}
- if(document.activeElement!=$('nm'))$('nm').value=nm(sel);
- $('swl').style.display=sel=='temple'?'none':'';$('sw').innerHTML='<option value="">เลือกห้อง</option>'+lay.filter(k=>k!=sel).map(k=>`<option value="${k}"></option>`).join('');[...$('sw').options].slice(1).forEach(o=>o.textContent=nm(o.value))}
-function choose(k,move){sel=k;panel();if(move&&!trail){const[X,Y]=lot(lay.indexOf(k));goal=zoom>1.05?(k=='temple'?P(TX+5,TY+5,1.5):P(X+3,Y+3)):null}}
+ $('rname').textContent=nm(sel);$('rtext').textContent=r.t;const a=$('rlink');a.hidden=!r.l;a.style.display=r.l?'':'none';if(r.l){a.textContent=r.l[0];a.href=r.l[1]}}
+const met=()=>$('hint').hidden=true;
+function choose(k,move){sel=k;panel();met();$('card').hidden=false;if(move)$('stage').scrollIntoView({block:'nearest'});if(!trail){const[X,Y]=lot(lay.indexOf(k));goal=zoom>1.05?(k=='temple'?P(TX+5,TY+5,1.5):P(X+3,Y+3)):null;if(goal&&W<760)goal[1]+=70/S()}}
 $('tabs').onclick=e=>{const k=e.target.dataset.k;if(k)choose(k,1)};
-$('nm').oninput=e=>{const v=e.target.value.trim();v?names[sel]=v:delete names[sel];save();panel()};
-$('sw').onchange=e=>{const k=e.target.value;if(!k)return;const a=lay.indexOf(sel),b=lay.indexOf(k);[lay[a],lay[b]]=[lay[b],lay[a]];save();build();choose(sel,1)};
-$('reset').onclick=()=>{names={};lay=[...BASE];save();build();panel()};
+$('shut').onclick=()=>$('card').hidden=true;
 $('roof').onclick=()=>{all=!all;$('roof').setAttribute('aria-pressed',all);$('roof').textContent=all?'ปิดหลังคา':'เปิดหลังคาทั้งเมือง'};
 $('mus').onclick=()=>music(!mus);
 $('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd);$('snd').textContent=snd?'ปิดเสียงพูด':'เปิดเสียงพูด';if(!snd)return hush();const p=ppl.find(p=>p.nui);p.say=p.s[0];p.st=3.2;p.nx=20;utter(p,p.say,1)};
 $('follow').onclick=()=>{trail=!trail;$('follow').setAttribute('aria-pressed',trail);zoomed=true;zoom=trail?Math.max(zoom,2.2):(W<760?1+(760-W)/230:1);goal=trail?null:[30,250]};
-$('num').oninput=e=>crowd(+e.target.value);
+$('play').hidden=run;
 const pl=()=>$('play').textContent=run?'หยุดเดิน':'เดินต่อ';$('play').onclick=()=>{run=!run;pl()};
 const sk=()=>[...$('sky').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==sky));$('sky').onclick=e=>{if(e.target.dataset.s){sky=+e.target.dataset.s;sk()}};
 const zm=f=>{zoomed=true;zoom=Math.max(.8,Math.min(4.5,zoom*f))};$('zin').onclick=()=>zm(1.3);$('zout').onclick=()=>zm(1/1.3);
-const B=document.body;let filmAt=0;
-function film(on){B.classList.toggle('filming',on);B.classList.toggle('tip',on);if(on){filmAt=Date.now();setTimeout(()=>B.classList.remove('tip'),2200);document.documentElement.requestFullscreen?.().catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
-$('film').onclick=()=>film(true);addEventListener('keydown',e=>{if(e.key=='Escape')film(false)});
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)film(false)});
 let dr=null;cv.onpointerdown=e=>{dr=[e.clientX,e.clientY,0];cv.setPointerCapture(e.pointerId)};
 cv.onpointermove=e=>{if(!dr)return;const dx=e.clientX-dr[0],dy=e.clientY-dr[1];dr[2]+=Math.abs(dx)+Math.abs(dy);dr[0]=e.clientX;dr[1]=e.clientY;if(trail&&dr[2]>8){trail=false;$('follow').setAttribute('aria-pressed',false)}goal=null;cam[0]-=dx/S();cam[1]-=dy/S();clampCam()};
 cv.onpointercancel=()=>dr=null;
-cv.onpointerup=e=>{const d=dr;dr=null;if(!d||d[2]>8)return;if(B.classList.contains('filming')){if(Date.now()-filmAt>400)film(false);return}
+cv.onpointerup=e=>{const d=dr;dr=null;if(!d||d[2]>8)return;
  const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
- const p=ppl.find(p=>{if(p.hid)return 0;const[a,b]=toS(p.x,p.y,.8);return Math.hypot(a-x,b-y)<16*Math.max(1,S())});if(p){p.say=pick(p.s);p.st=3.2;p.nx=20;utter(p,p.say,1);return}
+ const p=ppl.find(p=>{if(p.hid)return 0;const[a,b]=toS(p.x,p.y,.8);return Math.hypot(a-x,b-y)<16*Math.max(1,S())});if(p){met();p.say=pick(p.s);p.st=3.2;p.nx=20;utter(p,p.say,1);return}
  const a=((x-W/2)/S()+cam[0])/24,B0=((y-H/2)/S()+cam[1]);
  const hit=(u,v,n,h)=>{for(let z=0;z<=h;z+=.4){const b=(B0+z*24)/12,X=(a+b)/2,Y=(b-a)/2;if(X>=u&&X<=u+n&&Y>=v&&Y<=v+n)return 1}};
  const i=[8,7,5,6,4,2,3,1,0].find(i=>hit(...lot(i),6,isOpen(lay[i])?0:K[lay[i]].h+1));if(i>=0)choose(lay[i]);else if(hit(TX,TY,10,4))choose('temple')};
+
 
 ppl=TEAM.map(mk);crowd(18);for(let i=0;i<1200;i++)ppl.forEach(p=>p.nui||step(p,.05));ppl.forEach(p=>{p.st=0});
 build();panel();pl();sk();size();const ro=new ResizeObserver(size);ro.observe(cv);requestAnimationFrame(loop);
