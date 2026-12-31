@@ -806,7 +806,7 @@ $('tabs').onclick=e=>{const k=e.target.dataset.k;if(k)choose(k,1)};
 $('shut').onclick=()=>{$('card').hidden=true;wide()};
 $('roof').onclick=()=>{all=!all;$('roof').setAttribute('aria-pressed',all);$('roof').textContent=all?'ปิดหลังคา':'เปิดหลังคาทั้งเมือง'};
 // ---------- พาเดิน 5 ขั้น : หน้าแรกเป็นคำชี้แจง แล้วหายใจทีละขั้น กดไปต่อเองเมื่อพร้อม ----------
-let touring=0,GUIDE;
+let touring=0,GUIDE,gsnd=false;const sndSet=on=>{snd=on;$('snd').setAttribute('aria-pressed',on);$('snd').textContent=on?'ปิดเสียงพูด':'เปิดเสียงพูด'};
 let fs='start',ft=0,fr=0,quietBefore=false;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const PUT=['ทรัพย์สินมีค่า','กระเป๋าและสัมภาระ','เรื่องหนักที่แบกมา','รองเท้า'];let kept=[];
 const PG=['story','why','start','lock',0,'bow',1,2,3,4,'end'];
@@ -851,7 +851,7 @@ $('cn').onclick=()=>{hi.currentTime=0;hi.play().catch(()=>{});$('abell').hidden=
 function face(){const m=mk({n:'นุ้ย',c:'#8db2f0',h:'#17130f',s:['']}),old=g;Object.assign(m,{nui:1,x:0,y:0,f:1,mv:0,ph:0,q:[],vr:1,k:SK[0]});g=$('ava').getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,152,152);g.setTransform(3.4,0,0,3.4,76,165);try{man(m)}finally{g=old}}
 $('aq').onclick=e=>{const b=e.target.closest('button');if(!b)return;hi.pause();const[q,a,to,iki]=QA[b.dataset.i],top=bubble(q,1);bubble(a.replace('{menu}',today()));if(iki){const f=document.createElement('div');f.className='iki';f.innerHTML=IKI;const m=f.querySelector('.more'),x=f.querySelector('#ikid');m.onclick=()=>{x.hidden=!x.hidden;m.setAttribute('aria-expanded',!x.hidden)};$('alog').append(f)}const d=document.createElement('div');d.className='do';for(const[w,k]of to){const x=document.createElement(K[k]?'button':'a');x.textContent=w;if(K[k])x.onclick=()=>{after=()=>choose(k,1);$('ask').close()};else{x.href=k;x.target='_blank';x.rel='noopener'}d.append(x)}$('alog').append(d);b.remove();top.tabIndex=-1;top.focus({preventScroll:true});top.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})};
 $('tell').href=YT;$('ax').onclick=()=>$('ask').close();$('ask').onclose=()=>{hi.pause();if(hushed&&!snd)$('snd').click();hushed=false;const f=after;after=null;if(f)f()};
-$('gotour').onclick=()=>{after=()=>stop(0);$('ask').close()};
+$('gotour').onclick=()=>{gsnd=!snd&&!hushed;sndSet(true);hushed=false;after=null;$('ask').close();stop(0)};
 // ---------- ไกด์พาชมเมือง ----------
 const GSAY=['ยินดีต้อนรับค่ะ เริ่มที่บ้านนุ้ย ใจกลางเมือง','ที่นี่คือสตูดิโอ นุ้ยทำคลิปแบ่งปันที่นี่ค่ะ','ร้านอีบุ๊ก แวะเลือกดูได้ตามสบายค่ะ','ครัวเปิดวีแกน เมนูเปลี่ยนทุกวันค่ะ','สถานปฏิบัติธรรม เดินเบาๆ นะคะ','อุทยานเหลียนฮวา นั่งพักริมน้ำได้เลยค่ะ','สุดท้ายคือสภาใจนิ่ง ที่พักใจของทุกคนค่ะ'];
 const STOPS=['home','studio','shop','open','temple','lake','calm'];let was=null;
@@ -859,7 +859,7 @@ function stop(i){if(trail)$('follow').click();if(!GUIDE){GUIDE=mk({n:'ไกด�
  const k=STOPS[i],[X,Y]=lot(Math.max(0,lay.indexOf(k)));touring=0;hush();choose(k);[GUIDE.x,GUIDE.y]=k=='temple'?[TX+5.8,-2.4]:k=='lake'?[EX(4.5),EY(9.7)]:k=='calm'?[GX+2.6,GY+.4]:[X+4.6,Y+6.5];Object.assign(GUIDE,{f:-1,mv:0,say:GSAY[i],st:9});touring=i+1;
  zgo=null;zoomed=true;zoom=W<760?Math.max(was[0],3.3):1.9;goal=P(GUIDE.x-(k=='calm'?3:1.6),GUIDE.y-(k=='calm'?0:2.6),1.2);if(W<760)goal[1]+=60/S();const c=document.querySelector('#card');if(c)c.hidden=true;
  $('tour').hidden=false;$('tname').textContent=`ไกด์พาชมเมือง ${i+1}/${STOPS.length}: ${nm(k)}`;$('tsay').textContent=GSAY[i];$('tnext').textContent=i<STOPS.length-1?'ไปต่อ':'จบทัวร์';$('stage').scrollIntoView({block:'nearest'});utter(GUIDE,GSAY[i],1)}
-function endTour(){if(!touring)return;touring=0;zgo=null;$('tour').hidden=true;hush();[zoom,zoomed]=was;goal=HOME()}
+function endTour(){if(!touring)return;touring=0;zgo=null;$('tour').hidden=true;hush();if(gsnd)sndSet(false);gsnd=false;[zoom,zoomed]=was;goal=HOME()}
 $('tnext').onclick=()=>touring&&touring<STOPS.length?stop(touring):endTour();$('tx').onclick=endTour;
 const spotOf=k=>{const[X,Y]=lot(Math.max(0,lay.indexOf(k)));return k=='temple'?P(TX+5,TY+5,1.5):k=='lake'?P(EX(4.6),EY(4.8)):k=='calm'?P(CX+6.6,CY+5,1):k=='sala'?P(DX+2,DY,3):P(X+3,Y+3,K[k].g?0:K[k].h/2)};
 // ขนาดภาพที่พอดีอาคาร และเลื่อนให้พ้นกล่องข้อความ
@@ -882,7 +882,7 @@ const ends=()=>{const e=$('tabs');$('tl').disabled=e.scrollLeft<4;$('tr').disabl
 function seeTab(){const e=$('tabs'),b=e.querySelector('[aria-pressed=true]');if(b)e.scrollLeft=b.offsetLeft-e.offsetLeft-(e.clientWidth-b.offsetWidth)/2;ends()}
 $('tl').onclick=()=>slide(-1);$('tr').onclick=()=>slide(1);$('tabs').onscroll=ends;addEventListener('resize',ends);setTimeout(ends,400);
 $('mus').onclick=()=>music(!mus);
-$('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd);$('snd').textContent=snd?'ปิดเสียงพูด':'เปิดเสียงพูด';if(!snd)return hush();const p=ppl.find(p=>p.nui);p.say=p.s[0];p.st=3.2;p.nx=20;utter(p,p.say,1)};
+$('snd').onclick=()=>{gsnd=false;sndSet(!snd);if(!snd)return hush();if(touring)return utter(GUIDE,GSAY[touring-1],1);const p=ppl.find(p=>p.nui);p.say=p.s[0];p.st=3.2;p.nx=20;utter(p,p.say,1)};
 $('follow').onclick=()=>{zgo=null;trail=!trail;$('follow').setAttribute('aria-pressed',trail);zoomed=true;zoom=trail?Math.max(zoom,2.2):(W<760?1+(760-W)/230:1);goal=trail?null:HOME()};
 $('play').hidden=run;
 const pl=()=>$('play').textContent=run?'หยุดเดิน':'เดินต่อ';$('play').onclick=()=>{run=!run;pl()};
