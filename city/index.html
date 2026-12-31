@@ -193,6 +193,28 @@ footer{color:#fff;text-align:center;padding:14px 16px 24px;font-size:15px}
 #stage:has(#tour:not([hidden])) :is(#into),#stage:has(#card:not([hidden])) :is(#into){display:none}
 }
 /*phone-end*/
+/*ux*/
+#wel{position:absolute;z-index:3;left:50%;bottom:24px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));background:#fff;border-radius:18px;padding:18px;box-shadow:0 8px 30px rgba(18,51,31,.35);text-align:center}
+#wel[hidden],#nextp[hidden],#tprev[hidden]{display:none}
+#wel h2{font-size:22px;line-height:1.35}#wel p{margin:4px 0 14px;line-height:1.5}
+#wel button{display:block;width:100%;font-size:19px;line-height:1.3;padding:10px 12px;min-height:56px}#wel button+button{margin-top:10px}#wel button small{display:block;font-size:14px;font-weight:600}
+#wel .a,#nextp,#pick .g .gd{background:var(--sun)}
+#stage:has(#wel:not([hidden])) :is(#into,#call,#zoom,#turn,#whole){display:none}
+#stage:has(#tour:not([hidden])) #whole{display:none}
+#call{background:#fff}
+#pick .g .gd{grid-column:1/-1}
+#nextp{display:block;width:100%;flex:none;margin-top:10px;font-size:17px;min-height:46px;line-height:1.3}
+#walk.sec{background:#fff}
+#tprev{margin-right:8px}
+@media(max-width:760px) and (orientation:portrait){
+#wel{bottom:10px;padding:14px}#wel h2{font-size:20px}#wel p{margin-bottom:10px}
+#tour{grid-template-columns:1fr 1fr}#tour b{grid-area:1/1/2/3;padding-right:44px}#tx{grid-area:1/2}#tour p{grid-column:1/-1}#tprev{grid-area:3/1;margin:6px 0 0}#tnext{grid-area:3/2;margin:6px 0 0}#tprev[hidden]+#tnext{grid-column:1/-1}
+}
+@media(orientation:landscape) and (max-height:500px){
+#tour{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}#tour b{grid-area:1/1/2/3;padding-right:44px}#tx{position:static;grid-area:1/2;justify-self:end;height:36px;min-height:36px;line-height:1}#tour p{grid-column:1/-1;margin:0}#tprev{grid-area:3/1;margin:4px 0 0}#tnext{grid-area:3/2;margin:4px 0 0}#tprev[hidden]+#tnext{grid-column:1/-1}
+#wel{left:10px;bottom:10px;transform:none;width:min(330px,52vw);padding:12px 14px}#wel h2{font-size:18px}#wel p{font-size:15px;margin:2px 0 8px}#wel button{font-size:17px;min-height:48px;padding:5px 10px}#wel button+button{margin-top:8px}
+}
+/*ux-end*/
 </style>
 </head>
 <body>
@@ -221,12 +243,13 @@ footer{color:#fff;text-align:center;padding:14px 16px 24px;font-size:15px}
   <div id="zoom"><button id="zin" aria-label="ซูมเข้า">+</button><button id="zout" aria-label="ซูมออก">−</button></div>
   <button id="call" aria-haspopup="dialog"><svg viewBox="40 50 190 108" aria-hidden="true"><path d="M55 78h160c0 44-30 74-80 74s-80-30-80-74z" fill="#d79a2b"/><path d="M196 78h19c0 44-30 74-80 74 40-8 58-34 61-74z" fill="#b87b1c"/><ellipse cx="135" cy="78" rx="80" ry="19" fill="#f4c95d"/><ellipse cx="135" cy="80" rx="68" ry="13" fill="#9c6414"/></svg>เรียกนุ้ย</button>
   <button id="turn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="12" width="20" height="10" rx="2"/><path d="M8 8c0-4 3-6 8-6M13 -.5 16 2l-3 2.500"/></svg><span>ดูแนวนอน</span></button>
-  <div id="tour" role="status" hidden><button id="tx" aria-label="จบทัวร์">×</button><b id="tname"></b><p id="tsay"></p><button id="tnext"></button></div>
+  <div id="tour" role="status" hidden><button id="tx" aria-label="จบทัวร์">×</button><b id="tname"></b><p id="tsay"></p><button id="tprev" hidden>ย้อนกลับ</button><button id="tnext"></button></div>
+  <div id="wel" role="group" aria-label="เลือกว่าจะไปไหน" hidden></div>
   <button id="into" aria-haspopup="dialog"><span></span><small></small></button>
   <dialog id="pick" aria-labelledby="pickt"><div class="t"><h2 id="pickt">อยากเข้าไปดูที่ไหน</h2><button id="pickx">ปิด ×</button></div><div class="g"></div></dialog>
   <button id="whole"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V4h5M21 9V4h-5M3 15v5h5M21 15v5h-5"/></svg><span>ดูทั้งเมือง</span></button>
   <div id="hint">แตะบ้าน หรือแตะคน ได้เลย</div>
-  <div id="card" role="status" hidden><button id="shut" aria-label="ปิดคำอธิบาย">×</button><h2 id="rname"></h2><p id="rtext"></p><button id="walk">เดินเข้าไปดู 360°</button><span id="go" hidden><span id="ems"></span><button id="go5">เริ่มเดิน 5 ขั้น</button> <button id="why">เรื่องราวของที่นี่</button></span><a id="rlink" href="#" target="_blank" rel="noopener"></a></div>
+  <div id="card" role="status" hidden><button id="shut" aria-label="ปิดคำอธิบาย">×</button><h2 id="rname"></h2><p id="rtext"></p><button id="nextp" hidden></button><button id="walk">เดินเข้าไปดู 360°</button><span id="go" hidden><span id="ems"></span><button id="go5">เริ่มเดิน 5 ขั้น</button> <button id="why">เรื่องราวของที่นี่</button></span><a id="rlink" href="#" target="_blank" rel="noopener"></a></div>
 </div>
 
 <div id="bar" class="band"><div class="in">
@@ -707,7 +730,7 @@ const wa=new Audio();wa.loop=true;wa.preload='none';wa.src='audio/lake.mp3'; // 
 const nearLake=()=>{const[a,b]=toS(EX(5),EY(5));return Math.max(0,1-Math.hypot(a-W/2,b-H/2)/Math.max(W,H)/.75)};
 const duck=dt=>{if(mus)bg.volume+=((busy?.4:1)-bg.volume)*Math.min(1,dt*3);if(mus)wa.volume+=((.12+.88*nearLake())*(busy?.5:1)-wa.volume)*Math.min(1,dt*3)};
 const music=on=>{mus=on;$('mus').setAttribute('aria-pressed',on);$('mus').textContent=on?'ปิดดนตรี':'เปิดดนตรี';if(on)wa.play().catch(()=>{});else wa.pause();if(on)bg.play().catch(()=>{if(mus&&bg.paused&&!document.hidden)music(false)});else bg.pause()};
-document.addEventListener('visibilitychange',()=>{if(!mus)return;if(document.hidden){bg.pause();wa.pause()}else wa.play().catch(()=>{}),bg.play().catch(()=>music(false))});
+document.addEventListener('visibilitychange',()=>{if(!mus||$('ask').open)return;if(document.hidden){bg.pause();wa.pause()}else wa.play().catch(()=>{}),bg.play().catch(()=>music(false))});
 const hush=()=>{turn++;busy=false;au.pause()};
 au.onended=au.onerror=()=>{busy=false;freeAt=performance.now()+700};
 function voice(v,w,x,y,rate,first,ours){if(!snd||touring&&!first)return true;if(chat&&!first&&!ours)return false;const id=VO[v+'|'+w];if(id==null)return !busy;const[a,b]=toS(x,y),far=Math.hypot(a-W/2,b-H/2)/Math.max(W,H);
@@ -886,17 +909,18 @@ const QA=[
 const IKI="<figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 360\" role=\"img\" aria-label=\"แผนภาพอิคิไก 4 วงกลม: สิ่งที่คุณรัก สิ่งที่คุณเก่ง สิ่งที่โลกต้องการ สิ่งที่ทำเงินได้ ตรงกลางที่ซ้อนกันครบคืออิคิไก จุดสมดุล\" text-anchor=\"middle\"><circle cx=\"180\" cy=\"118\" r=\"108\" fill=\"#f7a8a0\" fill-opacity=\".62\" stroke=\"#12331f\" stroke-width=\"1.5\"/><circle cx=\"118\" cy=\"180\" r=\"108\" fill=\"#8fc7ee\" fill-opacity=\".62\" stroke=\"#12331f\" stroke-width=\"1.5\"/><circle cx=\"242\" cy=\"180\" r=\"108\" fill=\"#8fd6a4\" fill-opacity=\".62\" stroke=\"#12331f\" stroke-width=\"1.5\"/><circle cx=\"180\" cy=\"242\" r=\"108\" fill=\"#ffd738\" fill-opacity=\".62\" stroke=\"#12331f\" stroke-width=\"1.5\"/><circle cx=\"180\" cy=\"180\" r=\"45\" fill=\"#17472c\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"180\" y=\"177\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\">อิคิไก</text><text x=\"180\" y=\"199\" font-size=\"15\" font-weight=\"800\" fill=\"#ffd738\">จุดสมดุล</text><text x=\"180\" y=\"46\" font-size=\"17\" font-weight=\"700\" fill=\"#12331f\">สิ่งที่คุณรัก</text><text x=\"44\" y=\"176\" font-size=\"16\" font-weight=\"700\" fill=\"#12331f\">สิ่งที่</text><text x=\"44\" y=\"198\" font-size=\"16\" font-weight=\"700\" fill=\"#12331f\">คุณเก่ง</text><text x=\"315\" y=\"165\" font-size=\"16\" font-weight=\"700\" fill=\"#12331f\">สิ่งที่</text><text x=\"315\" y=\"187\" font-size=\"16\" font-weight=\"700\" fill=\"#12331f\">โลก</text><text x=\"315\" y=\"210\" font-size=\"16\" font-weight=\"700\" fill=\"#12331f\">ต้องการ</text><text x=\"180\" y=\"326\" font-size=\"17\" font-weight=\"700\" fill=\"#12331f\">สิ่งที่ทำเงินได้</text><text x=\"111\" y=\"108\" font-size=\"12.5\" font-weight=\"600\" fill=\"#12331f\">Passion</text><text x=\"111\" y=\"126\" font-size=\"12.5\" font-weight=\"600\" fill=\"#12331f\">ความหลงใหล</text><text x=\"249\" y=\"108\" font-size=\"13\" font-weight=\"600\" fill=\"#12331f\">Mission</text><text x=\"249\" y=\"126\" font-size=\"13\" font-weight=\"600\" fill=\"#12331f\">พันธกิจ</text><text x=\"111\" y=\"244\" font-size=\"13\" font-weight=\"600\" fill=\"#12331f\">Profession</text><text x=\"111\" y=\"262\" font-size=\"13\" font-weight=\"600\" fill=\"#12331f\">อาชีพ</text><text x=\"249\" y=\"236\" font-size=\"13\" font-weight=\"600\" fill=\"#12331f\">Vocation</text><text x=\"249\" y=\"254\" font-size=\"13\" font-weight=\"600\" fill=\"#12331f\">งานตาม</text><text x=\"249\" y=\"272\" font-size=\"13\" font-weight=\"600\" fill=\"#12331f\">กระแส</text></svg><div class=\"bal\"><b>จุดสมดุล = รัก + เก่ง + โลกต้องการ + ทำเงินได้</b><br>มีรายได้จากงานที่รัก และยังมีเวลาดูแลกาย ใจ และคนที่เรารัก</div><figcaption>แผนภาพ 4 วงกลมคิดโดย Andrés Zuzunaga (สเปน)<br>Marc Winn นำมาใช้กับคำว่า Ikigai ในปี 2014<br>วาดใหม่และเพิ่มเรื่องชีวิตสมดุล โดยช่องบริหารแบบโซโล่</figcaption></figure><button class=\"more\" aria-expanded=\"false\" aria-controls=\"ikid\">อ่านโดยละเอียดลึกซึ้ง</button><div id=\"ikid\" hidden><h3>1. ความหมายของแต่ละหมวด (4 วงกลมของ Ikigai)</h3><dl><dt>สิ่งที่คุณรัก (What you LOVE)</dt><dd>เรื่องที่คุณทำแล้วมีพลัง มีความสุข สนุกกับมันได้โดยไม่ต้องมีใครบังคับ (Passion / Joy)</dd><dt>สิ่งที่คุณเก่ง (What you are GOOD AT)</dt><dd>ทักษะ ประสบการณ์ หรือพรสวรรค์ที่คุณทำได้ดีกว่าคนทั่วไป และคนอื่นยอมรับในฝีมือ (Skill / Mastery)</dd><dt>สิ่งที่โลกต้องการ (What the world NEEDS)</dt><dd>ปัญหาของสังคมหรือผู้คนที่มีอยู่จริง และต้องการคนเข้ามาช่วยแก้ไขหรือเติมเต็ม (Demand / Impact)</dd><dt>สิ่งที่ทำเงินได้ (What you can be PAID FOR)</dt><dd>คุณค่าที่ตลาดยินดีควักกระเป๋าจ่ายเพื่อแลกกับผลลัพธ์นั้น (Monetization / Market Value)</dd></dl><h3>2. สมการของ Ikigai (เข้าใจง่ายในบรรทัดเดียว)</h3><dl><dt>รัก + เก่ง = Passion (ความหลงใหล)</dt><dd>ทำแล้วฟิน เก่งด้วย แต่ถ้าไม่มีคนต้องการก็ยังไม่มีรายได้</dd><dt>รัก + โลกต้องการ = Mission (พันธกิจ)</dt><dd>มีอุดมการณ์ อยากช่วยโลก แต่ถ้าไม่เก่งพอหรือไม่มีคนจ่ายก็จะเหนื่อยฟรี</dd><dt>เก่ง + ทำเงินได้ = Profession (อาชีพ)</dt><dd>หาเงินเก่ง มั่นคง แต่อาจรู้สึกเฉยๆ หรือหมดไฟในระยะยาว</dd><dt>โลกต้องการ + ทำเงินได้ = Vocation (งานที่ได้เงินตามกระแส)</dt><dd>ตลาดต้องการและทำเงินได้ แต่ถ้าไม่ได้รักหรือไม่ได้เก่งจริงจะทำได้ไม่นาน</dd></dl><h3>3. จุดสมดุล: ทำเงินได้ แบบใช้ชีวิตสมดุล</h3><dl><dt>รัก + เก่ง + โลกต้องการ + ทำเงินได้ = อิคิไก (จุดสมดุล)</dt><dd>ทำแล้วมีความสุข คนได้ประโยชน์ และมีรายได้ โดยไม่ต้องแลกด้วยสุขภาพหรือเวลาของชีวิตทั้งหมด</dd><dt>มี Passion และโลกต้องการแล้ว แต่ยังไม่มีรายได้</dt><dd>เลือก 1 อย่างที่คนมาขอให้ช่วยบ่อย ลองตั้งราคาเล็กๆ แล้วดูว่ามีคนยินดีจ่ายไหม</dd><dt>มีรายได้แล้ว แต่เหนื่อยเกินไป</dt><dd>กำหนดจำนวนงานที่รับ เวลาเลิกงาน และวันพัก ให้ชีวิตยังมีที่ว่าง</dd><dt>ยังไม่ครบ 4 วง</dt><dd>ไม่เป็นไรค่ะ ค่อยๆ ขยับเข้าหาตรงกลางทีละนิดก็พอ</dd></dl></div>";
 let ac=null,beat=0,hushed=false,after=null;
 // เสียงขันทิเบตสังเคราะห์เอง: หลายความถี่ค่อยๆ จางใน 6 วินาที
-function ding(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const n=ac.currentTime;[[196,.3,6],[197.3,.22,6],[531,.13,4.2],[533.5,.09,4],[1010,.05,2.2],[1640,.025,1]].forEach(([f,v,d])=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f;a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(v,n+.012);a.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(a).connect(ac.destination);o.start(n);o.stop(n+d)})}catch(e){}}
+let gm=null;const hum=()=>{if(gm){gm.gain.setTargetAtTime(0,ac.currentTime,.12);gm=null}};
+function ding(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();if(!gm){gm=ac.createGain();gm.connect(ac.destination)}const n=ac.currentTime;[[196,.3,6],[197.3,.22,6],[531,.13,4.2],[533.5,.09,4],[1010,.05,2.2],[1640,.025,1]].forEach(([f,v,d])=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f;a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(v,n+.012);a.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(a).connect(gm);o.start(n);o.stop(n+d)})}catch(e){}}
 const beats=()=>[...$('beats').children].forEach((e,i)=>e.className=i<beat?'on':'');
 $('gong').onclick=()=>{ding();const b=$('gong');b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),1900);if(beat>=3)return;beat++;beats();$('bcount').textContent=beat<3?`เคาะแล้ว ${beat} ครั้ง อีก ${3-beat} ครั้ง`:'ครบ 3 ครั้งแล้ว กดเรียกนุ้ยได้เลย';$('cn').disabled=beat<3};
-$('call').onclick=()=>{endTour();beat=0;beats();$('bcount').textContent='แตะที่ระฆังได้เลย';$('cn').disabled=true;$('abell').hidden=false;$('achat').hidden=true;hushed=snd;if(snd)$('snd').click();$('ask').showModal();$('gong').focus()};
+$('call').onclick=()=>{endTour();beat=0;beats();$('bcount').textContent='แตะที่ระฆังได้เลย';$('cn').disabled=true;$('abell').hidden=false;$('achat').hidden=true;hushed=false;sndSet(false);hush();kans=null;if(mus){bg.pause();wa.pause()}$('ask').showModal();$('gong').focus()};
 const bubble=(w,me)=>{const p=document.createElement('p');p.textContent=w;if(me)p.className='me';$('alog').append(p);return p};
 const hi=new Audio('audio/hello.mp3');hi.preload='none'; // เสียงนุ้ยทักตอนถูกเรียก
-$('cn').onclick=()=>{hi.currentTime=0;hi.play().catch(()=>{});$('abell').hidden=true;$('achat').hidden=false;$('alog').innerHTML='';bubble(HELLO);$('aq').innerHTML=QA.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join('');$('ask').scrollTop=0;face();$('aname').focus({preventScroll:true})};
+$('cn').onclick=()=>{hum();hi.currentTime=0;hi.play().catch(()=>{});$('abell').hidden=true;$('achat').hidden=false;$('alog').innerHTML='';bubble(HELLO);$('aq').innerHTML=QA.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join('');$('ask').scrollTop=0;face();$('aname').focus({preventScroll:true})};
 // วาดตัวนุ้ยคนเดียวกับในเมืองลงวงกลม
 function face(){const m=mk({n:'นุ้ย',c:'#8db2f0',h:'#17130f',s:['']}),old=g;Object.assign(m,{nui:1,x:0,y:0,f:1,mv:0,ph:0,q:[],vr:1,k:SK[0]});g=$('ava').getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,152,152);g.setTransform(3.4,0,0,3.4,76,165);try{man(m)}finally{g=old}}
 $('aq').onclick=e=>{const b=e.target.closest('button');if(!b)return;hi.pause();const[q,a,to,iki]=QA[b.dataset.i],top=bubble(q,1);bubble(a.replace('{menu}',today()));if(iki){const f=document.createElement('div');f.className='iki';f.innerHTML=IKI;const m=f.querySelector('.more'),x=f.querySelector('#ikid');m.onclick=()=>{x.hidden=!x.hidden;m.setAttribute('aria-expanded',!x.hidden)};$('alog').append(f)}const d=document.createElement('div');d.className='do';for(const[w,k]of to){const x=document.createElement(K[k]?'button':'a');x.textContent=w;if(K[k])x.onclick=()=>{after=()=>choose(k,1);$('ask').close()};else{x.href=k;x.target='_blank';x.rel='noopener'}d.append(x)}$('alog').append(d);b.remove();top.tabIndex=-1;top.focus({preventScroll:true});top.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})};
-$('tell').href=YT;$('ax').onclick=()=>$('ask').close();$('ask').onclose=()=>{hi.pause();if(hushed&&!snd)$('snd').click();hushed=false;const f=after;after=null;if(f)f()};
+$('tell').href=YT;$('ax').onclick=()=>$('ask').close();$('ask').onclose=()=>{hi.pause();hum();if(mus){wa.play().catch(()=>{});bg.play().catch(()=>music(false))}if(hushed&&!snd)$('snd').click();hushed=false;const f=after;after=null;if(f)f()};
 $('gotour').onclick=()=>{gsnd=!snd&&!hushed;sndSet(true);hushed=false;after=null;$('ask').close();stop(0)};
 // ---------- ไกด์พาชมเมือง ----------
 const GSAY=['ยินดีต้อนรับค่ะ เริ่มที่บ้านนุ้ย ใจกลางเมือง','ที่นี่คือสตูดิโอ นุ้ยทำคลิปแบ่งปันที่นี่ค่ะ','ร้านอีบุ๊ก แวะเลือกดูได้ตามสบายค่ะ','ครัวเปิดวีแกน เมนูเปลี่ยนทุกวันค่ะ','สถานปฏิบัติธรรม เดินเบาๆ นะคะ','อุทยานเหลียนฮวา นั่งพักริมน้ำได้เลยค่ะ','สุดท้ายคือสภาใจนิ่ง ที่พักใจของทุกคนค่ะ'];
@@ -917,7 +941,7 @@ const moreB=document.querySelector('#more'),opts=on=>{if(!moreB)return;$('bar').
 const choose0=choose;choose=(k,m)=>{opts(false);if(bare)whole(0);if(touring){endTour();goal=null}choose0(k,m);seeTab();zoomIn(k)};
 // เดินเข้าไปข้างในแบบ 360 องศา (tour.js)
 const been=new Set(),last12=()=>Object.keys(K).every(k=>k=='sala'||been.has(k));let led=false;
-const inOpts=k=>({name:nm(k),link:k=='sala'?K[k].l:k=='seminar'?['คุยงานกับนุ้ยเป็นการส่วนตัว','https://docs.google.com/forms/d/1OGWDj33aB8E1kEOE0kBgsmxVDxcKEjU4cC2Hw9HCXfU/viewform']:null,season,sky,still,menu:today(),EMI,FIVE,man:(c,p)=>{const old=g;g=c;g.save();g.translate(85,p.sit?196:224);g.scale(4.35,4.35);try{man(p)}finally{g.restore();g=old}},done:()=>{inside=0;if(hushed&&!snd)$('snd').click();hushed=false;been.add(k);if(!led&&k!='sala'&&last12()){led=true;choose('sala',1);$('rtext').textContent='ชมครบ 12 ที่แล้วค่ะ ที่สุดท้ายอยู่ปลายสะพานทอง\n\n'+K.sala.t}else zoomIn(sel);$('walk').focus({preventScroll:true})}});
+const inOpts=k=>({name:nm(k),link:k=='sala'?K[k].l:k=='seminar'?['คุยงานกับนุ้ยเป็นการส่วนตัว','https://docs.google.com/forms/d/1OGWDj33aB8E1kEOE0kBgsmxVDxcKEjU4cC2Hw9HCXfU/viewform']:null,season,sky,still,menu:today(),EMI,FIVE,man:(c,p)=>{const old=g;g=c;g.save();g.translate(85,p.sit?196:224);g.scale(4.35,4.35);try{man(p)}finally{g.restore();g=old}},done:()=>{inside=0;if(hushed&&!snd)$('snd').click();hushed=false;been.add(k);if(!led&&k!='sala'&&last12()){led=true;choose('sala',1);$('rtext').textContent='ชมครบ 12 ที่แล้วค่ะ ที่สุดท้ายอยู่ปลายสะพานทอง\n\n'+K.sala.t}else{aft();zoomIn(sel)}$('walk').focus({preventScroll:true})}});
 $('walk').onclick=()=>{hushed=snd;if(snd)$('snd').click();const k=sel;zgo=Math.min(4.5,zoom*1.7);setTimeout(()=>{inside=1;if(!Tour.open(k,inOpts(k))){inside=0;$('walk').textContent='เครื่องนี้เปิดภาพสามมิติไม่ได้';$('walk').disabled=true}},still?0:420)};
 Tour.opts=inOpts;
 // ปุ่มใหญ่กลางจอ: ยังไม่เลือกอาคาร = เปิดรายชื่อ, เลือกแล้ว = เข้าไปเลย
@@ -963,6 +987,22 @@ cv.onpointerup=e=>{const d=dr;dr=null;if(!d||d[2]>8)return;
  const i=[8,7,5,6,4,2,3,1,0].find(i=>hit(...lot(i),6,isOpen(lay[i])?0:K[lay[i]].h+1));if(i>=0)choose(lay[i]);else if(hit(TX,TY,10,4))choose('temple');else if(hit(LX,LY,10.8,1))choose('lake');else if(hit(CX,CY,10,3)||hit(GX,GY-2,4.2,1.5)||hit(WA,GY-1,2,1.5)||hit(WA+2,GY-1,2,1.5)||hit(WA+4,GY-1,2,1.5)||hit(WA+6,GY-1,2,1.5))choose('calm');else if(hit(DX-3.5,DY-3.5,7,8)||hit(DX+3,DY-2,4,3)||[0,1,2,3,4,5,6,7].some(i=>hit(DA+i*2,DY-1,2,1.6)))choose('sala')};
 
 
+/*uxjs*/
+// ---------- เส้นทาง: เปิดมาเลือก 1 ใน 2 แล้วทุกจุดมีปุ่มบอกว่าไปไหนต่อ ----------
+const sheet=(h,p,l)=>{const e=$('wel');e.hidden=!h;if(!h)return;e.innerHTML='<h2></h2><p></p>';e.children[0].textContent=h;e.children[1].textContent=p;l.forEach(([t,s,f],i)=>{const b=document.createElement('button');b.textContent=t;if(!i)b.className='a';if(s){const m=document.createElement('small');m.textContent=s;b.append(m)}b.onclick=()=>{sheet();f()};e.append(b)})};
+const guided=()=>{gsnd=!snd;sndSet(true);stop(0)};
+const WAY=[...STOPS,...Object.keys(K).filter(k=>!STOPS.includes(k)&&k!='sala'),'sala'],nextOf=()=>{const n=WAY.length,i=WAY.indexOf(sel);for(let d=1;d<n;d++){const k=WAY[(i+d)%n];if(k!='sala'&&!been.has(k))return k}return been.has('sala')||sel=='sala'?null:'sala'};
+const aft=()=>{const v=been.has(sel),n=v&&nextOf(),b=$('nextp'),a=$('walk');b.hidden=!n;if(n)b.textContent='ที่ต่อไป: '+nm(n);if(!a.disabled){a.textContent=v?'เข้าไปดูอีกครั้ง':'เดินเข้าไปดู 360°';a.classList.toggle('sec',!!n)}};
+$('nextp').onclick=()=>{const n=nextOf();if(n)choose(n,1)};
+const panel1=panel;panel=()=>{panel1();aft()};
+const stop1=stop;stop=i=>{sheet();stop1(i);$('tprev').hidden=!i};
+const choose1=choose;choose=(k,m)=>{sheet();choose1(k,m)};
+$('tprev').onclick=()=>{if(touring>1)stop(touring-2)};
+$('tnext').onclick=()=>{if(touring&&touring<STOPS.length)return stop(touring);endTour();sheet('ครบ '+STOPS.length+' จุดแล้วค่ะ','อยากไปไหนต่อดีคะ',[['เลือกที่เดินเข้าไปดู 360°','',()=>$('into').click()],['เรียกนุ้ย','ถามคำถามได้เลย',()=>$('call').click()],['ดูแผนที่เมือง','',()=>{}]])};
+const into1=$('into').onclick;$('into').onclick=()=>{into1();if(!$('pick').open)return;const b=document.createElement('button');b.className='gd';b.textContent='ให้ไกด์พาชม '+STOPS.length+' จุด';b.onclick=e=>{e.stopPropagation();$('pick').close();guided()};$('pick').querySelector('.g').prepend(b)};
+cv.addEventListener('pointerdown',()=>sheet());
+if(!inl)sheet('ยินดีต้อนรับสู่เมืองของนุ้ย','เริ่มแบบไหนดีคะ',[['ให้ไกด์พาชม '+STOPS.length+' จุด','มีเสียงพูดนำทาง',guided],['เดินดูเอง','แตะอาคารที่สนใจได้เลย',()=>{}]]);
+/*uxjs-end*/
 ppl=TEAM.map(mk);crowd(18);for(let i=0;i<1200;i++)ppl.forEach(p=>p.nui||step(p,.05));ppl.forEach(p=>{p.st=0});
 build();panel();pl();sk();size();cam=HOME();if(inl)try{unpack(JSON.parse(decodeURIComponent(location.hash.slice(6))))}catch(e){}const ro=new ResizeObserver(size);ro.observe(cv);requestAnimationFrame(loop);
 }
