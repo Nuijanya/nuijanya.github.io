@@ -120,9 +120,12 @@ button[aria-pressed=true]{background:var(--sun)}
 body{background:var(--deep)}
 footer small{display:block;max-width:60ch;margin:8px auto 0;font-size:14px}
 footer{color:#fff;text-align:center;padding:14px 16px 24px;font-size:15px}
-.scroll{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+#nav{display:flex;gap:8px;width:100%}
+#nav>button{display:none;flex:none;width:44px;padding:0;font-size:26px;line-height:1;background:var(--sun)}
+#nav>button:disabled{background:#3c6a50;border-color:#3c6a50;color:#a9c4b4;cursor:default}
+.scroll{display:flex;flex-wrap:wrap;gap:8px;flex:1}
 .scroll button{flex:none}
-@media(max-width:760px){.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 0}#card{left:12px;bottom:12px;width:calc(100% - 86px);padding:12px 14px}#card h2{font-size:18px}#card p{font-size:15px}#hint{left:12px;transform:none;font-size:15px;padding:10px 12px}}
+@media(max-width:760px){#stage{height:clamp(420px,70svh,860px)}#nav{order:-1}#nav>button{display:block}#card:not([hidden]){display:flex;flex-direction:column;max-height:calc(100% - 136px)}#card h2,#go,#card a{flex:none}#go button{font-size:14px;padding:8px 9px}.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 0}#card{left:12px;bottom:12px;width:calc(100% - 104px);padding:12px 14px}#card h2{font-size:18px}#card p{font-size:15px;padding-right:12px;max-height:none;flex:0 1 auto}#hint{left:12px;transform:none;font-size:15px;padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -162,7 +165,7 @@ footer{color:#fff;text-align:center;padding:14px 16px 24px;font-size:15px}
   <button id="mus" aria-pressed="false">เปิดดนตรี</button>
   <button id="snd" aria-pressed="false">เปิดเสียงพูด</button>
   <button id="follow" aria-pressed="false">ตามดูนุ้ย</button>
-  <div class="scroll" id="tabs"></div>
+  <div id="nav"><button id="tl" aria-label="เลื่อนดูอาคารทางซ้าย">‹</button><div class="scroll" id="tabs"></div><button id="tr" aria-label="เลื่อนดูอาคารทางขวา">›</button></div>
 </div></div>
 
 <footer>© นุ้ย Nuisolopreneur · บริหารแบบโซโล่<br>ห้ามนำไปใช้ต่อโดยไม่ได้รับอนุญาต<br><small>เนื้อหาเรื่องการดูแลใจเป็นการแบ่งปันเท่านั้น นุ้ยไม่ใช่อาจารย์ทางธรรม อาจารย์ในเมืองเป็นตัวละครสมมติ</small></footer>
@@ -753,7 +756,11 @@ function stop(i){if(trail)$('follow').click();if(!GUIDE){GUIDE=mk({n:'ไกด�
  $('tour').hidden=false;$('tname').textContent=`ไกด์พาชมเมือง ${i+1}/${STOPS.length}: ${nm(k)}`;$('tsay').textContent=GSAY[i];$('tnext').textContent=i<STOPS.length-1?'ไปต่อ':'จบทัวร์';$('stage').scrollIntoView({block:'nearest'});utter(GUIDE,GSAY[i],1)}
 function endTour(){if(!touring)return;touring=0;$('tour').hidden=true;hush();[zoom,zoomed]=was;goal=HOME()}
 $('tnext').onclick=()=>touring&&touring<STOPS.length?stop(touring):endTour();$('tx').onclick=endTour;
-const choose0=choose;choose=(k,m)=>{if(touring){endTour();goal=null}choose0(k,m)};
+const choose0=choose;choose=(k,m)=>{if(touring){endTour();goal=null}choose0(k,m);seeTab()};
+// แถวปุ่มอาคารบนมือถือ: ลูกศรซ้ายขวา และเลื่อนให้เห็นปุ่มที่เลือกเสมอ
+const ends=()=>{const e=$('tabs');$('tl').disabled=e.scrollLeft<4;$('tr').disabled=e.scrollLeft>e.scrollWidth-e.clientWidth-4},slide=d=>$('tabs').scrollBy({left:d*$('tabs').clientWidth*.8,behavior:still?'auto':'smooth'});
+function seeTab(){const e=$('tabs'),b=e.querySelector('[aria-pressed=true]');if(b)e.scrollLeft=b.offsetLeft-e.offsetLeft-(e.clientWidth-b.offsetWidth)/2;ends()}
+$('tl').onclick=()=>slide(-1);$('tr').onclick=()=>slide(1);$('tabs').onscroll=ends;addEventListener('resize',ends);setTimeout(ends,400);
 $('mus').onclick=()=>music(!mus);
 $('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd);$('snd').textContent=snd?'ปิดเสียงพูด':'เปิดเสียงพูด';if(!snd)return hush();const p=ppl.find(p=>p.nui);p.say=p.s[0];p.st=3.2;p.nx=20;utter(p,p.say,1)};
 $('follow').onclick=()=>{trail=!trail;$('follow').setAttribute('aria-pressed',trail);zoomed=true;zoom=trail?Math.max(zoom,2.2):(W<760?1+(760-W)/230:1);goal=trail?null:HOME()};
@@ -778,4 +785,4 @@ build();panel();pl();sk();size();cam=HOME();const ro=new ResizeObserver(size);ro
 </script>
 </body>
 </html>
-<!-- 2026-12-31 23:45 -->
+<!-- 2026-12-31 23:53 -->
