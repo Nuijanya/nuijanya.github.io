@@ -150,6 +150,39 @@ footer{color:#fff;text-align:center;padding:14px 16px 24px;font-size:15px}
 .scroll{display:flex;flex-wrap:wrap;gap:8px;flex:1}
 .scroll button{flex:none}
 @media(max-width:760px){#stage{height:clamp(420px,70svh,860px)}#nav{order:-1}#nav>button{display:block}#card:not([hidden]){display:flex;flex-direction:column;max-height:calc(100% - 136px)}#card h2,#go,#card a{flex:none}#go button{font-size:14px;padding:8px 9px}.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 0}#card{left:12px;bottom:12px;width:calc(100% - 104px);padding:12px 14px}#card h2{font-size:18px}#card p{font-size:15px;padding-right:12px;max-height:112px;flex:0 1 auto}#walk{width:100%;flex:none;margin-top:8px}#sea,#sky{flex-wrap:wrap}#hint{left:12px;transform:none;font-size:15px;padding:10px 12px}}
+/*phone*/
+@media(max-width:760px){
+#stage{height:max(400px,calc(100svh - 66px))}
+#head{padding:7px 14px 8px 12px;border-radius:0 0 14px 0;max-width:74vw}
+#head h1{font-size:18px;line-height:1.3}#head p{display:none}#head #by{display:block;font-size:13px;line-height:1.35}
+#call{right:10px;bottom:118px;width:70px;height:62px;font-size:13px;padding:2px;white-space:nowrap}#call svg{width:34px;height:26px}
+#zoom{right:10px;bottom:14px;gap:6px}#zoom button{width:44px}
+#into{left:10px;right:84px;bottom:14px;font-size:17px;padding:9px 8px}
+#tour{left:8px;right:8px;bottom:8px;width:auto;padding:9px 12px 10px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+#tour b{font-size:16px;line-height:1.35;padding:0}#tour p{grid-column:1;margin:0;font-size:15px;line-height:1.45}
+#tx{position:static;grid-area:1/2;justify-self:end;min-height:36px;height:36px;line-height:1}#tnext{grid-area:2/2;align-self:end;padding:8px 16px}
+#card{left:8px;right:8px;bottom:8px;width:auto}#card:not([hidden]){max-height:min(60%,350px)}#card #rtext{flex:none;max-height:4.8em}#card #ems{display:none}
+#stage:has(#tour:not([hidden])) :is(#call,#zoom,#by),#stage:has(#card:not([hidden])) :is(#call,#zoom,#by){display:none}
+#bar{padding-block:10px}#bar .seg{width:100%}#bar .seg button{flex:1 1 auto;padding:8px 6px;font-size:15px;white-space:nowrap}
+}
+#turn{display:none}
+@media(max-width:760px) and (orientation:portrait){#turn{display:flex}}
+#turn{position:absolute;z-index:2;right:10px;top:10px;align-items:center;gap:6px;padding:4px 10px;font-size:14px;min-height:42px;white-space:nowrap}
+#turn svg{width:22px;height:22px}
+.inl #turn{display:flex}
+#lf{position:fixed;z-index:9;left:0;top:0;border:0;background:#17472c;transform-origin:0 0}
+@media(orientation:landscape) and (max-height:500px){
+#stage{height:max(230px,100svh)}
+#head{padding:5px 12px 6px;border-radius:0 0 12px 0;max-width:50vw}#head h1{font-size:16px;line-height:1.3}#head p,#head #by{display:none}
+#call{right:10px;bottom:112px;width:66px;height:58px;font-size:13px;padding:2px;white-space:nowrap}#call svg{width:32px;height:24px}
+#zoom{right:10px;bottom:10px;gap:6px}#zoom button{width:44px}
+#into{left:12px;right:auto;bottom:12px;transform:none;font-size:17px;padding:8px 18px}#into small{font-size:14px}
+#tour,#card{left:10px;right:auto;bottom:10px;width:min(330px,48vw);padding:10px 14px}#tour b{font-size:16px;line-height:1.35}#tour p{font-size:15px;line-height:1.45;margin:2px 0 8px}
+#card:not([hidden]){display:flex;flex-direction:column;max-height:calc(100% - 54px)}#card h2{font-size:18px}#card h2,#go,#card a{flex:none}#card #rtext{flex:0 1 auto;max-height:none;min-height:3em;font-size:15px}#card #ems{display:none}
+#walk{display:block;width:100%;flex:none;font-size:17px;margin:8px 0 0;min-height:46px}#go button{font-size:14px;padding:8px 9px}
+#stage:has(#tour:not([hidden])) :is(#into),#stage:has(#card:not([hidden])) :is(#into){display:none}
+}
+/*phone-end*/
 </style>
 </head>
 <body>
@@ -177,6 +210,7 @@ footer{color:#fff;text-align:center;padding:14px 16px 24px;font-size:15px}
   <div id="head"><h1>เมืองบริหารแบบโซโล่</h1><p id="by">โดย นุ้ย · Nuisolopreneur</p><p>ธุรกิจคนเดียว ไม่ต้องเหนื่อยคนเดียว</p></div>
   <div id="zoom"><button id="zin" aria-label="ซูมเข้า">+</button><button id="zout" aria-label="ซูมออก">−</button></div>
   <button id="call" aria-haspopup="dialog"><svg viewBox="40 50 190 108" aria-hidden="true"><path d="M55 78h160c0 44-30 74-80 74s-80-30-80-74z" fill="#d79a2b"/><path d="M196 78h19c0 44-30 74-80 74 40-8 58-34 61-74z" fill="#b87b1c"/><ellipse cx="135" cy="78" rx="80" ry="19" fill="#f4c95d"/><ellipse cx="135" cy="80" rx="68" ry="13" fill="#9c6414"/></svg>เรียกนุ้ย</button>
+  <button id="turn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="12" width="20" height="10" rx="2"/><path d="M8 8c0-4 3-6 8-6M13 -.5 16 2l-3 2.500"/></svg><span>ดูแนวนอน</span></button>
   <div id="tour" role="status" hidden><button id="tx" aria-label="จบทัวร์">×</button><b id="tname"></b><p id="tsay"></p><button id="tnext"></button></div>
   <button id="into" aria-haspopup="dialog"><span></span><small></small></button>
   <dialog id="pick" aria-labelledby="pickt"><div class="t"><h2 id="pickt">อยากเข้าไปดูที่ไหน</h2><button id="pickx">ปิด ×</button></div><div class="g"></div></dialog>
@@ -760,11 +794,11 @@ function man(p){if(p.cart)return golf(p);const[a,b]=P(p.x,p.y,bz(p.x,p.y)),sw=p.
  g.restore()}
 
 // ---------- กล้องและภาพรวม ----------
-let W=1,H=1,D=1,zoom=1,cam=[30,215],goal=null;const S=()=>Math.min(W/(W<760?1460:1780),H/(W<760?880:1000))*zoom,HOME=()=>W<760?[30,215]:[-250,120];
+let W=1,H=1,D=1,zoom=1,cam=[30,215],goal=null;const LS=()=>W>H&&H<500,Z0=()=>LS()?1.5:W<760?1+(760-W)/230:1,S=()=>Math.min(W/(W<760||LS()?1460:1780),H/(W<760||LS()?880:1000))*zoom,HOME=()=>LS()?[-60,190]:W<760?[30,215]:[-250,120];let LF=0;
 const toS=(x,y,z)=>{const[a,b]=P(x,y,z),s=S();return[(a-cam[0])*s+W/2,(b-cam[1])*s+H/2]};
 const clampCam=()=>{cam[0]=Math.max(-1330,Math.min(720,cam[0]));cam[1]=Math.max(-120,Math.min(620,cam[1]))};
 let zoomed=false;
-function size(){W=cv.clientWidth;H=cv.clientHeight;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;if(!zoomed)zoom=W<760?1+(760-W)/230:1}
+function size(){W=cv.clientWidth;H=cv.clientHeight;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;if(!zoomed)zoom=Z0()}
 function tag(t,x,y,bg,fg,f){g.font=`700 ${f}px Anuphan,"Leelawadee UI",sans-serif`;g.textAlign='center';g.textBaseline='middle';const w=g.measureText(t).width+f*1.1,h=f*1.75;rr(x-w/2,y-h/2,w,h,h*.3,bg);g.fillStyle=fg;g.fillText(t,x,y+1)}
 const glow=(x,y,r,c)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)};
 const inLot=p=>{for(let i=0;i<9;i++){const[X,Y]=lot(i);if(p.x>X+.3&&p.x<X+5.7&&p.y>Y+.3&&p.y<Y+5.65)return lay[i]}return''};
@@ -794,7 +828,7 @@ function fallen(){const n=[34,0,34,150][season];for(let i=0;i<n;i++){const a=i*.
 let inside=0,zgo=null;
 let last=0;function loop(t){if(inside){last=t;requestAnimationFrame(loop);return}const dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;
  duck(dt);if(zgo){zoom+=(zgo-zoom)*Math.min(1,dt*5);if(Math.abs(zgo-zoom)<.01)zgo=null}if(goal){for(const i of[0,1])cam[i]+=(goal[i]-cam[i])*Math.min(1,dt*6);if(Math.hypot(goal[0]-cam[0],goal[1]-cam[1])<1)goal=null}
- if(run){T+=dt;ppl.forEach(p=>step(p,dt));for(const p of MAS){p.st-=dt;if(p.mas&&!p.chat&&(p.nx-=dt)<0){if(inView(p)&&utter(p,p.s[0])){p.say=p.s[0];p.st=5;p.nx=13+R()*10}else p.nx=1.5}}chats(dt);if(kans&&T-kans.t>10)kans=null;if(snd&&!busy&&!chat&&(kans||R()<dt*.45)){const i=lay.findIndex(k=>K[k].talk),L=K[lay[i]].talk,l=kans?kans.l:pick(L.filter(l=>!l[4])),[X,Y]=lot(i);if(voice(l[3],l[2],X+l[0],Y+l[1],1)){tk={l,e:T+3.4};const n=L[L.indexOf(l)+1];kans=!l[4]&&n&&n[4]?{l:n,t:T}:null}}}if(cv.getBoundingClientRect().bottom>0)draw();requestAnimationFrame(loop)}
+ if(run){T+=dt;ppl.forEach(p=>step(p,dt));for(const p of MAS){p.st-=dt;if(p.mas&&!p.chat&&(p.nx-=dt)<0){if(inView(p)&&utter(p,p.s[0])){p.say=p.s[0];p.st=5;p.nx=13+R()*10}else p.nx=1.5}}chats(dt);if(kans&&T-kans.t>10)kans=null;if(snd&&!busy&&!chat&&(kans||R()<dt*.45)){const i=lay.findIndex(k=>K[k].talk),L=K[lay[i]].talk,l=kans?kans.l:pick(L.filter(l=>!l[4])),[X,Y]=lot(i);if(voice(l[3],l[2],X+l[0],Y+l[1],1)){tk={l,e:T+3.4};const n=L[L.indexOf(l)+1];kans=!l[4]&&n&&n[4]?{l:n,t:T}:null}}}if(!LF&&cv.getBoundingClientRect().bottom>0)draw();requestAnimationFrame(loop)}
 
 // ---------- ปุ่มและแผงข้อมูล ----------
 function crowd(n){if(chat)bye();const v=ppl.filter(p=>!p.n);while(v.length<n)v.push(mk());v.length=n;ppl=[...ppl.filter(p=>p.n),...v]}
@@ -857,14 +891,14 @@ const GSAY=['ยินดีต้อนรับค่ะ เริ่มที
 const STOPS=['home','studio','shop','open','temple','lake','calm'];let was=null;
 function stop(i){if(trail)$('follow').click();if(!GUIDE){GUIDE=mk({n:'ไกด์',c:'#2fa39a',h:'#3b2a1f',long:1,s:['']});GUIDE.vr=1}if(!touring)was=[zoom,zoomed];
  const k=STOPS[i],[X,Y]=lot(Math.max(0,lay.indexOf(k)));touring=0;hush();choose(k);[GUIDE.x,GUIDE.y]=k=='temple'?[TX+5.8,-2.4]:k=='lake'?[EX(4.5),EY(9.7)]:k=='calm'?[GX+2.6,GY+.4]:[X+4.6,Y+6.5];Object.assign(GUIDE,{f:-1,mv:0,say:GSAY[i],st:9});touring=i+1;
- zgo=null;zoomed=true;zoom=W<760?Math.max(was[0],3.3):1.9;goal=P(GUIDE.x-(k=='calm'?3:1.6),GUIDE.y-(k=='calm'?0:2.6),1.2);if(W<760)goal[1]+=60/S();const c=document.querySelector('#card');if(c)c.hidden=true;
- $('tour').hidden=false;$('tname').textContent=`ไกด์พาชมเมือง ${i+1}/${STOPS.length}: ${nm(k)}`;$('tsay').textContent=GSAY[i];$('tnext').textContent=i<STOPS.length-1?'ไปต่อ':'จบทัวร์';$('stage').scrollIntoView({block:'nearest'});utter(GUIDE,GSAY[i],1)}
+ zgo=null;zoomed=true;zoom=LS()?2.1:W<760?Math.max(was[0],2.7):1.9;goal=P(GUIDE.x-(k=='calm'?3:1.6),GUIDE.y-(k=='calm'?0:2.6),1.2);/*ph*/const c=document.querySelector('#card');if(c)c.hidden=true;
+ $('tour').hidden=false;$('tname').textContent=`${W<760?'':'ไกด์พาชมเมือง '}${i+1}/${STOPS.length}: ${nm(k)}`;$('tsay').textContent=GSAY[i];$('tnext').textContent=i<STOPS.length-1?'ไปต่อ':'จบทัวร์';if(LS())goal[0]-=$('tour').offsetWidth/2/S();else if(W<760)goal[1]+=($('tour').offsetHeight+8-$('head').offsetHeight)/2/S();$('stage').scrollIntoView({block:'nearest'});utter(GUIDE,GSAY[i],1)}
 function endTour(){if(!touring)return;touring=0;zgo=null;$('tour').hidden=true;hush();if(gsnd)sndSet(false);gsnd=false;[zoom,zoomed]=was;goal=HOME()}
 $('tnext').onclick=()=>touring&&touring<STOPS.length?stop(touring):endTour();$('tx').onclick=endTour;
 const spotOf=k=>{const[X,Y]=lot(Math.max(0,lay.indexOf(k)));return k=='temple'?P(TX+5,TY+5,1.5):k=='lake'?P(EX(4.6),EY(4.8)):k=='calm'?P(CX+6.6,CY+5,1):k=='sala'?P(DX+2,DY,3):P(X+3,Y+3,K[k].g?0:K[k].h/2)};
 // ขนาดภาพที่พอดีอาคาร และเลื่อนให้พ้นกล่องข้อความ
-function zoomIn(k){if(trail)$('follow').click();zoomed=true;const big=k=='temple'||k=='lake'||k=='calm'||k=='sala',c=document.querySelector('#card'),m=W<760;zgo=(m?(big?.98:1.35):(big?1.5:2))*zoom/S();const s=S()/zoom*zgo;goal=spotOf(k);if(c&&!c.hidden){if(m)goal[1]+=(c.offsetHeight/2-(document.querySelector('#head').offsetHeight)/2+6)/s;else goal[0]-=(c.offsetWidth/2)/s*.7}}
-const wide=()=>{zgo=W<760?1+(760-W)/230:1;goal=HOME()};
+function zoomIn(k){if(trail)$('follow').click();zoomed=true;const big=k=='temple'||k=='lake'||k=='calm'||k=='sala',c=document.querySelector('#card'),m=W<760&&!LS();zgo=(LS()?(big?.72:1):m?(big?.98:1.35):(big?1.5:2))*zoom/S();const s=S()/zoom*zgo;goal=spotOf(k);if(c&&!c.hidden){if(m)goal[1]+=(c.offsetHeight/2-(document.querySelector('#head').offsetHeight)/2+6)/s;else goal[0]-=(c.offsetWidth/2)/s*(LS()?1:.7)}}
+const wide=()=>{zgo=Z0();goal=HOME()};
 const choose0=choose;choose=(k,m)=>{if(touring){endTour();goal=null}choose0(k,m);seeTab();zoomIn(k)};
 // เดินเข้าไปข้างในแบบ 360 องศา (tour.js)
 const been=new Set(),last12=()=>Object.keys(K).every(k=>k=='sala'||been.has(k));let led=false;
@@ -882,8 +916,23 @@ const ends=()=>{const e=$('tabs');$('tl').disabled=e.scrollLeft<4;$('tr').disabl
 function seeTab(){const e=$('tabs'),b=e.querySelector('[aria-pressed=true]');if(b)e.scrollLeft=b.offsetLeft-e.offsetLeft-(e.clientWidth-b.offsetWidth)/2;ends()}
 $('tl').onclick=()=>slide(-1);$('tr').onclick=()=>slide(1);$('tabs').onscroll=ends;addEventListener('resize',ends);setTimeout(ends,400);
 $('mus').onclick=()=>music(!mus);
+// ---------- ดูแนวนอน: ให้เครื่องหมุนจอเองก่อน ถ้าเครื่องไม่ยอม (เช่นเปิดใน LINE หรือ iPhone) เปิดเมืองซ้อนในกรอบที่พลิก 90 องศา ----------
+const inl=location.hash.startsWith('#land='),wt=ms=>new Promise(r=>setTimeout(r,ms));
+const pack=()=>({season,sky,tour:touring,sel,card:!$('card').hidden,snd,gsnd,mus,been:[...been],led});
+const unpack=o=>{season=o.season;sky=o.sky;seas();sk();been.clear();o.been.forEach(k=>been.add(k));led=o.led;zoomed=false;zgo=null;size();cam=HOME();goal=null;label();if(o.mus)music(true);if(o.snd)sndSet(true);if(o.tour){stop(o.tour-1);gsnd=o.gsnd}else if(o.card)choose(o.sel,1)};
+const quiet=()=>{const o=pack();endTour();if(snd)sndSet(false);hush();if(mus)music(false);return o};
+const fit=()=>{const f=$('lf');if(!f)return;const w=innerWidth,h=innerHeight,l=w>h;f.style.width=(l?w:h)+'px';f.style.height=(l?h:w)+'px';f.style.transform=l?'none':`translateX(${w}px) rotate(90deg)`};
+const flip=()=>{if($('lf'))return;const f=document.createElement('iframe');f.id='lf';f.title='เมืองบริหารแบบโซโล่ แนวนอน';f.allow='autoplay; fullscreen';f.src=location.pathname+location.search+'#land='+encodeURIComponent(JSON.stringify(quiet()));scrollTo(0,0);document.documentElement.style.overflow='hidden';document.body.append(f);LF=1;run=false;fit();history.pushState({land:1},'')};
+const unflip=()=>{const f=$('lf');if(!f)return;let o=null;try{o=f.contentWindow.LANDPACK()}catch(e){}f.remove();document.documentElement.style.overflow='';LF=0;run=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(o)unpack(o)};
+window.LANDPACK=quiet;window.LANDOFF=()=>history.state&&history.state.land?history.back():unflip();addEventListener('popstate',unflip);addEventListener('resize',fit);
+let turning=0;$('turn').onclick=async()=>{if(inl)return parent.LANDOFF();if(turning)return;if(document.fullscreenElement)return document.exitFullscreen();turning=1;const d=document.documentElement;let ok=0;
+ try{if(d.requestFullscreen&&screen.orientation&&screen.orientation.lock){await Promise.race([d.requestFullscreen().then(()=>screen.orientation.lock('landscape')),wt(1200).then(()=>{throw 0})]);for(let i=0;i<8&&!ok;i++){await wt(100);ok=innerWidth>innerHeight}}}catch(e){}
+ if(!ok)flip();turning=0};
+document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement;document.documentElement.classList.toggle('inl',on||inl);$('turn').lastChild.textContent=on||inl?'กลับแนวตั้ง':'ดูแนวนอน'});
+let was2=LS();addEventListener('resize',()=>setTimeout(()=>{if(LS()==was2||LF)return;was2=LS();const i=touring;if(i)return stop(i-1);zoomed=false;zgo=null;size();if($('card').hidden)cam=HOME();else zoomIn(sel)},120));
+if(inl){document.documentElement.classList.add('inl');$('turn').lastChild.textContent='กลับแนวตั้ง'}
 $('snd').onclick=()=>{gsnd=false;sndSet(!snd);if(!snd)return hush();if(touring)return utter(GUIDE,GSAY[touring-1],1);const p=ppl.find(p=>p.nui);p.say=p.s[0];p.st=3.2;p.nx=20;utter(p,p.say,1)};
-$('follow').onclick=()=>{zgo=null;trail=!trail;$('follow').setAttribute('aria-pressed',trail);zoomed=true;zoom=trail?Math.max(zoom,2.2):(W<760?1+(760-W)/230:1);goal=trail?null:HOME()};
+$('follow').onclick=()=>{zgo=null;trail=!trail;$('follow').setAttribute('aria-pressed',trail);zoomed=true;zoom=trail?Math.max(zoom,2.2):Z0();goal=trail?null:HOME()};
 $('play').hidden=run;
 const pl=()=>$('play').textContent=run?'หยุดเดิน':'เดินต่อ';$('play').onclick=()=>{run=!run;pl()};
 const sk=()=>[...$('sky').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==sky));$('sky').onclick=e=>{if(e.target.dataset.s){sky=+e.target.dataset.s;sk()}};
@@ -900,7 +949,7 @@ cv.onpointerup=e=>{const d=dr;dr=null;if(!d||d[2]>8)return;
 
 
 ppl=TEAM.map(mk);crowd(18);for(let i=0;i<1200;i++)ppl.forEach(p=>p.nui||step(p,.05));ppl.forEach(p=>{p.st=0});
-build();panel();pl();sk();size();cam=HOME();const ro=new ResizeObserver(size);ro.observe(cv);requestAnimationFrame(loop);
+build();panel();pl();sk();size();cam=HOME();if(inl)try{unpack(JSON.parse(decodeURIComponent(location.hash.slice(6))))}catch(e){}const ro=new ResizeObserver(size);ro.observe(cv);requestAnimationFrame(loop);
 }
 </script>
 </body>
