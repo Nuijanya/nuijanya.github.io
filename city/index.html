@@ -28,6 +28,78 @@ button{cursor:pointer}
 button[aria-pressed=true]{background:var(--sun)}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 #zoom button{width:46px;padding:0;font-size:24px}
+#five{border:0;padding:20px 22px 24px;width:min(560px,100vw);max-width:100vw;max-height:100dvh;overflow-y:auto;background:#fffaf0;color:var(--ink);border-radius:20px;text-align:center}
+#five::backdrop{background:rgba(12,38,24,.82)}
+#five p{margin-top:10px;white-space:pre-line}
+#fx{position:absolute;right:10px;top:10px;width:44px;padding:0;border:0;background:none;font-size:26px}
+#fdots{display:flex;justify-content:center;gap:8px;min-height:30px;padding:0 44px}
+#fdots span{font-weight:700;font-size:15px;padding:2px 9px;border-radius:9px;background:#efe6d0}
+#fdots .on{background:var(--sun)}
+#fh{margin-top:12px;text-wrap:balance}
+#fyi{font-size:15px}
+#fair{position:relative;height:200px;margin-top:12px;display:grid;place-items:center}
+#fball{position:absolute;width:190px;height:190px;border-radius:50%;background:var(--fc,#cbbdf0);transform:scale(.5)}
+#fcue{position:relative;font-size:19px;line-height:1.4;white-space:pre-line}
+#fsay{font-size:21px;font-weight:700;line-height:1.45}
+#fnote{font-size:15px;line-height:1.6;background:#f3ead4;border-radius:12px;padding:12px 14px;text-align:left}
+#ems{display:flex;gap:8px;width:100%;justify-content:space-between;max-width:340px}
+#ems span{display:grid;justify-items:center;font-size:14px;font-weight:700;line-height:1.5}
+#ems img{width:48px;height:48px}
+#fem{display:block;width:104px;height:104px;margin:10px auto 0}
+#fstory{text-align:left;font-size:17px;line-height:1.75;max-width:46ch;margin:0 auto}
+#fstory p{margin-top:14px}
+#fstory p:first-child,#fstory p:nth-child(4){font-weight:700}
+#flock{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#flock button{min-height:62px;padding:8px 6px;line-height:1.35}
+#flock small{display:block;font-size:14px;font-weight:400}
+#flock button[aria-pressed=true]{background:#cfe6d8}
+#froot{text-align:left;display:grid;gap:12px;margin-top:16px}
+#froot div{display:grid;grid-template-columns:76px 36px 1fr;gap:12px;align-items:center;font-size:16px;line-height:1.5}
+#froot img{width:76px;height:76px}
+#froot i{display:grid;gap:4px}#froot i s{height:4px;background:var(--ink)}#froot i s.x{background:linear-gradient(90deg,var(--ink) 42%,transparent 42% 58%,var(--ink) 58%)}
+#fnav{display:flex;gap:10px;justify-content:center;margin-top:18px}
+#fnext{background:var(--sun)}
+#five [hidden]{display:none}
+@media(max-width:560px){#five{border-radius:0;height:100dvh;margin:0;padding:14px 16px 20px}#fdots{gap:5px;padding:0 40px 0 0}#fdots span{font-size:14px;padding:2px 7px}#fair{height:200px}}
+#call{position:absolute;right:12px;bottom:128px;width:72px;height:78px;padding:4px 2px;display:grid;justify-items:center;align-content:center;font-size:14px;background:var(--sun)}
+#call svg{width:44px;height:36px}
+#ask{border:0;padding:18px 20px 22px;width:min(560px,100vw);max-width:100vw;max-height:100dvh;overflow-y:auto;background:#fffaf0;color:var(--ink);border-radius:20px}
+#ask::backdrop{background:rgba(12,38,24,.82)}
+#ask [hidden],#tour[hidden]{display:none}
+#ax,#tx{position:absolute;right:8px;top:8px;width:44px;padding:0;border:0;background:none;font-size:26px}
+#abell{text-align:center}
+#abell h2{padding:0 40px}
+#abell p{margin-top:8px}
+#gong{display:block;margin:14px auto 0;border:0;background:none;padding:0;width:270px;max-width:100%;border-radius:20px}
+#gong svg{display:block;width:100%;overflow:visible}
+#gong .rg{transform-origin:135px 96px;opacity:0;fill:none;stroke:#e0a93b;stroke-width:3}
+#gong.hit .rg{animation:rg 1.5s ease-out}#gong.hit .r2{animation-delay:.18s}#gong.hit .r3{animation-delay:.36s}
+#gong .ml{transform-origin:236px 40px;transition:transform .12s}#gong.hit .ml{transform:rotate(-13deg)}
+@keyframes rg{0%{opacity:.9;transform:scale(.55)}100%{opacity:0;transform:scale(1.75)}}
+#beats{display:flex;gap:12px;justify-content:center;margin-top:10px}
+#beats i{width:18px;height:18px;border-radius:50%;background:#e9dfc8}#beats i.on{background:#e0a93b}
+#cn{margin-top:16px;background:var(--sun);font-size:18px;padding:12px 26px}
+#cn:disabled{background:#efe6d0;border-color:#c9bd9f;color:#6d6650;cursor:default}
+#ahead{display:flex;gap:12px;align-items:center;padding-right:40px}
+#ask [tabindex="-1"]{outline:none}
+#ava{position:static;touch-action:auto;cursor:auto;width:76px;height:76px;flex:none;border-radius:50%;background:#cfe6d8}
+#ahead p{text-wrap:balance;font-size:15px;line-height:1.45}
+#alog{display:grid;gap:10px;margin-top:14px}
+#alog p{padding:10px 14px;border-radius:14px;max-width:92%;white-space:pre-line;justify-self:start;background:#dcefe2}
+#alog .me{justify-self:end;background:var(--sun);font-weight:600}
+#alog .do{display:flex;flex-wrap:wrap;gap:8px}
+#ask a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:2px solid var(--deep);border-radius:10px;background:#fff;color:var(--ink);font-weight:600;line-height:1.3;text-decoration:none}
+#aq{display:grid;gap:8px;margin-top:16px}
+#aq button{text-align:left;line-height:1.4}
+#aend{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#gotour{background:var(--sun)}
+#anote{font-size:15px;margin-top:12px}
+#tour{position:absolute;z-index:2;left:max(4vw,16px);bottom:16px;width:min(420px,calc(100% - 112px));background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 6px 24px rgba(18,51,31,.28)}
+#tour b{padding-right:40px;display:block}
+#tour p{margin:4px 0 12px;font-size:17px;line-height:1.5}
+#tnext{background:var(--sun)}
+@media(max-width:560px){#ask{border-radius:0;height:100dvh;margin:0;padding:14px 16px 20px}#tour{left:12px;bottom:12px;width:calc(100% - 104px);padding:12px 14px}#tour p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#gong.hit .rg{animation:none}}
 .band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
 .in{max-width:1180px;margin:auto}
 #bar{background:var(--deep);color:#fff;padding-block:14px}
@@ -40,9 +112,13 @@ button[aria-pressed=true]{background:var(--sun)}
 #card h2{font-size:21px;padding-right:44px}
 #card p{margin-top:6px;line-height:1.55;white-space:pre-line;max-height:min(40vh,330px);overflow-y:auto}
 #card a{display:inline-block;margin-top:4px;padding-block:8px;color:var(--ink);font-weight:700}
+#go{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#go[hidden]{display:none}
+#go5{background:var(--sun)}
 #shut{position:absolute;right:8px;top:8px;width:44px;padding:0;border:0;font-size:24px;background:none}
 #hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:var(--sun);font-weight:700;padding:10px 18px;border-radius:12px;white-space:nowrap;pointer-events:none}
 body{background:var(--deep)}
+footer small{display:block;max-width:60ch;margin:8px auto 0;font-size:14px}
 footer{color:#fff;text-align:center;padding:14px 16px 24px;font-size:15px}
 .scroll{display:flex;flex-wrap:wrap;gap:8px;width:100%}
 .scroll button{flex:none}
@@ -50,12 +126,33 @@ footer{color:#fff;text-align:center;padding:14px 16px 24px;font-size:15px}
 </style>
 </head>
 <body>
+<dialog id="five" aria-labelledby="fh">
+  <button id="fx" aria-label="ปิด">×</button>
+  <div id="fdots" aria-hidden="true"></div>
+  <h2 id="fh"></h2><img id="fem" alt=""><p id="fyi"></p>
+  <div id="fair"><i id="fball"></i><b id="fcue" aria-live="off"></b></div>
+  <p id="fdo"></p><p id="fsay"></p><div id="fstory"></div><div id="flock"></div><div id="froot"></div><p id="fnote"></p>
+  <div id="fnav"><button id="fback">ย้อนกลับ</button><button id="fnext">เริ่ม</button></div>
+</dialog>
+<dialog id="ask" aria-label="เรียกนุ้ย">
+  <button id="ax" aria-label="ปิด">×</button>
+  <div id="abell"><h2>เคาะระฆังเรียกนุ้ย</h2><p>เคาะเบาๆ 3 ครั้ง ฟังเสียงให้จบ แล้วกดเรียกนุ้ย</p>
+    <button id="gong" aria-label="เคาะระฆัง"><svg viewBox="0 0 270 190" aria-hidden="true"><g><circle class="rg" cx="135" cy="96" r="70"/><circle class="rg r2" cx="135" cy="96" r="70"/><circle class="rg r3" cx="135" cy="96" r="70"/></g><ellipse cx="135" cy="164" rx="82" ry="17" fill="#b3261e"/><ellipse cx="135" cy="157" rx="82" ry="17" fill="#e2543c"/><path d="M55 78h160c0 44-30 74-80 74s-80-30-80-74z" fill="#d79a2b"/><path d="M196 78h19c0 44-30 74-80 74 40-8 58-34 61-74z" fill="#b87b1c"/><ellipse cx="135" cy="78" rx="80" ry="19" fill="#f4c95d"/><ellipse cx="135" cy="80" rx="68" ry="13" fill="#9c6414"/><g class="ml"><path d="M222 76l22-58" stroke="#8a5a34" stroke-width="8" stroke-linecap="round"/><rect x="207" y="62" width="25" height="30" rx="11" transform="rotate(20 219 77)" fill="#17472c"/></g></svg></button>
+    <div id="beats" aria-hidden="true"><i></i><i></i><i></i></div><p id="bcount" role="status">แตะที่ระฆังได้เลย</p>
+    <button id="cn" disabled>เรียกนุ้ย</button></div>
+  <div id="achat" hidden><div id="ahead"><canvas id="ava" width="152" height="152" aria-hidden="true"></canvas><div><h2 id="aname" tabindex="-1">นุ้ย</h2><p>คำตอบเตรียมไว้ล่วงหน้า ไม่ใช่แชทสด</p></div></div>
+    <div id="alog" aria-live="polite"></div><div id="aq"></div>
+    <div id="aend"><button id="gotour">ให้ไกด์พาชมเมือง</button><a id="tell" target="_blank" rel="noopener">ฝากบอกนุ้ยที่ YouTube</a></div>
+    <p id="anote">อยากบอกอะไรกับนุ้ย เขียนไว้ในคอมเมนต์ใต้คลิปได้เลยค่ะ</p></div>
+</dialog>
 <div id="stage">
-  <canvas id="c" role="img" aria-label="เมืองจำลองมีอาคาร 9 หลัง สถานปฏิบัติธรรมสไตล์จีน สวนจีนริมทะเลสาบ และตัวละครเดินไปมา"></canvas>
+  <canvas id="c" role="img" aria-label="เมืองจำลองมีอาคาร 9 หลัง สถานปฏิบัติธรรมสไตล์จีน สวนจีนริมทะเลสาบ สภาใจนิ่ง และตัวละครเดินไปมา"></canvas>
   <div id="head"><h1>เมืองบริหารแบบโซโล่</h1><p id="by">โดย นุ้ย · Nuisolopreneur</p><p>ธุรกิจคนเดียว ไม่ต้องเหนื่อยคนเดียว</p></div>
   <div id="zoom"><button id="zin" aria-label="ซูมเข้า">+</button><button id="zout" aria-label="ซูมออก">−</button></div>
+  <button id="call" aria-haspopup="dialog"><svg viewBox="40 50 190 108" aria-hidden="true"><path d="M55 78h160c0 44-30 74-80 74s-80-30-80-74z" fill="#d79a2b"/><path d="M196 78h19c0 44-30 74-80 74 40-8 58-34 61-74z" fill="#b87b1c"/><ellipse cx="135" cy="78" rx="80" ry="19" fill="#f4c95d"/><ellipse cx="135" cy="80" rx="68" ry="13" fill="#9c6414"/></svg>เรียกนุ้ย</button>
+  <div id="tour" role="status" hidden><button id="tx" aria-label="จบทัวร์">×</button><b id="tname"></b><p id="tsay"></p><button id="tnext"></button></div>
   <div id="hint">แตะบ้าน หรือแตะคน ได้เลย</div>
-  <div id="card" role="status" hidden><button id="shut" aria-label="ปิดคำอธิบาย">×</button><h2 id="rname"></h2><p id="rtext"></p><a id="rlink" href="#" target="_blank" rel="noopener"></a></div>
+  <div id="card" role="status" hidden><button id="shut" aria-label="ปิดคำอธิบาย">×</button><h2 id="rname"></h2><p id="rtext"></p><span id="go" hidden><span id="ems"></span><button id="go5">เริ่มเดิน 5 ขั้น</button> <button id="why">เรื่องราวของที่นี่</button></span><a id="rlink" href="#" target="_blank" rel="noopener"></a></div>
 </div>
 
 <div id="bar" class="band"><div class="in">
@@ -68,11 +165,11 @@ footer{color:#fff;text-align:center;padding:14px 16px 24px;font-size:15px}
   <div class="scroll" id="tabs"></div>
 </div></div>
 
-<footer>© นุ้ย Nuisolopreneur · บริหารแบบโซโล่<br>ห้ามนำไปใช้ต่อโดยไม่ได้รับอนุญาต</footer>
+<footer>© นุ้ย Nuisolopreneur · บริหารแบบโซโล่<br>ห้ามนำไปใช้ต่อโดยไม่ได้รับอนุญาต<br><small>เนื้อหาเรื่องการดูแลใจเป็นการแบ่งปันเท่านั้น นุ้ยไม่ใช่อาจารย์ทางธรรม อาจารย์ในเมืองเป็นตัวละครสมมติ</small></footer>
 
 <script>
 {
-const $=i=>document.getElementById(i), cv=$('c'), g=cv.getContext('2d'), R=Math.random, pick=a=>a[R()*a.length|0];
+let $=i=>document.getElementById(i), cv=$('c'), g=cv.getContext('2d'), R=Math.random, pick=a=>a[R()*a.length|0];
 const YT='https://www.youtube.com/@Nuisolopreneur';
 // ---------- ห้อง : แก้ชื่อ คำอธิบาย สี และของในห้องได้ตรงนี้ ----------
 // กล่อง = [x, y, กว้าง, ลึก, สูง, สี, ความสูงจากพื้น]  (ห้องหนึ่งกว้าง 6 x 6)
@@ -90,15 +187,49 @@ const MENU=[
 ["แกงถั่วลูกไก่มาซาลา","อินเดีย"],
 ["ฟาลาเฟลกับฮัมมูส","ตะวันออกกลาง"]
 ],today=()=>MENU[new Date().getDay()][0];
+// ข้อความชี้แจง: นุ้ยเป็นผู้แบ่งปัน ไม่ใช่อาจารย์ (ใช้ในป้ายสภาใจนิ่ง และหน้าแรก/หน้าสุดท้ายของ 5 ขั้น)
+const NOTE='นุ้ยไม่ใช่อาจารย์ทางธรรม และไม่ได้สอนใคร เป็นเพียงผู้แบ่งปันเท่านั้น\n\n5 ขั้นนี้ได้แรงบันดาลใจจากอี้จิง แล้วเรียบเรียงใหม่ ไม่ใช่คำสอนในคัมภีร์ หากอยากฝึกจริงจัง ให้ถามอาจารย์ผู้รู้โดยตรง';
+const CARE='ใช้พักใจเบื้องต้น ไม่ใช่การรักษา ถ้าเวียนหัวให้หยุดแล้วหายใจตามปกติ ถ้าเครียดต่อเนื่องหรือรู้สึกไม่ไหว โทรสายด่วนสุขภาพจิต 1323';
+// y = ขีดของบทในอี้จิง ไล่จากล่างขึ้นบน (1 = เส้นเต็ม 0 = เส้นขาด), i/o = วินาทีหายใจเข้า/ออก
+const FIVE=[
+ {n:'ปล่อย',h:'ศาลาปล่อยอารมณ์ลบ',c:'#a9c9e6',y:[0,1,0,1,0,0],yi:'ภาพจากอี้จิง: ฝนตกแล้วฟ้าคลาย',i:3,o:6,a:'หายใจเข้า\nทางจมูก',b:'ออกทางปาก\n“ฮ่า”',d:'เรียกชื่ออารมณ์นั้นในใจ แล้วคลายไหล่ คลายมือ',w:'ฉันเครียดอยู่ ฉันรู้แล้ว ฉันวางลงได้'},
+ {n:'กลับ',h:'กลับมารักตัวเอง',c:'#ffcf87',y:[1,0,0,0,0,0],yi:'ภาพจากอี้จิง: แสงแรกกลับมาหลังคืนที่มืดที่สุด',i:4,o:6,a:'หายใจเข้า',b:'หายใจออก\nยาวๆ',d:'วางมือบนอก รับรู้ความอุ่นของมือ',w:'คุณทำดีที่สุดในแบบฉบับของคุณแล้ว จากนี้เรามาเริ่มต้นใหม่นะ'},
+ {n:'ขอบคุณ',h:'ขอบคุณ สำนึกคุณ',c:'#f7bcd3',y:[0,0,0,0,0,0],yi:'ภาพจากอี้จิง: แผ่นดินที่โอบอุ้มทุกสิ่ง',i:4,o:5,a:'หายใจเข้า\n“ขอบ”',b:'หายใจออก\n“คุณ”',d:'นึกถึงร่างกายของเรา คนหนึ่งคน และเรื่องเล็กๆ วันนี้',w:'ขอบคุณที่ยังอยู่ตรงนี้ด้วยกัน'},
+ {n:'ฟัง',h:'ฟังผู้อื่น และฟังเสียงในหัว',c:'#a5ddd0',y:[1,1,0,0,1,1],yi:'ภาพจากอี้จิง: ตรงกลางว่าง จึงรับฟังได้',i:4,o:5,a:'หายใจเข้า',b:'หายใจออก\nแล้วฟัง',d:'เมื่อกี้ในหัวพูดว่าอะไร แค่ฟังให้จบ ยังไม่ต้องตอบ',w:'ฉันได้ยินเสียงในหัว\nฉันฟังอย่างลึกซึ้ง'},
+ {n:'นิ่ง',h:'ใจนิ่ง วางตัวตนลง',c:'#d3c8f2',y:[0,0,1,0,0,1],yi:'ภาพจากอี้จิง: ภูเขาที่หยุดนิ่ง',i:0,o:0,a:'หายใจ\nตามธรรมชาติ',b:'',d:'รับรู้ร่างกายที่นั่งอยู่ ความคิดผ่านมาแล้วผ่านไป เหมือนเมฆผ่านภูเขา',w:'มีเพียงลมหายใจ ณ ที่นี้'}];
+// ตราสัญลักษณ์ประจำขั้น วาดจากภาพในอี้จิง (ใบสุดท้าย = ดอกบัว มุมกราบขอขมา)
+const EM=[
+ // ฟ้าร้อง ฝนตก แล้วฟ้าคลาย
+ ['#8fb9dd','<circle cx="44" cy="20" r="9" fill="#ffd738"/><path d="M44 5v5M57 20h5M54 10l-3 3M54 30l-3-3" stroke="#ffd738" stroke-width="2.6"/><path d="M13 35a8 8 0 0 1 3-15 11 11 0 0 1 21-2 8.500 8.500 0 0 1 8 17z" fill="#fff"/><path d="M13 35a8 8 0 0 1-3-9c8 5 26 6 40 1a8 8 0 0 1-5 8z" fill="#c9d8e8"/><path d="M31 32l-8 12h6l-3 11 12-15h-7l4-8z" fill="#ffd738" stroke="#17472c" stroke-width="1.400"/><path d="M17 40l-2 6M22 49l-1 4M43 40l-2 6M47 47l-1 4" stroke="#2f6fb0" stroke-width="2.800"/>'],
+ // แสงแรกกลับมาหลังคืนที่มืดที่สุด
+ ['#26345f','<path d="M0 26h64v20H0z" fill="#7a4a78"/><path d="M0 34h64v14H0z" fill="#f08a4c"/><circle cx="15" cy="17" r="1.500" fill="#fff"/><circle cx="25" cy="10" r="1.200" fill="#fff"/><circle cx="48" cy="14" r="1.600" fill="#fff"/><circle cx="40" cy="8" r="1" fill="#fff"/><path d="M32 18v7M17 25l5 5M47 25l-5 5M11 38h6M47 38h6" stroke="#ffd738" stroke-width="3"/><path d="M19 45a13 13 0 0 1 26 0z" fill="#ffd738"/><path d="M0 45h64v19H0z" fill="#17472c"/><path d="M22 51h20M26 56h12" stroke="#ffd738" stroke-width="2.600"/>'],
+ // แผ่นดินที่โอบอุ้มทุกสิ่ง
+ ['#fbd5e2','<path d="M5 35c6 19 17 25 27 25s21-6 27-25c-9 7-18 9-27 9S14 42 5 35z" fill="#a86d3d"/><path d="M9 44c7 11 15 16 23 16s16-5 23-16c-8 5-15 7-23 7s-15-2-23-7z" fill="#7d4a26"/><ellipse cx="32" cy="41" rx="17" ry="5" fill="#46a04a"/><path d="M32 41V22" stroke="#2f7d3b" stroke-width="3"/><path d="M32 30c-10 1-14-5-14-11 9-1 14 4 14 11z" fill="#46a04a"/><path d="M32 26c0-8 5-13 14-12 0 8-5 12-14 12z" fill="#6cc05a"/><path d="M32 15c-5-3-6-8-3-9 2 0 3 1 3 3 0-2 1-3 3-3 3 1 2 6-3 9z" fill="#e8437f"/>'],
+ // ตรงกลางว่าง จึงรับฟังได้
+ ['#8ad0c0','<circle cx="32" cy="32" r="15" fill="#fffaf0" stroke="#17472c" stroke-width="4.500" stroke-dasharray="84 11" stroke-dashoffset="-12"/><path d="M8 24c-3 5-3 11 0 16M14 21c-5 7-5 15 0 22M56 24c3 5 3 11 0 16M50 21c5 7 5 15 0 22" stroke="#17472c" stroke-width="2.800"/><path d="M20 10c5-4 8 3 13 0s7-4 11 0" stroke="#fff" stroke-width="2.800"/><path d="M18 54c4-3 6 3 10 0s6 3 10 0 5 2 8 0" stroke="#fff" stroke-width="2.800"/>'],
+ // ภูเขาที่หยุดนิ่ง
+ ['#cfc3f0','<circle cx="45" cy="17" r="6.500" fill="#fffaf0"/><path d="M-2 52l19-26 14 19 6 8z" fill="#8f86b8"/><path d="M12 54l22-37 22 37z" fill="#4d4a78"/><path d="M34 17l-8.500 14.300 5-2 3.500 4 4-4 4.500 2z" fill="#fff"/><path d="M34 17l22 37H34l4-20z" fill="#37355c"/><path d="M0 52h64v12H0z" fill="#efeafc"/><path d="M8 48h17M36 45h20M20 57h24" stroke="#fff" stroke-width="4"/><path d="M20 57h24" stroke="#cfc3f0" stroke-width="2.500"/>'],
+ ['#f7d3c4','<path d="M32 46c-14 2-23-4-26-15 9-2 17 1 21 7z" fill="#e87a9f"/><path d="M32 46c14 2 23-4 26-15-9-2-17 1-21 7z" fill="#e87a9f"/><path d="M32 47c-11-3-17-12-15-24 9 2 15 11 15 24z" fill="#f29cbd"/><path d="M32 47c11-3 17-12 15-24-9 2-15 11-15 24z" fill="#f29cbd"/><path d="M32 48c-8-8-8-21 0-31 8 10 8 23 0 31z" fill="#ffd0e0"/><path d="M12 53c5-3 8 3 13 0s9 3 14 0 9 2 13 0" stroke="#3f8fd2" stroke-width="3"/>'],
+ ['#f4dfb4','<rect x="15" y="11" width="34" height="41" rx="3" fill="#a86d3d"/><rect x="19" y="15" width="26" height="33" rx="2" fill="#4a2c1a"/><path d="M19 15l-9 5v33l9-5z" fill="#cfe6d8" stroke="#17472c" stroke-width="1.500"/><circle cx="13" cy="36" r="1.500" fill="#17472c"/><path d="M32 42c-11-7-12-16-6-18 3-1 5 1 6 4 1-3 3-5 6-4 6 2 5 11-6 18z" fill="#e8437f"/><path d="M32 17v3M23 19l1 2M41 19l-1 2" stroke="#ffd738" stroke-width="2.400"/>']
+].map(([bg,s])=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256"><clipPath id="c"><circle cx="32" cy="32" r="29"/></clipPath><circle cx="32" cy="32" r="32" fill="#17472c"/><g clip-path="url(#c)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0h64v64H0z" fill="${bg}"/>${s}</g><circle cx="32" cy="32" r="28.800" fill="none" stroke="#e9b440" stroke-width="1.800"/></svg>`));
+const EMI=EM.map(u=>{const i=new Image();i.src=u;return i});
+// มุมกราบขอขมากรรม อยู่ระหว่าง ปล่อย กับ กลับ (ไม่นับเป็นขั้นที่ 6)
+const BOW={h:'มุมกราบขอขมากรรม',c:'#f2b8a0',i:4,o:6,max:3,a:'หายใจเข้า\nเงยขึ้น',b:'หายใจออก\nก้มลง',d:'นึกถึงสิ่งที่พลาดไปเพราะอารมณ์ไม่นิ่งพอ แล้วกราบช้าๆ 3 ครั้ง ก้มเท่าที่ร่างกายสบาย หรือพนมมือก้มศีรษะก็ได้',w:'สิ่งใดที่ฉันทำพลาดไป เพราะใจไม่นิ่งพอ ฉันขอขมา และขอเริ่มต้นใหม่',yi:'ทำด้วยความสมัครใจ จะข้ามไปก็ได้ ไม่ใช่พิธีกรรม'};
+const FIST='มือที่กำอยู่รับอะไรไม่ได้ จึงต้องปล่อยก่อน พอใจว่างจึงกลับมารักตัวเองได้ เมื่อใจอิ่มก็ขอบคุณเป็น แล้วจึงมีที่ว่างให้ฟังคนอื่น สุดท้าย “ตัวฉัน” ค่อยๆ เบาลงจนนิ่ง';
+// เรื่องเล่าว่าทำไมนุ้ยสร้างสภาใจนิ่ง (ย่อหน้าละ 1 ข้อความ)
+const STORY=['ตอนที่เราทำธุรกิจ ใช้ชีวิตกับครอบครัว และอยู่ร่วมกับผู้คนในสังคม เราทุกคนย่อมเคยทำพลาด','บางครั้งเป็นคำที่พูดออกไปตอนใจร้อน บางครั้งเป็นเรื่องที่ตัดสินใจไปตอนเหนื่อย วันนั้นผ่านไปนานแล้ว แต่ใจเรายังแบกอยู่','ความเครียดมาได้จากหลายทาง พอสะสมนานเข้า ร่างกายก็อาจพลอยรับไปด้วย บางคนรู้สึกหนึบ หน่วง ไม่สบายตัว โดยที่ส่วนหนึ่งเริ่มมาจากใจ','นุ้ยจึงตั้งใจสร้างสภานี้ขึ้นมา ให้เป็นที่เงียบๆ ไกลออกไปจากเมือง ใครจะแวะมาชม มาหาที่สงบใจ หรืออยากขอขมากรรมด้วยตัวเองก็ได้','ที่นี่ไม่มีใครบังคับใคร ทุกอย่างเป็นความสมัครใจ จะเดินครบทั้ง 5 ขั้น หรือแค่นั่งพักแล้วเดินกลับ ก็ได้เหมือนกัน','วางของไว้ที่ล็อกเกอร์ ถอดรองเท้า แล้วค่อยๆ เดินเข้ามานะคะ'];
+// ที่มาของแต่ละขั้น [บทที่, ชื่อบท, ภาพ, เหตุผล]
+const ROOT=[[40,'เจี่ย','ฟ้าร้อง ฝนตก แล้วฟ้าคลาย','อารมณ์ที่อัดไว้ ต้องได้ระบายออกก่อน'],[24,'ฟู่','แสงแรกกลับมาหลังคืนที่มืดที่สุด','พอใจว่าง จึงกลับมาหาตัวเองได้'],[2,'คุน','แผ่นดินที่โอบอุ้มทุกสิ่ง','เห็นว่ามีใครและอะไรโอบอุ้มเราอยู่'],[61,'จงฝู','ตรงกลางว่าง จึงรับฟังได้','ใจที่มีที่ว่าง จึงได้ยินทั้งคนอื่นและตัวเอง'],[52,'เกิ้น','ภูเขาที่หยุดนิ่ง','ตัวบทพูดถึงความนิ่งจนไม่ยึดกับตัวตน จึงอยู่เป็นขั้นสุดท้าย']];
 const K={
- temple:{n:'สถานปฏิบัติธรรม',t:'ที่ปฏิบัติงานธรรมกิจและงานสังคมสงเคราะห์ มีลานหินหน้าอาคาร กระถางธูป เบาะนั่ง และโต๊ะเตรียมของช่วยเหลือผู้อื่น ก่อนเข้าทุกคนเปลี่ยนเป็นชุดขาว-น้ำเงิน'},
+ calm:{n:'สภาใจนิ่ง',quiet:1,t:'เครียดหรือใจขุ่นมัว เดินข้ามสะพานเข้ามาพักใจได้ 5 ขั้น วางสัมภาระและรองเท้าไว้ที่ล็อกเกอร์ก่อนเข้า แต่งกายสุภาพตามสบาย ที่นี่ไม่ใช่วัด\n\nนุ้ยไม่ใช่อาจารย์ทางธรรม เป็นเพียงผู้แบ่งปันเท่านั้น (ได้แรงบันดาลใจจากอี้จิง)\n\nทำไมต้องเริ่มจากปล่อย\n'+FIST},
+ temple:{n:'สถานปฏิบัติธรรม',t:'ที่ปฏิบัติงานธรรมกิจและงานสังคมสงเคราะห์ มีลานหินหน้าอาคาร กระถางธูป เบาะนั่ง และโต๊ะเตรียมของช่วยเหลือผู้อื่น ก่อนเข้าทุกคนเปลี่ยนเป็นชุดขาว-น้ำเงิน\n\nนุ้ยมาในฐานะผู้ช่วยงานและผู้แบ่งปัน ไม่ใช่อาจารย์ อาจารย์ในเมืองเป็นตัวละครสมมติ'},
  lake:{n:'อุทยานเหลียนฮวา',quiet:1,t:'เหลียนฮวา แปลว่า ดอกบัว สวนจีนริมทะเลสาบ ข้างสถานปฏิบัติธรรม มีสระบัว ประตูวงพระจันทร์ สะพานแดงเดินข้ามได้ ศาลา และแปลงดอกไม้ มานั่งสมาธิ อ่านหนังสือ หรือนอนเล่นฟังเสียงนกกับน้ำไหลเบาๆ (กดเปิดดนตรีเพื่อฟัง)'},
  seminar:{n:'ศูนย์สัมมนา',fl:'#7f9fd8',wl:'#e9eefb',rf:'#2f5fb8',h:2.6,t:'ที่เติมความรู้ เข้าสัมมนาได้ทั้งแบบออนไลน์และไปนั่งฟังในงานจริง มีเวที จอใหญ่ และโต๊ะเรียนออนไลน์',o:[
   [[1.2,.5,4,1,.2,'#8a5a34'],[1.5,.5,3,.05,1.25,'#fff',.55],[1.7,.56,1.1,.02,.55,'#3f8fd2',.95],[3.1,.56,1.1,.02,.14,'#e2543c',1.35],[3.1,.56,.8,.02,.14,'#ffd738',1.05],[4.6,1,.4,.35,.75,'#c98d56',.2]],
   [[.5,1.9,.8,1.1,.6,'#a86d3d'],[.6,2,.08,.8,.5,'#26303d',.65],[.69,2.05,.02,.7,.4,'#7ee08a',.7]],
   ...[2.1,3].flatMap(y=>[1.9,2.9,3.9].map(x=>[[x,y,.6,.5,.35,'#e2543c'],[x,y+.4,.6,.12,.6,'#c9422c']]))],
   top(X,Y,z){hip(X,Y,z,1.5,this.rf);for(const x of[.5,1.7,4,5.2])box(X+x,Y+5.72,.26,.26,z,'#fff');box(X+.3,Y+5.68,5.4,.4,.22,'#fff',z-.1)}},
- dhamma:{n:'ลานธรรม',fl:'#79b85c',wl:'#4f8f47',g:1,gh:.35,quiet:1,sp:[[2.1,5.25],[3.9,5.25]],t:'ลานสงบใต้ร่มไม้ หน้าสถานปฏิบัติธรรม มีทางเดินหินให้เดินช้าๆ รอบลาน และเบาะนั่งสมาธิตรงกลาง สูดกลิ่นแมกไม้ ฟังเสียงใบไม้ แล้วค่อยกลับไปทำงาน',o:[
+ dhamma:{n:'ลานธรรม',fl:'#79b85c',wl:'#4f8f47',g:1,gh:.35,quiet:1,sp:[[2.1,5.25],[3.9,5.25]],t:'ลานสงบใต้ร่มไม้ หน้าสถานปฏิบัติธรรม มีทางเดินหินให้เดินช้าๆ รอบลาน และเบาะนั่งสมาธิตรงกลาง สูดกลิ่นแมกไม้ ฟังเสียงใบไม้ แล้วค่อยกลับไปทำงาน\n\nอาจารย์ในเมืองเป็นตัวละครสมมติ ไม่ใช่นุ้ย นุ้ยเป็นเพียงผู้แบ่งปัน',o:[
   {x:0,y:.05,f:'ring'},{x:5.1,y:.95,f:'pond',s:.52},tree(.75,.8,1.9),tree(2.3,.55,1.25),tree(3.6,.5,1.45),tree(.55,2.4,1.3),tree(.6,4.1,1.05),tree(5.4,2.6,1.1),{x:.9,y:5.2,f:'bush'},{x:5.35,y:3.5,f:'bush'},{x:3,y:5.6,f:'scent'}],
   cast(X,Y){const L=[];['#fff','#f3e3c3','#fff','#d9e6f7'].forEach((c,i)=>{const u=i*1.571+.785;L.push({x:X+2.95+Math.cos(u)*.85,y:Y+3.1+Math.sin(u)*.85,c,h:HR[i],k:SK[i%3],long:i%2==0,sit:1,zen:1})});
    for(let i=0;i<3;i++){const u=T*.13+i*2.094,x=-Math.sin(u),y=Math.cos(u);L.push({x:X+2.95+Math.cos(u)*2.02,y:Y+3.1+Math.sin(u)*2.02,c:['#fff','#e9d8f5','#f3e3c3'][i],h:HR[3-i],k:SK[i],long:i!=1,zen:1,mv:1,ph:T*2.6+i,f:x-y>0?1:-1,up:x+y<0})}return L}},
@@ -128,7 +259,7 @@ const K={
   [[.6,.5,3.4,.8,.75,'#fff'],[.6,.5,3.4,.85,.08,'#8a5a34',.75],[1,.7,.7,.45,.06,'#26303d',.83],[1.1,.72,.5,.4,.25,'#e2543c',.88],[2.5,.65,.4,.4,.2,'#3f9a48',.83],[3,.7,.35,.35,.18,'#f08a2c',.83]],[[4.3,.5,1,.9,1.7,'#dfe8ee'],[4.4,1.4,.06,.05,.7,'#7d8b98',.6]],
   [[1.8,2.2,2,1.1,.55,'#c98d56'],[2.1,2.4,.6,.5,.06,'#fff',.55],[2.2,2.5,.4,.3,.14,'#3f9a48',.6],[3,2.6,.5,.4,.16,'#e2543c',.55]],[[.5,2,.7,.7,.4,'#a86d3d'],[.6,2.1,.5,.5,.15,'#f08a2c',.4]],[[.5,2.9,.7,.7,.4,'#a86d3d'],[.6,3,.5,.5,.18,'#46a04a',.4]],[[4.5,2.2,.8,.7,.4,'#a86d3d'],[4.6,2.3,.6,.5,.18,'#7a4fb0',.4]]],
   top(X,Y,z){flat(X,Y,z,'#4d9a45');z+=.2;for(const y of[.9,2.4,3.9]){box(X+.8,Y+y,3.4,.9,.25,'#8a5a34',z);for(let i=0;i<5;i++){const[a,b]=P(X+1.2+i*.65,Y+y+.45,z+.3);ell(['#46a04a','#6cc05a','#2f7d3b'][i%3],a,b-3,8,7);ell(['#e2543c','#f08a2c','#ffd738'][(y*2|0)%3],a+2,b-5,2.6,2.6)}}box(X+4.6,Y+1,.6,.6,1.2,'#fff',z);smoke(...P(X+4.9,Y+1.3,z+1.3))}},
- garden:{n:'สวนใจนิ่ง Sound Bath',fl:'#5aa94a',wl:'#3d8a3a',g:1,quiet:1,lit:1,sp:[[2.2,5.15],[3.8,5.15]],t:'นอนฟังเสียงขันคริสตัลและฆ้องกันทั้งครอบครัว ใส่ผ้าปิดตา ห่มผ้าพาดเฉพาะช่วงเอวเพื่อกันลม ตามแนวคิดของการเก็บพลังงานไว้กับตัว',o:[
+ garden:{n:'สวน Sound Bath',fl:'#5aa94a',wl:'#3d8a3a',g:1,quiet:1,lit:1,sp:[[2.2,5.15],[3.8,5.15]],t:'นอนฟังเสียงขันคริสตัลและฆ้องกันทั้งครอบครัว ใส่ผ้าปิดตา ห่มผ้าพาดเฉพาะช่วงเอวเพื่อกันลม ตามความเชื่อเรื่องการเก็บพลังงานไว้กับตัว',o:[
   {x:0,y:.06,f:'waves'},{x:.75,y:1.35,f:'gong'},tree(1.9,.5,1),tree(5.4,.6,1.15),tree(.6,4.9,.85),{x:5.35,y:5.1,f:'bush'},
   ...[[1.75,'#ffd9ec'],[2.3,'#dff3ff'],[2.95,'#fff3c4'],[3.5,'#e6dcff']].map(([y,c],i)=>({x:1.75-(i%3?0:.15),y,f:'bowl',c,s:[.85,1.1,1,.8][i]})),
   ...[['#e9a13b','#3f8fd2','#17130f',1,0],['#c6a8ec','#fff','#3b2a1f',1,1],['#7fd0c0','#ffd738','#17130f',.78,0],['#f39ac0','#e2543c','#3b2a1f',.68,1]].map(([mat,c,h,s,long],i)=>({x:2.75,y:.95+i*.98,f:'lie',mat,c,h,s,long,i,dx:1}))],
@@ -138,7 +269,7 @@ const BASE=['seminar','dhamma','shop','studio','home','kitchen','estate','garden
 const LX=-3.5,LY=-12; // มุมของสวนจีนริมทะเลสาบ ข้างสถานปฏิบัติธรรม
 const TX=8,TY=-12; // มุมของสถานปฏิบัติธรรม พื้นที่ 10 x 10 อยู่นอกผังเมือง
 // นุ้ยเดินวนไปแต่ละที่ตามลำดับนี้ พร้อมคำพูดเมื่อไปถึง
-const DAY=[['temple','มาช่วยงานธรรมกิจค่ะ'],['seminar','วันนี้มาเก็บความรู้ใหม่'],['kitchen','วันนี้ทำเมนู Whole Food'],['open','มาชิมกันค่ะ จานนี้จากพืชล้วนๆ เลย'],['dhamma','เดินช้าๆ หายใจลึกๆ'],['lake','ทำทีละอย่าง ใจนิ่งๆ'],['estate','นัดลูกค้าดูห้องเช่าค่ะ'],['studio','เล่าเรื่องแบ่งปันลงช่องค่ะ'],['home','กวาดบ้าน แล้วยืดตัวสักหน่อย']];
+const DAY=[['temple','มาช่วยงานธรรมกิจค่ะ'],['seminar','วันนี้มาเก็บความรู้ใหม่'],['kitchen','วันนี้ทำเมนู Whole Food'],['open','มาชิมกันค่ะ จานนี้จากพืชล้วนๆ เลย'],['dhamma','เดินช้าๆ หายใจลึกๆ'],['lake','ทำทีละอย่าง ใจนิ่งๆ'],['calm','มาพักใจเหมือนกันค่ะ'],['estate','นัดลูกค้าดูห้องเช่าค่ะ'],['studio','เล่าเรื่องแบ่งปันลงช่องค่ะ'],['home','กวาดบ้าน แล้วยืดตัวสักหน่อย']];
 // ---------- ตัวละคร ----------
 const TEAM=[
  {n:'นุ้ย',c:'#8db2f0',h:'#17130f',nui:1,s:['ไม่ต้องเหนื่อยคนเดียวค่ะ','ทำทีละอย่าง ใจนิ่งๆ']},
@@ -153,11 +284,19 @@ const SAY=['อยากเริ่มธุรกิจคนเดียว�
 const TEACH=['หากปฏิบัติบำเพ็ญแล้วไม่เข้าใจ ให้ถามอาจารย์','อาจารย์ไม่อยู่ ให้ถามอาวุโสชี้แนะ'];
 // ประโยคหลักของอาจารย์: พูดเองเป็นระยะ และใช้ตอบคำถามเรื่องฝึกจิต
 const FEEL=['ให้ทำความรู้สึกตัว รู้เนื้อรู้ตัวบ่อยๆ นะ{k}','กลับมาที่เนื้อที่ตัว{c} รู้สึกตัวบ่อยๆ ใจจะนิ่งเอง'],MIND=/จิต|ขุ่นมัว|ฟุ้งซ่าน|โกรธง่าย/;
+// คำที่คนเดินพูดในสภาใจนิ่ง ตามลำดับจุดที่เดินผ่าน (จุดสุดท้ายเงียบ)
+const LOCK=['ฝากของไว้ก่อน ใจสำคัญที่สุด'];
+const STEPSAY=['ค่อยๆ ปล่อยออกไป','ขอขมา กับสิ่งที่พลาดไป','เริ่มใหม่ได้เสมอ','ขอบคุณที่ยังอยู่ตรงนี้','ขอฟังใจตัวเองก่อน'];
 const CALM=['ดอกบัวสวยจัง','ฟังเสียงน้ำแล้วใจเย็น'];
 const YUM=['อร่อย กินแล้วอยากทำเองเลย','ผักล้วนแต่อิ่มจริง','เห็ดย่างหอมมาก'];
 // ---------- บทถาม-ตอบ : [คำถาม, [คำตอบ สุ่มใช้ทีละแบบ], คนเฉพาะ]  {k}=คะ/ครับ {c}=ค่ะ/ครับ ----------
 // ทุกคำถามต้องมีคนตอบเสมอ และนุ้ยไม่ต้องตอบเอง
 const DUO=[
+["เครียดจัง ไปไหนดี{k}",["ไปสภาใจนิ่งไหม{k} ค่อยๆ เดินไปทีละจุด"],""],
+["สภาใจนิ่งมีอะไรบ้าง{k}",["มีห้าขั้น{c} ปล่อย กลับ ขอบคุณ ฟัง นิ่ง"],""],
+["ไปสภาใจนิ่ง แต่งตัวยังไงดี{k}",["สุภาพตามสบายเลย{c} ที่นี่ไม่ใช่วัด"],""],
+["ทำไมต้องฝากของในล็อกเกอร์{k}",["เพราะตอนที่ทุกข์ ใจมีค่ามากที่สุด{c}"],""],
+["นุ้ยเป็นอาจารย์เหรอ{k}",["ไม่ใช่{c} นุ้ยเป็นแค่ผู้แบ่งปัน"],""],
 ["วันนี้ครัวเปิดทำเมนูอะไร{k}",["วันนี้ทำ{menu}{c}"],""],
 ["ลานธรรมไปทางไหน{k}",["ไปทางหน้าสถานปฏิบัติธรรมเลย{c}","อยู่หน้าสถานปฏิบัติธรรม ใต้ร่มไม้{c}","ไปด้วยกันเลย อยู่หน้าสถานปฏิบัติธรรม{c}"],""],
 ["ปฏิบัติบำเพ็ญแล้วไม่เข้าใจ ทำยังไงดี{k}",["ให้ถามอาจารย์{c} ถ้าอาจารย์ไม่อยู่ ให้ถามอาวุโสชี้แนะ"],""],
@@ -173,7 +312,7 @@ const DUO=[
 ["ไปสถานปฏิบัติธรรม แต่งตัวยังไงดี{k}",["ชุดขาวกับน้ำเงิน เรียบร้อย{c}"],""],
 ["หิวแล้ว มีอะไรอร่อยบ้าง{k}",["ไปครัวเปิดวีแกนเลย เห็ดผัดหอมมาก{c}"],""],
 ["กินแต่ผัก จะอิ่มไหม{k}",["อิ่ม{c} มีทั้งถั่ว เห็ด และเต้าหู้"],""],
-["ในสวนใจนิ่ง เขาทำอะไรกัน{k}",["นอนฟังเสียงขันคริสตัล สบายมาก{c}"],""],
+["ในสวนซาวด์บาธ เขาทำอะไรกัน{k}",["นอนฟังเสียงขันคริสตัล สบายมาก{c}"],""],
 ["อยากเช่าห้อง ไปที่ไหนดี{k}",["ตึกสูงที่มีป้ายให้เช่าบนดาดฟ้า{c}"],""],
 ["ศูนย์สัมมนาอยู่ตรงไหน{k}",["หลังคาสีน้ำเงิน ข้างลานธรรม{c}"],""],
 ["อยากทำธุรกิจคนเดียว เริ่มยังไงดี{k}",["เริ่มจากเรื่องเล็กๆ ที่ทำได้วันนี้{c}"],""],
@@ -268,7 +407,7 @@ function temple(add){const X=TX,Y=TY,wall=(x,y,w,d,h)=>{box(x,y,w,d,h,'#fff4e0')
  for(const x of[3.3,6.5])add(X+x+.15+Y+9.9,()=>{box(X+x,Y+9.7,.32,.32,2.5,RED);box(X+x-.08,Y+9.62,.48,.48,.3,'#e8e2d2')});
  add(X+Y+14.95,()=>{box(X+2.9,Y+9.75,4.3,.22,.5,'#1f8a6d',2.05);box(X+4.35,Y+9.97,1.4,.03,.4,'#ffc93c',2.1);curl(X+2.4,Y+9.1,X+7.7,Y+10.6,2.6,.9,.9,TILE);lantern(X+3.9,Y+10.1,1.85,.8);lantern(X+6.2,Y+10.1,1.85,.8)})}
 // ---------- สวนจีนริมทะเลสาบ ----------
-const bz=(x,y)=>{const v=y-LY;return Math.abs(x-LX-4.5)>.8||v<=1.3||v>=8.5?0:1.15*Math.sin(Math.PI*(v-1.3)/7.2)};
+const bz=(x,y)=>{if(x<0&&x>GX&&y>0&&Math.abs(y-GY)<1.4)return arch(x);const v=y-LY;return Math.abs(x-LX-4.5)>.8||v<=1.3||v>=8.5?0:1.15*Math.sin(Math.PI*(v-1.3)/7.2)};
 const shore=(k=1)=>[...Array(48)].map((_,i)=>{const u=i*Math.PI/24,r=k*(1+.06*Math.sin(3*u)+.04*Math.cos(5*u));return P(LX+5.2+Math.cos(u)*4.2*r,LY+4.9+Math.sin(u)*2.9*r)});
 function pool(){poly('#a9cf7c',P(LX,LY),P(LX+10.8,LY),P(LX+10.8,LY+10),P(LX,LY+10));
  poly('#efe6cf',P(LX+3.9,LY+8),P(LX+5.1,LY+8),P(LX+5.1,LY+12.1),P(LX+3.9,LY+12.1));poly('#efe6cf',P(LX+2,LY+.5),P(LX+7,LY+.5),P(LX+7,LY+1.5),P(LX+2,LY+1.5));
@@ -307,6 +446,61 @@ function lakeside(add){const put=(u,v,f,d=0)=>add(EX(u)+EY(v)+d,()=>f(EX(u),EY(v
 const strollers=()=>{const L=[{x:EX(6.8),y:EY(8.8),c:'#fff',h:HR[0],k:SK[0],long:1,sit:1,zen:1},{x:EX(8.1),y:EY(8.95),c:'#d9e6f7',h:HR[1],k:SK[1],sit:1,zen:1},{x:EX(2.2),y:EY(8.75),c:'#ffd738',h:HR[2],k:SK[0],long:1,sit:1,read:1,f:1},{x:EX(1.4),y:EY(1.5),c:'#2fa39a',h:HR[3],k:SK[2],sit:1,read:1,f:1}];
  for(let i=0;i<2;i++){const u=(T*.045+i*.5)%1,b=u<.5,v=b?8.7-u*2*7.6:1.1+(u-.5)*2*7.6;L.push({x:EX(b?4.75:4.25),y:EY(v),c:['#8a4fb0','#e2543c'][i],h:HR[i],k:SK[i],long:!i,mv:1,ph:T*5+i,f:b?1:-1,up:b})}return L};
 function birds(){g.lineCap='round';for(let i=0;i<4;i++){const u=(T*.03+i*.27)%1,[a,b]=P(EX(-2+u*15),EY(7-u*5+i%2),5+Math.sin(T*.7+i)+i*.3),w=Math.sin(T*7+i*2)*4;g.strokeStyle=i%2?'#26303d':'#fff';g.lineWidth=2;g.beginPath();g.moveTo(a-7,b-3-w);g.quadraticCurveTo(a-3,b-3,a,b);g.quadraticCurveTo(a+3,b-3,a+7,b-3-w);g.stroke()}}
+// ---------- สภาใจนิ่ง : 5 จุดเดินวนเข้าด้านในจนถึงความนิ่งตรงกลาง ----------
+const CX=-23,CY=7.5,ST=[[8.5,2],[8.4,6.2],[7.6,8.9],[3.9,8.6],[4.3,5.3]],BW=[6.3,3.4],GX=CX+10,GY=CY+4,WA=GX+4.3,WB=-.7;
+// สะพานทางเดินยาว มีกำแพงสองข้าง จากถนน (WB) ไปลานฝากของ (WA) ก่อนถึงประตูสภา (GX)
+const arch=x=>x<=WA||x>=WB?0:.95*Math.sin(Math.PI*(x-WA)/(WB-WA));
+function courtFloor(){const p=(u,v)=>P(CX+u,CY+v);poly('#cfc6b0',p(-.25,-.25),p(10.25,-.25),p(10.25,10.25),p(-.25,10.25));poly('#b9d99a',p(0,0),p(10,0),p(10,10),p(0,10));
+ {const w=k=>poly(k?'#4fb0d2':'#d9d2bd',...[...Array(40)].map((_,i)=>{const u=i*Math.PI/20,r=(k?1:1.09)*(1+.05*Math.sin(3*u));return P((WA+WB)/2+.1+Math.cos(u)*3.6*r,GY+Math.sin(u)*4*r)}));w(0);w(1);
+  g.lineWidth=1.6;for(let i=0;i<6;i++){const f=(T*.12+i/6)%1,[a,b]=P(WA+1.6+i*1.1,GY+(i%2?2.3:-2.2)+Math.sin(i*2)*.5);g.strokeStyle=`rgba(255,255,255,${(1-f)*.6})`;g.beginPath();g.ellipse(a,b,4+f*17,2+f*8,0,0,7);g.stroke()}
+  for(const[u,v,c]of[[1.9,2.4,'#f7a3c6'],[3.6,3.1,'#fff'],[5.6,2.6,'#f7a3c6'],[2.6,-2.5,'#fff'],[5.2,-2.7,'#f7a3c6']]){const[a,b]=P(WA+u,GY+v+Math.sin(T*.8+u)*.03);ell('#2f8a45',a-8,b+3,9,4.4);ell('#4aa857',a+8,b+3,8,4);for(const d of[-5,5,0])poly(sh(c=='#fff'?'#ffffff':c,d?.9:1),[a+d*.5-3,b],[a+d*1.25,b-9+Math.abs(d)*.7],[a+d*.5+3,b]);ell('#ffd24a',a,b-2,1.8,1.4)}}
+ poly('#cfc6b0',p(9.9,1.65),p(14.5,1.65),p(14.5,5.35),p(9.9,5.35));poly('#efe6d2',p(10,1.8),p(14.4,1.8),p(14.4,5.2),p(10,5.2));poly('#efe6d2',P(WB-.2,GY-.9),P(.1,GY-.9),P(.1,GY+.9),P(WB-.2,GY+.9));
+ g.lineJoin=g.lineCap='round';for(const[w,c]of[[30,'#d6cbb0'],[24,'#f3ecd9']]){g.lineWidth=w;g.strokeStyle=c;g.beginPath();g.moveTo(...p(9.9,4));g.lineTo(...p(9.2,3.6));for(const[u,v]of[[9,2.8],[7.2,4.2],[9,6.5],[8.1,9.1],[4.3,9.1],[4.6,5.9]])g.lineTo(...p(u,v));g.stroke()}
+ ST.forEach(([u,v],i)=>{const[a,b]=p(u,v),r=i==4?46:34;ell('#cbbf9f',a,b+2,r,r/2);ell(FIVE[i].c,a,b,r,r/2);ell('rgba(255,255,255,.45)',a,b,r*.74,r*.37)});
+ {const[a,b]=p(...BW);ell('#cbbf9f',a,b+2,30,15);ell(BOW.c,a,b,30,15);ell('rgba(255,255,255,.4)',a,b,22,11)}
+ const[a,b]=p(...ST[4]);for(let i=0;i<3;i++){const f=(T*.07+i/3)%1;g.lineWidth=1.6;g.strokeStyle=`rgba(255,255,255,${(1-f)*.9})`;g.beginPath();g.ellipse(a,b,8+f*38,4+f*19,0,0,7);g.stroke()}}
+function court(add){const put=(u,v,f,d=0)=>add(CX+u+CY+v+d,()=>f(CX+u,CY+v)),TEAL='#1f8a6d',cap=(x,y,w,d,h)=>{box(x,y,w,d,h,'#fff4e0');box(x-.05,y-.05,w+.1,d+.1,.14,TEAL,h)};
+ for(let n=0;n<10;n++){put(n,0,(x,y)=>cap(x,y,1,.2,1.1));put(0,n,(x,y)=>cap(x,y,.2,1,1.1));put(n+.5,9.8,(x,y)=>cap(x-.5,y,1,.2,.4));if(n<3||n>4)put(9.8,n+.5,(x,y)=>cap(x,y-.5,.2,1,.4))}
+ // อาคารสภา หลังคาเขียวหยก
+ put(3.4,2.2,()=>{const X=CX+.9,Y=CY+.7,f=(a,b,z,h,c)=>poly(c,P(X+a,Y+2.4,z),P(X+b,Y+2.4,z),P(X+b,Y+2.4,h),P(X+a,Y+2.4,h));box(X-.2,Y-.2,5.4,3,.25,'#e8e2d2');box(X,Y,5,2.4,2,'#fff4e0',.25);
+  for(const a of[.35,3.35])f(a,a+1.3,.6,1.85,'#8a4f2b'),f(a+.1,a+.6,.7,1.75,'#ffe9b0'),f(a+.7,a+1.2,.7,1.75,'#ffe9b0');f(1.95,3.05,.25,1.95,'#8a4f2b');f(2.05,2.95,.25,1.85,'#ffd98a');for(const a of[0,1.7,3.15,4.8])box(X+a,Y+2.4,.2,.2,2,RED,.25);
+  curl(X-.7,Y-.7,X+5.7,Y+3.2,2.35,1.6,1.4,'#3fa58a');for(const a of[1.2,3.9])lantern(X+a,Y+2.8,1.75,.8)});
+ // ซุ้มทางเข้า หันออกถนน
+ put(10,3.2,(x,y)=>box(x-.12,y-.12,.28,.28,2.3,RED),.1);put(10,4.8,(x,y)=>{box(x-.12,y-.12,.28,.28,2.3,RED);box(x-.1,y-2.05,.24,2.5,.26,TEAL,2.2);box(x-.16,y-2.2,.36,2.8,.14,'#f0a92e',2.46);lantern(x,y-.45,1.8,.7);lantern(x,y-1.2,1.8,.7)},.3);
+ // 1 ศาลาปล่อย : ควันเทาลอยออกแล้วกลายเป็นกลีบดอกไม้
+ const[p1,p2,p3,p4,p5]=ST;
+ put(...p1,(x,y)=>{for(const[a,b]of[[-.85,-.85],[.7,-.85],[-.85,.7]])box(x+a,y+b,.15,.15,2.2,RED);const[a,b]=P(x,y);for(let i=0;i<5;i++){const u=(T*.13+i/5)%1;g.globalAlpha=Math.min(1,(1-u)*1.6)*.8;ell(u<.5?'#8f97a3':'#ffc2d8',a-6+Math.sin(u*7+i)*9,b-10-u*34,u<.5?7-u*5:3,u<.5?5-u*4:2)}g.globalAlpha=1},-1.2);
+ put(...p1,(x,y)=>{box(x+.7,y+.7,.15,.15,2.2,RED);curl(x-1.3,y-1.3,x+1.3,y+1.3,2.35,1.1,1,'#5c93bd')},.9);
+ // มุมกราบขอขมากรรม : คนก้มกราบช้าๆ หน้าโต๊ะเล็กมีดอกไม้กับเทียน
+ put(BW[0]-.55,BW[1]+.45,(x,y)=>{box(x-.3,y-.25,.55,.5,.4,'#8a4f2b');const[a,b]=P(x,y,.42);g.fillStyle='#fff6e0';g.fillRect(a-7,b-9,3.4,9);ell('#ffb02e',a-5.3,b-12,1.7,2.8);ell('#3f9a48',a+4,b-2,5,3);ell('#ff8fb8',a+2,b-5,3,2.6);ell('#fff0f5',a+6,b-4,2.6,2.3)},-.5);
+ put(BW[0]+.25,BW[1]-.05,(x,y)=>{const[a,b]=P(x,y),u=T%10,q=u<2?0:u<4?(u-2)/2:u<7?1:u<9?(9-u)/2:0,e=q*q*(3-2*q);ell('#b3261e',a-2,b+2,17,7.5);ell('#d8473a',a-2,b,17,7.5);g.save();g.translate(a+6,b-3);rr(-11,-6,17,8,4,NAVY);g.rotate(-1.35*e);g.lineCap='round';rr(-6,-20,11,19,5,'#fff');ell('#3b2a1f',.5,-27,8.6,8.6);ell('#f6d3b3',-1.6,-26,7.4,7.8);g.fillStyle='#3b2a1f';g.beginPath();g.arc(-.4,-27.5,8.6,3.5,6.3);g.fill();ell('#3b2a1f',7,-29,4,4);g.strokeStyle='#2a211d';g.lineWidth=1.2;g.beginPath();g.arc(-5,-26,1.6,.3,2.8);g.stroke();g.strokeStyle='#f6d3b3';g.lineWidth=3.4;g.beginPath();g.moveTo(-2,-15);g.lineTo(-9,-15-e*4);g.lineTo(-10,-21-e*5);g.stroke();g.restore()});
+ // 2 กลับ : กระจกกลมรับแสงแรก
+ put(p2[0]+.75,p2[1]-.75,(x,y)=>{const[a,b]=P(x,y),r=1+Math.sin(T*1.2)*.05;g.strokeStyle='rgba(255,190,60,.55)';g.lineWidth=2.4;for(let i=0;i<10;i++){const q=i*.628+T*.1;g.beginPath();g.moveTo(a+Math.cos(q)*19*r,b-30+Math.sin(q)*19*r);g.lineTo(a+Math.cos(q)*26*r,b-30+Math.sin(q)*26*r);g.stroke()}g.fillStyle='#8a4f2b';g.fillRect(a-2.5,b-16,5,17);ell('#8a4f2b',a,b+1,9,4);ell('#c98a2b',a,b-30,16,16);ell('#fff2c2',a,b-30,13,13);ell('#ffd36b',a-3,b-33,6,5)});
+ // 3 ขอบคุณ : โต๊ะเทียน ดอกไม้ หัวใจลอย
+ put(p3[0]-.6,p3[1]-.5,(x,y)=>{box(x-.6,y-.3,1.2,.6,.6,'#a86d3d');const[a,b]=P(x,y,.62);for(const d of[-11,0,11]){g.fillStyle='#fff6e0';g.fillRect(a+d-2,b+d*.5-9,4,9);ell('#ffb02e',a+d,b+d*.5-12-Math.sin(T*6+d)*.6,1.8,3)}for(let i=0;i<3;i++){const u=(T*.14+i/3)%1,q=3+u*2,X=a-12+i*12+Math.sin(u*6+i)*4,Y=b-16-u*30;g.globalAlpha=1-u;g.fillStyle='#e8437f';g.beginPath();g.moveTo(X,Y+q);g.bezierCurveTo(X-q*2,Y-q*.6,X-q*.6,Y-q*1.6,X,Y-q*.4);g.bezierCurveTo(X+q*.6,Y-q*1.6,X+q*2,Y-q*.6,X,Y+q);g.fill()}g.globalAlpha=1});
+ // 4 ฟัง : ระฆังลมกับคลื่นเสียง
+ put(p4[0]-.8,p4[1]-.7,(x,y)=>{const[a,b]=P(x,y),w=Math.sin(T*1.4)*2;g.strokeStyle='#8a4f2b';g.lineWidth=3;g.beginPath();g.moveTo(a-12,b);g.lineTo(a-12,b-46);g.lineTo(a+10,b-46);g.stroke();g.lineWidth=1;g.beginPath();g.moveTo(a+6,b-46);g.lineTo(a+6+w,b-36);g.stroke();g.fillStyle='#d9a93f';g.beginPath();g.moveTo(a+w,b-24);g.quadraticCurveTo(a+w,b-38,a+6+w,b-38);g.quadraticCurveTo(a+12+w,b-38,a+12+w,b-24);g.fill();for(let i=0;i<3;i++){const u=(T*.3+i/3)%1;g.lineWidth=1.8;g.strokeStyle=`rgba(31,138,109,${(1-u)*.8})`;g.beginPath();g.arc(a+6,b-30,10+u*20,-.6,.6);g.stroke()}});
+ // 5 นิ่ง : ภูเขาจำลอง
+ put(p5[0]-1.05,p5[1]-1,(x,y)=>{F.rock(x-.35,y+.3,1.2);F.rock(x+.4,y-.3,1);F.rock(x,y,1.7)});
+ // ป้ายขีดอี้จิงประจำจุด
+ [[1.15,-.75],[1.05,.55],[1.2,.35],[-1.2,.95],[-1.25,1.1]].forEach(([u,v],i)=>put(ST[i][0]+u,ST[i][1]+v,(x,y)=>{const[a,b]=P(x,y);g.fillStyle='#8a4f2b';g.fillRect(a-1.5,b-12,3,13);if(EMI[i].complete)g.drawImage(EMI[i],a-19,b-48,38,38)}));
+ for(const[u,v,s]of[[7.2,.7,1.1],[.8,4.6,1.15]])put(u,v,(x,y)=>F.plum(x,y,s));for(const[u,v]of[[.7,9.2],[9.4,.6]])put(u,v,F.bamboo);put(.9,6.8,(x,y)=>F.willow(x,y,1));
+ [[1.6,9.3],[2.3,9.4],[5.7,9.45],[9.4,9.4],[5.9,7],[6.3,6.6],[1.9,4.3]].forEach(([u,v],i)=>put(u,v,(x,y)=>F.peony(x,y,['#ff8fb8','#fff0f5','#ffb347','#b04bc4'][i%4])));
+ // สะพานมีกำแพงสองข้าง แบ่งเป็นช่วงให้คนเดินถูกชั้น
+ const N=14,XI=i=>WA+(WB-WA)*i/N,q=(i,y,z=0)=>P(XI(i),GY+y,arch(XI(i))+z),wall=(i,y,h,lo)=>{poly('#fff4e0',q(i,y,lo),q(i+1,y,lo),q(i+1,y,h),q(i,y,h));poly('#e6d8bb',q(i,y,lo),q(i+1,y,lo),q(i+1,y,lo+.1),q(i,y,lo+.1));poly(TEAL,q(i,y-.1,h),q(i+1,y-.1,h),q(i+1,y+.12,h),q(i,y+.12,h));poly('#166a54',q(i,y+.12,h-.12),q(i+1,y+.12,h-.12),q(i+1,y+.12,h),q(i,y+.12,h))};
+ for(let i=0;i<N;i++){const d=(XI(i)+XI(i+1))/2+GY;add(d-1.6,()=>poly(i%2?'#e3cfa6':'#ecdcb8',q(i,-1),q(i+1,-1),q(i+1,1),q(i,1)));
+  add(d-1.5,()=>{wall(i,-1,1.25,0);if(i%2){const[a,b]=q(i+.5,-1,.66);ell('#8a4f2b',a,b,7,8);ell('#a9d8c6',a,b,5.4,6.4);g.strokeStyle='#8a4f2b';g.lineWidth=1.3;g.beginPath();g.moveTo(a-5,b);g.lineTo(a+5,b);g.moveTo(a,b-6);g.lineTo(a,b+6);g.stroke()}});
+  add(d+1.05,()=>{poly('#cdbb94',P(XI(i),GY+1,-.05),P(XI(i+1),GY+1,-.05),q(i+1,1),q(i,1));wall(i,1,.5,0)})}
+ for(const x of[WA+.1,WB-.1])for(const y of[-1.05,1.1])add(x+GY+y+.15,()=>{box(x-.14,GY+y-.14,.28,.28,1.7,RED);box(x-.2,GY+y-.2,.4,.4,.14,'#f0a92e',1.7)});
+ for(const[x,y]of[[WB+.35,-1.5],[WB+.35,1.6],[GX+3.9,1.05]]){lamps.push([x,GY+y]);add(x+GY+y,()=>F.lamp(x,GY+y))}
+ // ตู้ล็อกเกอร์ฝากของ มีช่องหนึ่งเปิดรับของ
+ add(GX+1.8+GY-1.75,()=>{const X=GX+.45,Y=GY-2.05,f=(a,b,z,h,c)=>poly(c,P(X+a,Y+.6,z),P(X+b,Y+.6,z),P(X+b,Y+.6,h),P(X+a,Y+.6,h)),op=T%8<4;box(X,Y,2.6,.6,1.95,'#a86d3d');
+  for(let i=0;i<4;i++)for(let j=0;j<3;j++){const a=.08+i*.62,z=.1+j*.61,o=op&&i==2&&j==1;f(a,a+.56,z,z+.55,o?'#4a2c1a':['#f7d9a8','#cfe6d8','#f3c9d5','#cfdcf2'][(i+j)%4]);const[x,y]=P(X+a+(o?.28:.45),Y+.6,z+.26);if(o){ell('#ffd738',x,y,4,3.6);ell('#e2543c',x,y-3,2.4,2)}else ell('#8a4f2b',x,y,1.3,1.3)}
+  if(op)poly('#e9b8c6',P(X+1.88,Y+.6,.71),P(X+2.1,Y+1.05,.71),P(X+2.1,Y+1.05,1.26),P(X+1.88,Y+.6,1.26));box(X-.08,Y-.05,2.76,.72,.12,TEAL,1.95);const[a,b]=P(X+1.3,Y+.3,2.07);if(EMI[6].complete)g.drawImage(EMI[6],a-16,b-31,32,32)});
+ // ชั้นวางรองเท้า
+ add(GX+3.65+GY-1.75,()=>{const X=GX+3.2,Y=GY-2;box(X,Y,1,.5,.1,'#8a5a34');box(X,Y,1,.5,.08,'#a86d3d',.45);box(X,Y,1,.5,.08,'#a86d3d',.9);for(const x of[0,.93])box(X+x,Y,.07,.5,.98,'#8a5a34');['#e2543c','#26303d','#fff','#3f8fd2','#f39ac0','#8a5a34'].forEach((c,i)=>{const[a,b]=P(X+.22+(i%3)*.3,Y+.42,i<3?.53:.1);ell(c,a-2,b-1,3,1.8);ell(c,a+2,b,3,1.8)})});
+}
+const council=()=>[{x:CX+4.3,y:CY+5.3,c:'#fff',h:HR[0],k:SK[0],long:1,sit:1,zen:1,f:1},{x:CX+3.5,y:CY+8.7,c:'#7fd0c0',h:HR[2],k:SK[1],sit:1,f:1},{x:CX+4.3,y:CY+8.1,c:'#ffd738',h:HR[1],k:SK[0],long:1,sit:1,f:-1,zen:1}];
 function shell(X,Y,r){const h=r.h,w=sky==2?'#ffe08a':'#bfe8f7';box(X+.3,Y+.3,5.4,5.4,h,r.wl);
  const f=(a,b,z,t,c)=>poly(c,P(X+a,Y+5.7,z),P(X+b,Y+5.7,z),P(X+b,Y+5.7,t),P(X+a,Y+5.7,t)),d=(a,b,z,t,c)=>poly(c,P(X+5.7,Y+a,z),P(X+5.7,Y+b,z),P(X+5.7,Y+b,t),P(X+5.7,Y+a,t));
  for(let z=.6;z<h-.7;z+=1.4){for(const a of h>4&&z>1?[.7,2.5,4.2]:[.7,4.2]){f(a-.08,a+1.18,z-.08,z+.93,'#fff');f(a,a+1.1,z,z+.85,w)}for(const a of[.7,2.45,4.2]){d(a-.08,a+1.18,z-.08,z+.93,'#e4e7ea');d(a,a+1.1,z,z+.85,sh(w,.85))}}
@@ -322,7 +516,7 @@ function seat(){const[X,Y]=lot(lay.indexOf('dhamma')),at=(p,x,y)=>{p.x=x;p.y=y};
 const inView=p=>{const[a,b]=toS(p.x,p.y,1);return a>30&&a<W-30&&b>60&&b<H-20};
 
 let items=[],lamps=[];
-function build(){seat();items=[];lamps=[];const add=(d,f)=>items.push({d,f});temple(add);lakeside(add);
+function build(){seat();items=[];lamps=[];const add=(d,f)=>items.push({d,f});temple(add);lakeside(add);court(add);
  lay.forEach((k,i)=>{const r=K[k],[X,Y]=lot(i),q=.3,h=r.g?r.gh||.55:1.9,put=add;{const add=(d,f)=>put(d,()=>isOpen(k)&&f());if(!r.g)put(X+Y+6.25,()=>isOpen(k)||shell(X,Y,r));
   for(let n=0;n<6;n++){const a=Math.max(n,q),b=Math.min(n+1,6-q),L=b-a;
    add(X+n+.5+Y+q,()=>box(X+a,Y+q,L,.15,h,r.wl));add(X+q+Y+n+.5,()=>box(X+q,Y+a,.15,L,h,r.wl));
@@ -331,10 +525,11 @@ function build(){seat();items=[];lamps=[];const add=(d,f)=>items.push({d,f});tem
    add(b.f?X+b.x+Y+b.y+(b.dx||0):X+Y+b[0]+b[2]/2+b[1]+b[3]/2,()=>p.forEach(e=>e.f?F[e.f](X+e.x,Y+e.y,e):box(X+e[0],Y+e[1],...e.slice(2))))}}});
  for(const x of[2,8,16,24])for(const y of[2,10,18]){const X=x-.05+(x==2?-.05:.1),Y=y-.1;lamps.push([X,Y]);add(X+Y,()=>F.lamp(X,Y))}
  let s=7;const rn=()=>(s=s*16807%2147483647)/2147483647;
- for(let i=0;i<190;i++){const a=rn()*54-16,b=rn()*54-16;if(a>-1.2&&a<27.2&&b>-1.2&&b<27.2||a>-4.8&&a<19.4&&b>-13.4&&b<1)continue;const z=.8+rn()*.6;add(a+b,()=>F.tree(a,b,{s:z}))}
+ for(let i=0;i<190;i++){const a=rn()*54-16,b=rn()*54-16;if(a>-1.2&&a<27.2&&b>-1.2&&b<27.2||a>-4.8&&a<19.4&&b>-13.4&&b<1)continue;const z=.8+rn()*.6;if(a>-17&&a<0&&b>5&&b<20.5)continue;add(a+b,()=>F.tree(a,b,{s:z}))}
+ s=11;for(let i=0;i<130;i++){const a=rn()*30-46,b=rn()*46-10,z=.8+rn()*.6;if(a>-26&&b>4.5&&b<21)continue;add(a+b,()=>F.tree(a,b,{s:z}))}
  items.sort((a,b)=>a.d-b.d)}
 
-function ground(){pool();
+function ground(){pool();courtFloor();
  poly('#cfc6b0',P(TX-.3,TY-.3),P(TX+10.3,TY-.3),P(TX+10.3,TY+10.3),P(TX-.3,TY+10.3));poly('#e6dfcd',P(TX,TY),P(TX+10,TY),P(TX+10,TY+10),P(TX,TY+10));
  g.strokeStyle='rgba(90,70,40,.16)';g.lineWidth=1;g.beginPath();for(let n=1;n<10;n++){g.moveTo(...P(TX+n,TY));g.lineTo(...P(TX+n,TY+10));g.moveTo(...P(TX,TY+n));g.lineTo(...P(TX+10,TY+n))}g.stroke();
  poly('#d9573f',P(TX+4.3,TY+5.9),P(TX+5.7,TY+5.9),P(TX+5.7,TY+9.8),P(TX+4.3,TY+9.8));
@@ -364,7 +559,7 @@ const GOWN={m:{c:NAVY,p:'#19367f',shoe:'#111',cn:1},f:{c:NAVY,p:NAVY,skirt:NAVY,
 
 // ---------- เสียงพูด (ไฟล์ในโฟลเดอร์ audio) ทีละคน ไม่พูดทับกัน ----------
 // n = นุ้ย, f = ผู้หญิง, m = ผู้ชาย, c = คาปิ  ประโยคใหม่ที่ยังไม่มีไฟล์เสียงจะขึ้นเป็นข้อความอย่างเดียว
-const VO={"n|ไม่ต้องเหนื่อยคนเดียวค่ะ": "n0", "n|ทำทีละอย่าง ใจนิ่งๆ": "n1", "m|เช็กตารางลงคลิปแล้ว": 2, "m|วันนี้ทำทีละเรื่องพอ": 3, "m|ตัดช่วงเงียบออกก่อน": 4, "m|ซับไทยเสร็จแล้ว": 5, "f|ปกนี้น่าคลิกไหม": 6, "f|ลงคลิปตอนเที่ยงนะ": 7, "m|จดรายรับรายจ่ายครบแล้ว": 8, "m|ใบเสร็จอยู่ไหนนะ": 9, "m|อ่านสัญญาก่อนเซ็นนะ": 10, "c|ขอนอนก่อนนะ": 11, "c|ไม่ต้องรีบ": 12, "n|มาช่วยงานธรรมกิจค่ะ": "n13", "n|วันนี้มาเก็บความรู้ใหม่": "n14", "n|วันนี้ทำเมนู Whole Food": "n15", "n|มาชิมกันค่ะ จานนี้จากพืชล้วนๆ เลย": "n16", "n|เดินช้าๆ หายใจลึกๆ": "n17", "n|นัดลูกค้าดูห้องเช่าค่ะ": "n18", "n|เล่าเรื่องแบ่งปันลงช่องค่ะ": "n19", "n|กวาดบ้าน แล้วยืดตัวสักหน่อย": "n20", "f|อยากเริ่มธุรกิจคนเดียวบ้าง": 21, "m|อยากเริ่มธุรกิจคนเดียวบ้าง": 22, "f|ลานธรรมไปทางไหนคะ": 23, "f|ไปช่วยงานที่สถานปฏิบัติธรรมกัน": "24b", "m|ไปช่วยงานที่สถานปฏิบัติธรรมกัน": "25b", "f|เมืองนี้น่าอยู่จัง": 26, "m|เมืองนี้น่าอยู่จัง": 27, "f|หิวแล้ว ไปครัวกัน": 28, "m|หิวแล้ว ไปครัวกัน": 29, "f|อร่อย กินแล้วอยากทำเองเลย": 30, "m|อร่อย กินแล้วอยากทำเองเลย": 31, "f|ผักล้วนแต่อิ่มจริง": 32, "m|ผักล้วนแต่อิ่มจริง": 33, "f|ขออีกจานได้ไหมคะ": 34, "f|เห็ดย่างหอมมาก": 35, "m|เห็ดย่างหอมมาก": 36, "f|อร่อยมาก ไม่คิดว่าเป็นผักล้วน": 37, "m|อร่อยมาก ไม่คิดว่าเป็นผักล้วน": 38, "f|เต้าหู้ผัดเห็ดมาแล้วค่ะ": 39, "f|ถั่วกับเห็ดอร่อยขนาดนี้เลย": 40, "m|ถั่วกับเห็ดอร่อยขนาดนี้เลย": 41, "f|หวานผักธรรมชาติ ขอสูตรหน่อย": 42, "m|หวานผักธรรมชาติ ขอสูตรหน่อย": 43, "m|จานนี้ทำจากพืชทั้งจานครับ": 44, "f|พรุ่งนี้พาแม่มากินด้วย": 45, "m|พรุ่งนี้พาแม่มากินด้วย": 46, "f|วันนี้ครัวเปิดทำเมนูอะไรคะ": "d1", "m|วันนี้ครัวเปิดทำเมนูอะไรครับ": "d2", "f|วันนี้ทำส้มตำเจ กับลาบเห็ดค่ะ": "d3", "f|วันนี้ทำแกงกะหรี่ญี่ปุ่นเต้าหู้ค่ะ": "d4", "f|วันนี้ทำทาโก้ถั่วดำค่ะ": "d5", "f|วันนี้ทำบิบิมบับผักรวมค่ะ": "d6", "f|วันนี้ทำพาสต้าซอสมะเขือเทศเห็ดค่ะ": "d7", "f|วันนี้ทำแกงถั่วลูกไก่มาซาลาค่ะ": "d8", "f|วันนี้ทำฟาลาเฟลกับฮัมมูสค่ะ": "d9", "m|วันนี้ทำส้มตำเจ กับลาบเห็ดครับ": "d10", "m|วันนี้ทำแกงกะหรี่ญี่ปุ่นเต้าหู้ครับ": "d11", "m|วันนี้ทำทาโก้ถั่วดำครับ": "d12", "m|วันนี้ทำบิบิมบับผักรวมครับ": "d13", "m|วันนี้ทำพาสต้าซอสมะเขือเทศเห็ดครับ": "d14", "m|วันนี้ทำแกงถั่วลูกไก่มาซาลาครับ": "d15", "m|วันนี้ทำฟาลาเฟลกับฮัมมูสครับ": "d16", "m|ลานธรรมไปทางไหนครับ": "d17", "f|ไปทางหน้าสถานปฏิบัติธรรมเลยค่ะ": "d18", "m|ไปทางหน้าสถานปฏิบัติธรรมเลยครับ": "d19", "f|อยู่หน้าสถานปฏิบัติธรรม ใต้ร่มไม้ค่ะ": "d20", "m|อยู่หน้าสถานปฏิบัติธรรม ใต้ร่มไม้ครับ": "d21", "f|ไปด้วยกันเลย อยู่หน้าสถานปฏิบัติธรรมค่ะ": "d22", "m|ไปด้วยกันเลย อยู่หน้าสถานปฏิบัติธรรมครับ": "d23", "f|ทะเลสาบไปทางไหนคะ": "d24", "m|ทะเลสาบไปทางไหนครับ": "d25", "f|ข้างสถานปฏิบัติธรรม มีสะพานแดงให้เดินข้ามค่ะ": "d26", "m|ข้างสถานปฏิบัติธรรม มีสะพานแดงให้เดินข้ามครับ": "d27", "f|ไปสถานปฏิบัติธรรม แต่งตัวยังไงดีคะ": "d28", "m|ไปสถานปฏิบัติธรรม แต่งตัวยังไงดีครับ": "d29", "f|ชุดขาวกับน้ำเงิน เรียบร้อยค่ะ": "d30", "m|ชุดขาวกับน้ำเงิน เรียบร้อยครับ": "d31", "f|หิวแล้ว มีอะไรอร่อยบ้างคะ": "d32", "m|หิวแล้ว มีอะไรอร่อยบ้างครับ": "d33", "f|ไปครัวเปิดวีแกนเลย เห็ดผัดหอมมากค่ะ": "d34", "m|ไปครัวเปิดวีแกนเลย เห็ดผัดหอมมากครับ": "d35", "f|กินแต่ผัก จะอิ่มไหมคะ": "d36", "m|กินแต่ผัก จะอิ่มไหมครับ": "d37", "f|อิ่มค่ะ มีทั้งถั่ว เห็ด และเต้าหู้": "d38", "m|อิ่มครับ มีทั้งถั่ว เห็ด และเต้าหู้": "d39", "f|ในสวนใจนิ่ง เขาทำอะไรกันคะ": "d40", "m|ในสวนใจนิ่ง เขาทำอะไรกันครับ": "d41", "f|นอนฟังเสียงขันคริสตัล สบายมากค่ะ": "d42", "m|นอนฟังเสียงขันคริสตัล สบายมากครับ": "d43", "f|อยากเช่าห้อง ไปที่ไหนดีคะ": "d44", "m|อยากเช่าห้อง ไปที่ไหนดีครับ": "d45", "f|ตึกสูงที่มีป้ายให้เช่าบนดาดฟ้าค่ะ": "d46", "m|ตึกสูงที่มีป้ายให้เช่าบนดาดฟ้าครับ": "d47", "f|ศูนย์สัมมนาอยู่ตรงไหนคะ": "d48", "m|ศูนย์สัมมนาอยู่ตรงไหนครับ": "d49", "f|หลังคาสีน้ำเงิน ข้างลานธรรมค่ะ": "d50", "m|หลังคาสีน้ำเงิน ข้างลานธรรมครับ": "d51", "f|อยากทำธุรกิจคนเดียว เริ่มยังไงดีคะ": "d52", "m|อยากทำธุรกิจคนเดียว เริ่มยังไงดีครับ": "d53", "f|เริ่มจากเรื่องเล็กๆ ที่ทำได้วันนี้ค่ะ": "d54", "m|เริ่มจากเรื่องเล็กๆ ที่ทำได้วันนี้ครับ": "d55", "f|ทำงานคนเดียว ไม่เหนื่อยเหรอคะ": "d56", "m|ทำงานคนเดียว ไม่เหนื่อยเหรอครับ": "d57", "f|ทำทีละเรื่อง แล้วหาเครื่องมือมาช่วยค่ะ": "d58", "m|ทำทีละเรื่อง แล้วหาเครื่องมือมาช่วยครับ": "d59", "f|นุ้ยอยู่ที่ไหนคะ": "d60", "m|นุ้ยอยู่ที่ไหนครับ": "d61", "f|เดินอยู่ในเมืองนี่แหละ กดตามดูนุ้ยได้เลยค่ะ": "d62", "m|เดินอยู่ในเมืองนี่แหละ กดตามดูนุ้ยได้เลยครับ": "d63", "f|นุ้ยถ่ายคลิปที่ไหนคะ": "d64", "m|นุ้ยถ่ายคลิปที่ไหนครับ": "d65", "f|ที่สตูดิโอ ป้ายแดงใหญ่บนหลังคาค่ะ": "d66", "m|ที่สตูดิโอ ป้ายแดงใหญ่บนหลังคาครับ": "d67", "f|บ้านนุ้ยหลังไหนคะ": "d68", "m|บ้านนุ้ยหลังไหนครับ": "d69", "f|หลังคาสีส้ม อยู่กลางเมืองเลยค่ะ": "d70", "m|หลังคาสีส้ม อยู่กลางเมืองเลยครับ": "d71", "f|ร้านอีบุ๊กไปทางไหนคะ": "d72", "m|ร้านอีบุ๊กไปทางไหนครับ": "d73", "f|ร้านที่มีกันสาดแดงสลับขาวค่ะ": "d74", "m|ร้านที่มีกันสาดแดงสลับขาวครับ": "d75", "f|น่าคลิกมาก สีเด่นดีค่ะ": "d76", "m|น่าคลิกมาก สีเด่นดีครับ": "d77", "f|อยู่ในแฟ้มของเดือนนี้ค่ะ": "d78", "m|อยู่ในแฟ้มของเดือนนี้ครับ": "d79", "f|ทำยังไงให้ใจเย็นคะ": "d80", "m|ทำยังไงให้ใจเย็นครับ": "d81", "f|ง่วงเหรอ คาปิ": "d82", "m|ง่วงเหรอ คาปิ": "d83", "m|ใช้เห็ดกับซีอิ๊ว ผัดไฟแรงครับ": "d84", "f|ได้ค่ะ เดี๋ยวผัดให้ใหม่เลย": "d85", "f|ดอกบัวสวยจัง": "d86", "m|ดอกบัวสวยจัง": "d87", "f|ฟังเสียงน้ำแล้วใจเย็น": "d88", "m|ฟังเสียงน้ำแล้วใจเย็น": "d89", "f|ปฏิบัติบำเพ็ญแล้วไม่เข้าใจ ทำยังไงดีคะ": "d90", "m|ปฏิบัติบำเพ็ญแล้วไม่เข้าใจ ทำยังไงดีครับ": "d91", "f|ให้ถามอาจารย์ค่ะ ถ้าอาจารย์ไม่อยู่ ให้ถามอาวุโสชี้แนะ": "d92", "m|ให้ถามอาจารย์ครับ ถ้าอาจารย์ไม่อยู่ ให้ถามอาวุโสชี้แนะ": "d93", "f|จิตไม่นิ่ง ทำยังไงดีคะ": "d94", "m|จิตไม่นิ่ง ทำยังไงดีครับ": "d95", "f|กลับมาดูลมหายใจ เข้ารู้ ออกรู้ค่ะ": "d96", "m|กลับมาดูลมหายใจ เข้ารู้ ออกรู้ครับ": "d97", "f|ไม่ต้องบังคับ แค่รู้ทันว่ากำลังคิดค่ะ": "d98", "m|ไม่ต้องบังคับ แค่รู้ทันว่ากำลังคิดครับ": "d99", "f|มีอารมณ์ขุ่นมัว ทำยังไงดีคะ": "d100", "m|มีอารมณ์ขุ่นมัว ทำยังไงดีครับ": "d101", "f|หยุดก่อน หายใจลึกๆ แล้วค่อยดูใจค่ะ": "d102", "m|หยุดก่อน หายใจลึกๆ แล้วค่อยดูใจครับ": "d103", "f|เหมือนน้ำขุ่น วางไว้นิ่งๆ เดี๋ยวก็ใสค่ะ": "d104", "m|เหมือนน้ำขุ่น วางไว้นิ่งๆ เดี๋ยวก็ใสครับ": "d105", "f|นั่งสมาธิแล้วฟุ้งซ่าน ผิดไหมคะ": "d106", "m|นั่งสมาธิแล้วฟุ้งซ่าน ผิดไหมครับ": "d107", "f|ไม่ผิดค่ะ รู้ตัวแล้วเริ่มใหม่ได้เสมอ": "d108", "m|ไม่ผิดครับ รู้ตัวแล้วเริ่มใหม่ได้เสมอ": "d109", "f|โกรธง่าย ฝึกใจยังไงดีคะ": "d110", "m|โกรธง่าย ฝึกใจยังไงดีครับ": "d111", "f|รู้ตัวก่อนพูด แล้วค่อยๆ วางลงค่ะ": "d112", "m|รู้ตัวก่อนพูด แล้วค่อยๆ วางลงครับ": "d113", "f|เริ่มฝึกจิต วันละกี่นาทีดีคะ": "d114", "m|เริ่มฝึกจิต วันละกี่นาทีดีครับ": "d115", "f|เริ่มวันละห้านาที แต่ทำทุกวันค่ะ": "d116", "m|เริ่มวันละห้านาที แต่ทำทุกวันครับ": "d117", "f|หากปฏิบัติบำเพ็ญแล้วไม่เข้าใจ ให้ถามอาจารย์": "d118", "m|หากปฏิบัติบำเพ็ญแล้วไม่เข้าใจ ให้ถามอาจารย์": "d119", "f|อาจารย์ไม่อยู่ ให้ถามอาวุโสชี้แนะ": "d120", "m|อาจารย์ไม่อยู่ ให้ถามอาวุโสชี้แนะ": "d121", "f|อาจารย์อยู่ที่ไหนคะ": "d122", "m|อาจารย์อยู่ที่ไหนครับ": "d123", "f|อาจารย์ชายอยู่ในสถานปฏิบัติธรรม อาจารย์หญิงอยู่ที่ลานธรรมค่ะ": "d124", "m|อาจารย์ชายอยู่ในสถานปฏิบัติธรรม อาจารย์หญิงอยู่ที่ลานธรรมครับ": "d125", "f|อาจารย์คะ ปฏิบัติแล้วยังไม่เข้าใจ": "d126", "m|อาจารย์ครับ ปฏิบัติแล้วยังไม่เข้าใจ": "d127", "f|ไม่เป็นไรค่ะ ถามได้เลย ค่อยๆ ฝึกกันไป": "d128", "m|ไม่เป็นไรครับ ถามได้เลย ค่อยๆ ฝึกกันไป": "d129", "f|อาจารย์คะ ฝึกมานาน ทำไมใจยังไม่นิ่ง": "d130", "m|อาจารย์ครับ ฝึกมานาน ทำไมใจยังไม่นิ่ง": "d131", "f|อย่าเร่งผลค่ะ ทำไปทีละวัน ใจจะค่อยๆ นิ่งเอง": "d132", "m|อย่าเร่งผลครับ ทำไปทีละวัน ใจจะค่อยๆ นิ่งเอง": "d133", "f|ไม่เป็นไรค่ะ ให้ทำความรู้สึกตัว รู้เนื้อรู้ตัวบ่อยๆ": "d134", "m|ไม่เป็นไรครับ ให้ทำความรู้สึกตัว รู้เนื้อรู้ตัวบ่อยๆ": "d135", "f|อย่าเร่งผลค่ะ แค่ทำความรู้สึกตัวบ่อยๆ ใจจะนิ่งเอง": "d136", "m|อย่าเร่งผลครับ แค่ทำความรู้สึกตัวบ่อยๆ ใจจะนิ่งเอง": "d137", "f|ให้ทำความรู้สึกตัว รู้เนื้อรู้ตัวบ่อยๆ นะคะ": "d138", "m|ให้ทำความรู้สึกตัว รู้เนื้อรู้ตัวบ่อยๆ นะครับ": "d139", "f|กลับมาที่เนื้อที่ตัวค่ะ รู้สึกตัวบ่อยๆ ใจจะนิ่งเอง": "d140", "m|กลับมาที่เนื้อที่ตัวครับ รู้สึกตัวบ่อยๆ ใจจะนิ่งเอง": "d141"};
+const VO={"n|ไม่ต้องเหนื่อยคนเดียวค่ะ": "n0", "n|ทำทีละอย่าง ใจนิ่งๆ": "n1", "m|เช็กตารางลงคลิปแล้ว": 2, "m|วันนี้ทำทีละเรื่องพอ": 3, "m|ตัดช่วงเงียบออกก่อน": 4, "m|ซับไทยเสร็จแล้ว": 5, "f|ปกนี้น่าคลิกไหม": 6, "f|ลงคลิปตอนเที่ยงนะ": 7, "m|จดรายรับรายจ่ายครบแล้ว": 8, "m|ใบเสร็จอยู่ไหนนะ": 9, "m|อ่านสัญญาก่อนเซ็นนะ": 10, "c|ขอนอนก่อนนะ": 11, "c|ไม่ต้องรีบ": 12, "n|มาช่วยงานธรรมกิจค่ะ": "n13", "n|วันนี้มาเก็บความรู้ใหม่": "n14", "n|วันนี้ทำเมนู Whole Food": "n15", "n|มาชิมกันค่ะ จานนี้จากพืชล้วนๆ เลย": "n16", "n|เดินช้าๆ หายใจลึกๆ": "n17", "n|นัดลูกค้าดูห้องเช่าค่ะ": "n18", "n|เล่าเรื่องแบ่งปันลงช่องค่ะ": "n19", "n|กวาดบ้าน แล้วยืดตัวสักหน่อย": "n20", "f|อยากเริ่มธุรกิจคนเดียวบ้าง": 21, "m|อยากเริ่มธุรกิจคนเดียวบ้าง": 22, "f|ลานธรรมไปทางไหนคะ": 23, "f|ไปช่วยงานที่สถานปฏิบัติธรรมกัน": "24b", "m|ไปช่วยงานที่สถานปฏิบัติธรรมกัน": "25b", "f|เมืองนี้น่าอยู่จัง": 26, "m|เมืองนี้น่าอยู่จัง": 27, "f|หิวแล้ว ไปครัวกัน": 28, "m|หิวแล้ว ไปครัวกัน": 29, "f|อร่อย กินแล้วอยากทำเองเลย": 30, "m|อร่อย กินแล้วอยากทำเองเลย": 31, "f|ผักล้วนแต่อิ่มจริง": 32, "m|ผักล้วนแต่อิ่มจริง": 33, "f|ขออีกจานได้ไหมคะ": 34, "f|เห็ดย่างหอมมาก": 35, "m|เห็ดย่างหอมมาก": 36, "f|อร่อยมาก ไม่คิดว่าเป็นผักล้วน": 37, "m|อร่อยมาก ไม่คิดว่าเป็นผักล้วน": 38, "f|เต้าหู้ผัดเห็ดมาแล้วค่ะ": 39, "f|ถั่วกับเห็ดอร่อยขนาดนี้เลย": 40, "m|ถั่วกับเห็ดอร่อยขนาดนี้เลย": 41, "f|หวานผักธรรมชาติ ขอสูตรหน่อย": 42, "m|หวานผักธรรมชาติ ขอสูตรหน่อย": 43, "m|จานนี้ทำจากพืชทั้งจานครับ": 44, "f|พรุ่งนี้พาแม่มากินด้วย": 45, "m|พรุ่งนี้พาแม่มากินด้วย": 46, "f|วันนี้ครัวเปิดทำเมนูอะไรคะ": "d1", "m|วันนี้ครัวเปิดทำเมนูอะไรครับ": "d2", "f|วันนี้ทำส้มตำเจ กับลาบเห็ดค่ะ": "d3", "f|วันนี้ทำแกงกะหรี่ญี่ปุ่นเต้าหู้ค่ะ": "d4", "f|วันนี้ทำทาโก้ถั่วดำค่ะ": "d5", "f|วันนี้ทำบิบิมบับผักรวมค่ะ": "d6", "f|วันนี้ทำพาสต้าซอสมะเขือเทศเห็ดค่ะ": "d7", "f|วันนี้ทำแกงถั่วลูกไก่มาซาลาค่ะ": "d8", "f|วันนี้ทำฟาลาเฟลกับฮัมมูสค่ะ": "d9", "m|วันนี้ทำส้มตำเจ กับลาบเห็ดครับ": "d10", "m|วันนี้ทำแกงกะหรี่ญี่ปุ่นเต้าหู้ครับ": "d11", "m|วันนี้ทำทาโก้ถั่วดำครับ": "d12", "m|วันนี้ทำบิบิมบับผักรวมครับ": "d13", "m|วันนี้ทำพาสต้าซอสมะเขือเทศเห็ดครับ": "d14", "m|วันนี้ทำแกงถั่วลูกไก่มาซาลาครับ": "d15", "m|วันนี้ทำฟาลาเฟลกับฮัมมูสครับ": "d16", "m|ลานธรรมไปทางไหนครับ": "d17", "f|ไปทางหน้าสถานปฏิบัติธรรมเลยค่ะ": "d18", "m|ไปทางหน้าสถานปฏิบัติธรรมเลยครับ": "d19", "f|อยู่หน้าสถานปฏิบัติธรรม ใต้ร่มไม้ค่ะ": "d20", "m|อยู่หน้าสถานปฏิบัติธรรม ใต้ร่มไม้ครับ": "d21", "f|ไปด้วยกันเลย อยู่หน้าสถานปฏิบัติธรรมค่ะ": "d22", "m|ไปด้วยกันเลย อยู่หน้าสถานปฏิบัติธรรมครับ": "d23", "f|ทะเลสาบไปทางไหนคะ": "d24", "m|ทะเลสาบไปทางไหนครับ": "d25", "f|ข้างสถานปฏิบัติธรรม มีสะพานแดงให้เดินข้ามค่ะ": "d26", "m|ข้างสถานปฏิบัติธรรม มีสะพานแดงให้เดินข้ามครับ": "d27", "f|ไปสถานปฏิบัติธรรม แต่งตัวยังไงดีคะ": "d28", "m|ไปสถานปฏิบัติธรรม แต่งตัวยังไงดีครับ": "d29", "f|ชุดขาวกับน้ำเงิน เรียบร้อยค่ะ": "d30", "m|ชุดขาวกับน้ำเงิน เรียบร้อยครับ": "d31", "f|หิวแล้ว มีอะไรอร่อยบ้างคะ": "d32", "m|หิวแล้ว มีอะไรอร่อยบ้างครับ": "d33", "f|ไปครัวเปิดวีแกนเลย เห็ดผัดหอมมากค่ะ": "d34", "m|ไปครัวเปิดวีแกนเลย เห็ดผัดหอมมากครับ": "d35", "f|กินแต่ผัก จะอิ่มไหมคะ": "d36", "m|กินแต่ผัก จะอิ่มไหมครับ": "d37", "f|อิ่มค่ะ มีทั้งถั่ว เห็ด และเต้าหู้": "d38", "m|อิ่มครับ มีทั้งถั่ว เห็ด และเต้าหู้": "d39", "f|ในสวนใจนิ่ง เขาทำอะไรกันคะ": "d40", "m|ในสวนใจนิ่ง เขาทำอะไรกันครับ": "d41", "f|นอนฟังเสียงขันคริสตัล สบายมากค่ะ": "d42", "m|นอนฟังเสียงขันคริสตัล สบายมากครับ": "d43", "f|อยากเช่าห้อง ไปที่ไหนดีคะ": "d44", "m|อยากเช่าห้อง ไปที่ไหนดีครับ": "d45", "f|ตึกสูงที่มีป้ายให้เช่าบนดาดฟ้าค่ะ": "d46", "m|ตึกสูงที่มีป้ายให้เช่าบนดาดฟ้าครับ": "d47", "f|ศูนย์สัมมนาอยู่ตรงไหนคะ": "d48", "m|ศูนย์สัมมนาอยู่ตรงไหนครับ": "d49", "f|หลังคาสีน้ำเงิน ข้างลานธรรมค่ะ": "d50", "m|หลังคาสีน้ำเงิน ข้างลานธรรมครับ": "d51", "f|อยากทำธุรกิจคนเดียว เริ่มยังไงดีคะ": "d52", "m|อยากทำธุรกิจคนเดียว เริ่มยังไงดีครับ": "d53", "f|เริ่มจากเรื่องเล็กๆ ที่ทำได้วันนี้ค่ะ": "d54", "m|เริ่มจากเรื่องเล็กๆ ที่ทำได้วันนี้ครับ": "d55", "f|ทำงานคนเดียว ไม่เหนื่อยเหรอคะ": "d56", "m|ทำงานคนเดียว ไม่เหนื่อยเหรอครับ": "d57", "f|ทำทีละเรื่อง แล้วหาเครื่องมือมาช่วยค่ะ": "d58", "m|ทำทีละเรื่อง แล้วหาเครื่องมือมาช่วยครับ": "d59", "f|นุ้ยอยู่ที่ไหนคะ": "d60", "m|นุ้ยอยู่ที่ไหนครับ": "d61", "f|เดินอยู่ในเมืองนี่แหละ กดตามดูนุ้ยได้เลยค่ะ": "d62", "m|เดินอยู่ในเมืองนี่แหละ กดตามดูนุ้ยได้เลยครับ": "d63", "f|นุ้ยถ่ายคลิปที่ไหนคะ": "d64", "m|นุ้ยถ่ายคลิปที่ไหนครับ": "d65", "f|ที่สตูดิโอ ป้ายแดงใหญ่บนหลังคาค่ะ": "d66", "m|ที่สตูดิโอ ป้ายแดงใหญ่บนหลังคาครับ": "d67", "f|บ้านนุ้ยหลังไหนคะ": "d68", "m|บ้านนุ้ยหลังไหนครับ": "d69", "f|หลังคาสีส้ม อยู่กลางเมืองเลยค่ะ": "d70", "m|หลังคาสีส้ม อยู่กลางเมืองเลยครับ": "d71", "f|ร้านอีบุ๊กไปทางไหนคะ": "d72", "m|ร้านอีบุ๊กไปทางไหนครับ": "d73", "f|ร้านที่มีกันสาดแดงสลับขาวค่ะ": "d74", "m|ร้านที่มีกันสาดแดงสลับขาวครับ": "d75", "f|น่าคลิกมาก สีเด่นดีค่ะ": "d76", "m|น่าคลิกมาก สีเด่นดีครับ": "d77", "f|อยู่ในแฟ้มของเดือนนี้ค่ะ": "d78", "m|อยู่ในแฟ้มของเดือนนี้ครับ": "d79", "f|ทำยังไงให้ใจเย็นคะ": "d80", "m|ทำยังไงให้ใจเย็นครับ": "d81", "f|ง่วงเหรอ คาปิ": "d82", "m|ง่วงเหรอ คาปิ": "d83", "m|ใช้เห็ดกับซีอิ๊ว ผัดไฟแรงครับ": "d84", "f|ได้ค่ะ เดี๋ยวผัดให้ใหม่เลย": "d85", "f|ดอกบัวสวยจัง": "d86", "m|ดอกบัวสวยจัง": "d87", "f|ฟังเสียงน้ำแล้วใจเย็น": "d88", "m|ฟังเสียงน้ำแล้วใจเย็น": "d89", "f|ปฏิบัติบำเพ็ญแล้วไม่เข้าใจ ทำยังไงดีคะ": "d90", "m|ปฏิบัติบำเพ็ญแล้วไม่เข้าใจ ทำยังไงดีครับ": "d91", "f|ให้ถามอาจารย์ค่ะ ถ้าอาจารย์ไม่อยู่ ให้ถามอาวุโสชี้แนะ": "d92", "m|ให้ถามอาจารย์ครับ ถ้าอาจารย์ไม่อยู่ ให้ถามอาวุโสชี้แนะ": "d93", "f|จิตไม่นิ่ง ทำยังไงดีคะ": "d94", "m|จิตไม่นิ่ง ทำยังไงดีครับ": "d95", "f|กลับมาดูลมหายใจ เข้ารู้ ออกรู้ค่ะ": "d96", "m|กลับมาดูลมหายใจ เข้ารู้ ออกรู้ครับ": "d97", "f|ไม่ต้องบังคับ แค่รู้ทันว่ากำลังคิดค่ะ": "d98", "m|ไม่ต้องบังคับ แค่รู้ทันว่ากำลังคิดครับ": "d99", "f|มีอารมณ์ขุ่นมัว ทำยังไงดีคะ": "d100", "m|มีอารมณ์ขุ่นมัว ทำยังไงดีครับ": "d101", "f|หยุดก่อน หายใจลึกๆ แล้วค่อยดูใจค่ะ": "d102", "m|หยุดก่อน หายใจลึกๆ แล้วค่อยดูใจครับ": "d103", "f|เหมือนน้ำขุ่น วางไว้นิ่งๆ เดี๋ยวก็ใสค่ะ": "d104", "m|เหมือนน้ำขุ่น วางไว้นิ่งๆ เดี๋ยวก็ใสครับ": "d105", "f|นั่งสมาธิแล้วฟุ้งซ่าน ผิดไหมคะ": "d106", "m|นั่งสมาธิแล้วฟุ้งซ่าน ผิดไหมครับ": "d107", "f|ไม่ผิดค่ะ รู้ตัวแล้วเริ่มใหม่ได้เสมอ": "d108", "m|ไม่ผิดครับ รู้ตัวแล้วเริ่มใหม่ได้เสมอ": "d109", "f|โกรธง่าย ฝึกใจยังไงดีคะ": "d110", "m|โกรธง่าย ฝึกใจยังไงดีครับ": "d111", "f|รู้ตัวก่อนพูด แล้วค่อยๆ วางลงค่ะ": "d112", "m|รู้ตัวก่อนพูด แล้วค่อยๆ วางลงครับ": "d113", "f|เริ่มฝึกจิต วันละกี่นาทีดีคะ": "d114", "m|เริ่มฝึกจิต วันละกี่นาทีดีครับ": "d115", "f|เริ่มวันละห้านาที แต่ทำทุกวันค่ะ": "d116", "m|เริ่มวันละห้านาที แต่ทำทุกวันครับ": "d117", "f|หากปฏิบัติบำเพ็ญแล้วไม่เข้าใจ ให้ถามอาจารย์": "d118", "m|หากปฏิบัติบำเพ็ญแล้วไม่เข้าใจ ให้ถามอาจารย์": "d119", "f|อาจารย์ไม่อยู่ ให้ถามอาวุโสชี้แนะ": "d120", "m|อาจารย์ไม่อยู่ ให้ถามอาวุโสชี้แนะ": "d121", "f|อาจารย์อยู่ที่ไหนคะ": "d122", "m|อาจารย์อยู่ที่ไหนครับ": "d123", "f|อาจารย์ชายอยู่ในสถานปฏิบัติธรรม อาจารย์หญิงอยู่ที่ลานธรรมค่ะ": "d124", "m|อาจารย์ชายอยู่ในสถานปฏิบัติธรรม อาจารย์หญิงอยู่ที่ลานธรรมครับ": "d125", "f|อาจารย์คะ ปฏิบัติแล้วยังไม่เข้าใจ": "d126", "m|อาจารย์ครับ ปฏิบัติแล้วยังไม่เข้าใจ": "d127", "f|ไม่เป็นไรค่ะ ถามได้เลย ค่อยๆ ฝึกกันไป": "d128", "m|ไม่เป็นไรครับ ถามได้เลย ค่อยๆ ฝึกกันไป": "d129", "f|อาจารย์คะ ฝึกมานาน ทำไมใจยังไม่นิ่ง": "d130", "m|อาจารย์ครับ ฝึกมานาน ทำไมใจยังไม่นิ่ง": "d131", "f|อย่าเร่งผลค่ะ ทำไปทีละวัน ใจจะค่อยๆ นิ่งเอง": "d132", "m|อย่าเร่งผลครับ ทำไปทีละวัน ใจจะค่อยๆ นิ่งเอง": "d133", "f|ไม่เป็นไรค่ะ ให้ทำความรู้สึกตัว รู้เนื้อรู้ตัวบ่อยๆ": "d134", "m|ไม่เป็นไรครับ ให้ทำความรู้สึกตัว รู้เนื้อรู้ตัวบ่อยๆ": "d135", "f|อย่าเร่งผลค่ะ แค่ทำความรู้สึกตัวบ่อยๆ ใจจะนิ่งเอง": "d136", "m|อย่าเร่งผลครับ แค่ทำความรู้สึกตัวบ่อยๆ ใจจะนิ่งเอง": "d137", "f|ให้ทำความรู้สึกตัว รู้เนื้อรู้ตัวบ่อยๆ นะคะ": "d138", "m|ให้ทำความรู้สึกตัว รู้เนื้อรู้ตัวบ่อยๆ นะครับ": "d139", "f|กลับมาที่เนื้อที่ตัวค่ะ รู้สึกตัวบ่อยๆ ใจจะนิ่งเอง": "d140", "m|กลับมาที่เนื้อที่ตัวครับ รู้สึกตัวบ่อยๆ ใจจะนิ่งเอง": "d141", "f|เครียดจัง ไปไหนดีคะ": "d142", "m|เครียดจัง ไปไหนดีครับ": "d143", "f|ไปสภาใจนิ่งไหมคะ ค่อยๆ เดินไปทีละจุด": "d144", "m|ไปสภาใจนิ่งไหมครับ ค่อยๆ เดินไปทีละจุด": "d145", "f|สภาใจนิ่งมีอะไรบ้างคะ": "d146", "m|สภาใจนิ่งมีอะไรบ้างครับ": "d147", "f|มีห้าขั้นค่ะ ปล่อย กลับ ขอบคุณ ฟัง นิ่ง": "d148", "m|มีห้าขั้นครับ ปล่อย กลับ ขอบคุณ ฟัง นิ่ง": "d149", "f|นุ้ยเป็นอาจารย์เหรอคะ": "d150", "m|นุ้ยเป็นอาจารย์เหรอครับ": "d151", "f|ไม่ใช่ค่ะ นุ้ยเป็นแค่ผู้แบ่งปัน": "d152", "m|ไม่ใช่ครับ นุ้ยเป็นแค่ผู้แบ่งปัน": "d153", "f|ในสวนซาวด์บาธ เขาทำอะไรกันคะ": "d154", "m|ในสวนซาวด์บาธ เขาทำอะไรกันครับ": "d155", "f|ค่อยๆ ปล่อยออกไป": "d156", "m|ค่อยๆ ปล่อยออกไป": "d157", "f|ขอขมา กับสิ่งที่พลาดไป": "d158", "m|ขอขมา กับสิ่งที่พลาดไป": "d159", "f|เริ่มใหม่ได้เสมอ": "d160", "m|เริ่มใหม่ได้เสมอ": "d161", "f|ขอบคุณที่ยังอยู่ตรงนี้": "d162", "m|ขอบคุณที่ยังอยู่ตรงนี้": "d163", "f|ขอฟังใจตัวเองก่อน": "d164", "m|ขอฟังใจตัวเองก่อน": "d165", "f|ไปสภาใจนิ่ง แต่งตัวยังไงดีคะ": "d166", "m|ไปสภาใจนิ่ง แต่งตัวยังไงดีครับ": "d167", "f|สุภาพตามสบายเลยค่ะ ที่นี่ไม่ใช่วัด": "d168", "m|สุภาพตามสบายเลยครับ ที่นี่ไม่ใช่วัด": "d169", "f|ทำไมต้องฝากของในล็อกเกอร์คะ": "d170", "m|ทำไมต้องฝากของในล็อกเกอร์ครับ": "d171", "f|เพราะตอนที่ทุกข์ ใจมีค่ามากที่สุดค่ะ": "d172", "m|เพราะตอนที่ทุกข์ ใจมีค่ามากที่สุดครับ": "d173", "f|ฝากของไว้ก่อน ใจสำคัญที่สุด": "d174", "m|ฝากของไว้ก่อน ใจสำคัญที่สุด": "d175", "f|ยินดีต้อนรับค่ะ เริ่มที่บ้านนุ้ย ใจกลางเมือง": "d176", "f|ที่นี่คือสตูดิโอ นุ้ยทำคลิปแบ่งปันที่นี่ค่ะ": "d177", "f|ร้านอีบุ๊ก แวะเลือกดูได้ตามสบายค่ะ": "d178", "f|ครัวเปิดวีแกน เมนูเปลี่ยนทุกวันค่ะ": "d179", "f|สถานปฏิบัติธรรม เดินเบาๆ นะคะ": "d180", "f|อุทยานเหลียนฮวา นั่งพักริมน้ำได้เลยค่ะ": "d181", "f|สุดท้ายคือสภาใจนิ่ง ที่พักใจของทุกคนค่ะ": "d182"};
 let snd=false,turn=0,busy=false,freeAt=0,tk=null;const au=new Audio();au.preservesPitch=false;
 // ดนตรีคลอ: Bach Prelude in C + ลม + นก (audio/music.mp3) เบาลงเองตอนมีคนพูด
 const bg=new Audio();bg.loop=true;bg.preload='none';bg.src='audio/music.mp3';let mus=false;
@@ -375,7 +570,7 @@ const music=on=>{mus=on;$('mus').setAttribute('aria-pressed',on);$('mus').textCo
 document.addEventListener('visibilitychange',()=>{if(!mus)return;if(document.hidden){bg.pause();wa.pause()}else wa.play().catch(()=>{}),bg.play().catch(()=>music(false))});
 const hush=()=>{turn++;busy=false;au.pause()};
 au.onended=au.onerror=()=>{busy=false;freeAt=performance.now()+700};
-function voice(v,w,x,y,rate,first,ours){if(!snd)return true;if(chat&&!first&&!ours)return false;const id=VO[v+'|'+w];if(id==null)return !busy;const[a,b]=toS(x,y),far=Math.hypot(a-W/2,b-H/2)/Math.max(W,H);
+function voice(v,w,x,y,rate,first,ours){if(!snd||touring&&!first)return true;if(chat&&!first&&!ours)return false;const id=VO[v+'|'+w];if(id==null)return !busy;const[a,b]=toS(x,y),far=Math.hypot(a-W/2,b-H/2)/Math.max(W,H);
  if(!first&&(busy||performance.now()<freeAt||a<0||a>W||b<0||b>H))return false;
  const n=++turn;busy=true;au.src=`audio/${id}.mp3`;au.playbackRate=rate;au.volume=Math.max(.3,1-far);au.play().catch(()=>{if(n==turn)busy=false});return true}
 const utter=(p,w,first,ours)=>voice(p.nui?'n':p.capy?'c':p.long?'f':'m',w,p.x,p.y,p.vr,first,ours),polite=(L,p)=>L.filter(w=>p.long||!/ค่ะ|คะ/.test(w));
@@ -386,7 +581,7 @@ const gap=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),line=(t,p)=>t.replace('{k}',p.long?
 const idle=p=>{if(p.nui||p.hid||p.w>0||p.y<0||p.x<0||p.x>26||p.y>26||inLot(p))return false;const[a,b]=toS(p.x,p.y,1);return a>30&&a<W-30&&b>60&&b<H-20};
 const fits=(d,a,b)=>b.mas?d[2]=='อาจารย์'||MIND.test(d[0]):!a.capy&&(d[2]=='คาปิ'?!a.n&&b.capy:!b.capy&&(d[2]?a.n==d[2]:!a.n));
 const near=(a,b,r)=>a!=b&&idle(b)&&gap(a,b)<r&&(Math.abs(a.x-b.x)<1.2||Math.abs(a.y-b.y)<1.2);
-function ask(a,b){if(!bag.length){bag=DUO.map(d=>[R(),d]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);if(!ask.on){ask.on=1;const top=['ลานธรรม','ปฏิบัติบำเพ็ญ','จิตไม่นิ่ง','มีอารมณ์'].map(w=>DUO.find(d=>d[0].startsWith(w)));bag=[...top,...bag.filter(d=>!top.includes(d))]}}
+function ask(a,b){if(!bag.length){bag=DUO.map(d=>[R(),d]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);if(!ask.on){ask.on=1;const top=['เครียดจัง','นุ้ยเป็นอาจารย์','ลานธรรม','ปฏิบัติบำเพ็ญ','จิตไม่นิ่ง','มีอารมณ์'].map(w=>DUO.find(d=>d[0].startsWith(w)));bag=[...top,...bag.filter(d=>!top.includes(d))]}}
  let d=bag.find(d=>fits(d,a,b));if(!d){const l=DUO.filter(d=>fits(d,a,b));if(!l.length)return false;d=pick(l)}bag=bag.filter(e=>e!=d);
  chat={a,b,q:line(d[0],a),r:line(b.mas&&MIND.test(d[0])&&R()<.8?FEEL[R()<.7?0:1]:pick(d[1]),b),ph:0,t:0,back:[a.x,a.y]};for(const p of[a,b]){p.chat=1;p.st=0;p.mv=0}return true}
 function bye(){const{a,b,back}=chat;if(gap(a,{x:back[0],y:back[1]})>.05)a.q.unshift(back);for(const p of[a,b]){p.chat=0;p.nx=12+R()*20}chat=null;chatAt=1.5+R()*3}
@@ -408,11 +603,13 @@ function bubbles(){const c=chat;if(!c||!c.ph)return;const at=p=>toS(p.x,p.y,p.ca
 const C=[1,9,17,25],SPOT=[[1.7,4.6],[3,3.9],[4.2,4.7],[2.4,5],[3.7,4.3]];let ppl=[];
 function mk(o={}){const i=R()*4|0,j=R()*4|0,p={c:pick(SH),h:pick(HR),k:pick(SK),long:R()<.5,s:[...SAY,...TEACH],...o,i,j,ox:R()*1.1-.55,oy:R()*1.1-.55,v:(o.capy?.8:1.1)+R()*.7,q:[],w:R()*2,ph:R()*6,f:1,up:0,say:'',st:0,nx:4+R()*25};
  p.vr=p.nui||p.capy?1:.94+R()*.13;if(!p.n)p.s=polite(p.s,p);p.x=C[i]+p.ox;p.y=C[j]+p.oy;if(p.nui){p.x=13;p.y=14.2;p.i=1;p.j=2;p.fit='home';p.q=[[13,15.7],[13,17,0,0,0,'-'],[9+p.ox,17+p.oy]];p.w=3}return p}
-function plan(p){const go=(i,j)=>{while(p.i!=i||p.j!=j){const h=p.i!=i&&(p.j==j||R()<.5);h?p.i+=Math.sign(i-p.i):p.j+=Math.sign(j-p.j);p.q.push([C[p.i]+p.ox,C[p.j]+p.oy])}};
- const job=p.nui?DAY[p.day=((p.day??-1)+1)%DAY.length]:null,k=job?job[0]:pick(['temple','lake','lake','open',...lay]);
+function plan(p){p.bag=p.bare=0;const go=(i,j)=>{while(p.i!=i||p.j!=j){const h=p.i!=i&&(p.j==j||R()<.5);h?p.i+=Math.sign(i-p.i):p.j+=Math.sign(j-p.j);p.q.push([C[p.i]+p.ox,C[p.j]+p.oy])}};
+ const job=p.nui?DAY[p.day=((p.day??-1)+1)%DAY.length]:null,k=job?job[0]:pick(['temple','lake','lake','calm','calm','open',...lay]);
  if(!job&&R()<.25)return go(R()*4|0,R()*4|0);
  const e=t=>[...t,job?9:3+R()*6,job?.[1]||(p.capy?'':k=='open'?pick(polite(YUM,p)):k=='lake'?pick(CALM):k=='temple'?pick(TEACH):''),k];
  if(k=='lake'){const x=EX(4.5)+p.ox*.4,far=job||R()<.65,s=pick(far?[[3.6,.95],[5.4,.95],[6.2,1.1]]:[[3.4,9.2],[5.7,9.2]]),w=[x,EY(9)];go(0,0);p.q.push([x,EY(9.9)],w);if(far)p.q.push([x,EY(8.5)],[x,EY(1.3)]);p.q.push(e([EX(s[0]),EY(s[1])]));if(far)p.q.push([x,EY(1.3)],[x,EY(8.5)]);p.q.push(w,[x,EY(9.9)],[C[0]+p.ox,1+p.oy]);return}
+ if(k=='calm'){const y=GY+p.oy*.5,at=[[9.3,2.9],[7.6,4.5],[8.9,6.6],[8,9.3],[4.6,9.4],[5.4,5.9]];go(0,p.j<1?0:1);if(!job&&!p.capy)p.sad=1;p.bag=!p.capy;const lk=[GX+1.5+p.ox*.8,GY-.95];p.q.push([1+p.ox,y],[GX+3.6,y],[...lk,4,p.capy?'':LOCK[0],'calm',0,7],[CX+9.4,y]);
+  at.forEach(([u,v],i)=>p.q.push([CX+u+p.ox*.25,CY+v+p.oy*.25,i==5?7:4.5,job?i==5?job[1]:'':p.capy?'':STEPSAY[i]||'','calm',0,i+1]));p.q.push([CX+8.7,CY+6],[CX+9.2,y],[...lk,2.5,'','calm',0,8],[GX+3.6,y],[1+p.ox,y]);return}
  if(k=='temple'){const x=TX+5+p.ox*.6,s=job?[6.3,6.2]:pick([[3.3,6.4],[7.2,6.2],[6.4,8.7],[2.9,7.4]]);go(p.i<=1?1:2,0);p.q.push([x,.2,0,0,0,k],[x,-2.2],[x,-3.1],e([TX+s[0],TY+s[1]]),[x,-3.1],[x,-2.2],[x,.2,0,0,0,'-']);p.i=R()<.5?1:2;p.q.push([C[p.i]+p.ox,1+p.oy]);return}
  const n=lay.indexOf(k),a=n%3,b=n/3|0,s=pick(K[k].sp||SPOT),X=2+a*8,Y=2+b*8,dx=X+3+p.ox*.7,o=a+(R()<.5?1:0);
  go(p.i<=a?a:a+1,b+1);p.q.push([dx,C[b+1]+p.oy,0,0,0,k],[dx,Y+5.7],e([X+s[0],Y+s[1]]),[dx,Y+5.7],[dx,C[b+1]+p.oy,0,0,0,'-']);p.i=o;p.q.push([C[o]+p.ox,C[b+1]+p.oy])}
@@ -420,13 +617,14 @@ function step(p,dt){if(p.chat)return;p.nx-=dt;if(p.nx<0){const w=pick(p.s);if(p.
  if(p.w>0){p.w-=dt;p.mv=0;p.ph+=dt*2;if(p.w<=0){p.eat=p.zen=0}return}if(!p.q.length)plan(p);const t=p.q[0];if(!t)return;
  const dx=t[0]-p.x,dy=t[1]-p.y,d=Math.hypot(dx,dy),m=p.v*dt;p.mv=1;p.ph+=dt*p.v*7;
  const a=dx-dy;if(Math.abs(a)>.05)p.f=a>0?1:-1;p.up=dx+dy<-.02;
- if(d<=m){p.x=t[0];p.y=t[1];if(t[5]&&!p.capy){const n=t[5]=='-'?'':FIT[t[5]]&&(p.nui||!FIT[t[5]].own)?t[5]:'';if(n!=(p.fit||'')){p.fit=n;p.mag=T;p.w=.55}}if(t[2]){p.w=t[2];p.up=0;p.eat=t[4]=='open'&&!p.capy;p.zen=t[4]=='dhamma';if(K[t[4]].quiet&&!p.nui)p.nx=Math.max(p.nx,14);if(t[3]&&utter(p,t[3],p.nui&&!chat)){p.say=t[3];p.st=p.nui?6:Math.max(3.4,t[3].length*.11);p.nx=20}}p.q.shift()}else{p.x+=dx/d*m;p.y+=dy/d*m}}
+ if(d<=m){p.x=t[0];p.y=t[1];if(t[5]&&!p.capy){const n=t[5]=='-'?'':FIT[t[5]]&&(p.nui||!FIT[t[5]].own)?t[5]:'';if(n!=(p.fit||'')){p.fit=n;p.mag=T;p.w=.55}}if(t[2]){p.w=t[2];p.up=0;p.eat=t[4]=='open'&&!p.capy;p.zen=t[4]=='dhamma'||t[6]==6||t[6]==2;if(t[6]>1&&t[6]<7)p.sad=0;if(t[6]>6&&!p.capy){p.bag=t[6]==8;p.bare=t[6]==7}if(K[t[4]].quiet&&!p.nui)p.nx=Math.max(p.nx,14);if(t[3]&&utter(p,t[3],p.nui&&!chat)){p.say=t[3];p.st=p.nui?6:Math.max(3.4,t[3].length*.11);p.nx=20}}p.q.shift()}else{p.x+=dx/d*m;p.y+=dy/d*m}}
 const rr=(x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
 function man(p){const[a,b]=P(p.x,p.y,bz(p.x,p.y)),sw=p.mv?Math.sin(p.ph)*3.5:0,bob=p.mv?Math.abs(Math.cos(p.ph))*1.5:0;
  ell('rgba(18,51,31,.25)',a,b,10,4.5);g.save();g.translate(a,b-bob);g.scale(p.f,1);
  if(p.capy){rr(-9+sw*.5,-6,4,7,1,'#6f4a2c');rr(4-sw*.5,-6,4,7,1,'#6f4a2c');rr(-13,-19,25,15,7,'#a8703f');rr(5,-26,14,13,5,'#b98150');rr(15,-20,5,6,2,'#6f4a2c');ell('#17130f',12,-21,1.3,1.6);ell('#8a5a34',7,-26,2,2.4);ell('#f08a2c',10,-29,3.4,3.2);g.restore();return}
  const o=GOWN[p.mas]||FIT[p.fit]||{},lady=p.nui||p.long,chic=lady&&o.chic&&o.chic[p.nui?0:Math.round((p.vr||1)*100)%4],sk=lady&&(o.skirt||chic);
  g.lineCap='round';if(p.sit){g.translate(0,8);ell('#e9e2d0',-5,-10,9,4.4);ell('#f4eedf',5,-9.5,9,4.4)}else{g.lineWidth=sk?3.2:4;g.strokeStyle=sk?p.k:o.p||(p.nui?'#3a4660':'#3c4252');g.beginPath();g.moveTo(-3,-11);g.lineTo(-3+sw,-1);g.moveTo(3,-11);g.lineTo(3-sw,-1);g.stroke();if(o.shoe){ell(o.shoe,-2+sw,-.6,3.6,2);ell(o.shoe,4-sw,-.6,3.6,2);if(chic){g.lineWidth=1.3;g.strokeStyle=o.shoe;g.beginPath();g.moveTo(-5+sw,-1);g.lineTo(-5+sw,1.6);g.moveTo(1-sw,-1);g.lineTo(1-sw,1.6);g.stroke()}}}
+ if(p.bare&&!p.sit){ell(p.k,-2+sw,-.6,3.2,1.8);ell(p.k,4-sw,-.6,3.2,1.8)}
  if(sk)g.translate(0,-5);
  const hair=lady&&!o.tail&&!o.bun,tail=lady&&o.tail;if(hair&&!p.up)rr(-9.5,-37,19,21,7,p.h);if(tail&&!p.up){g.fillStyle=p.h;g.beginPath();g.moveTo(-6,-40);g.bezierCurveTo(-17,-42-sw*.3,-17+sw*.5,-28,-13+sw*.7,-20);g.bezierCurveTo(-10,-24,-9,-30,-6,-34);g.fill();ell(o.zh?NAVY:'#e2543c',-8,-38,2.3,2.6)}
  g.lineWidth=3.4;g.strokeStyle=p.k;g.beginPath();g.moveTo(-7,-20);g.lineTo(-8-sw*.8-(p.sit?3:0),-12);if(!p.eat&&!p.mal){g.moveTo(7,-20);g.lineTo(8+sw*.8+(p.sit?3:0),-12)}g.stroke();
@@ -443,7 +641,7 @@ function man(p){const[a,b]=P(p.x,p.y,bz(p.x,p.y)),sw=p.mv?Math.sin(p.ph)*3.5:0,b
  if(sk){rr(-1.4,-26,5,4,1.5,sh(p.k,.9));g.translate(0,-2.4)}if(p.chef)rr(-5,-20,10,11,2,'#4d9a45');ell(p.k,0,-31,9,9.2);
  g.fillStyle=p.h;if(p.up){ell(p.h,0,-32,9.6,9.8);if(hair)rr(-9.5,-34,19,19,6,p.h)}
  else{g.beginPath();g.arc(0,-32,9.6,Math.PI*.98,Math.PI*2.02);g.quadraticCurveTo(4,-38,-1,-37);g.quadraticCurveTo(-6,-36,-9.6,-31);g.fill();
-  if(p.zen){g.lineWidth=1.3;g.strokeStyle='#2a211d';g.beginPath();g.arc(0,-31,1.8,.3,2.8);g.moveTo(7.3,-30.5);g.arc(5.6,-31,1.8,.3,2.8);g.stroke()}else{ell('#2a211d',0,-30.5,1.1,1.6);ell('#2a211d',5.6,-30.5,1.1,1.6)}g.lineWidth=1.1;g.strokeStyle='#b5523a';g.beginPath();g.arc(2.8,-27.4,2,.2,2.9);g.stroke();
+  if(p.zen){g.lineWidth=1.3;g.strokeStyle='#2a211d';g.beginPath();g.arc(0,-31,1.8,.3,2.8);g.moveTo(7.3,-30.5);g.arc(5.6,-31,1.8,.3,2.8);g.stroke()}else{ell('#2a211d',0,-30.5,1.1,1.6);ell('#2a211d',5.6,-30.5,1.1,1.6)}g.lineWidth=1.1;g.strokeStyle='#b5523a';g.beginPath();p.sad?g.arc(2.8,-25,2,3.5,5.9):g.arc(2.8,-27.4,2,.2,2.9);g.stroke();
   if(chic){ell('#d3123f',2.9,-26,2.3,1.3);ell('#ffd24a',-7.6,-27,1.5,1.5)}if(p.nui){g.lineWidth=1.1;g.strokeStyle='#b07f2c';g.beginPath();g.roundRect(-2.8,-33,5,4.8,2);g.roundRect(3.4,-33,4.8,4.8,2);g.stroke()}}
  if(o.tail&&lady&&p.up){rr(-3+sw*.3,-38,6,19,3,p.h);ell(o.zh?NAVY:'#e2543c',0,-38,3.6,2.2)}
  if(sk)g.translate(0,2.4);
@@ -455,23 +653,25 @@ function man(p){const[a,b]=P(p.x,p.y,bz(p.x,p.y)),sw=p.mv?Math.sin(p.ph)*3.5:0,b
   g.lineWidth=1.2;g.fillStyle=NAVY;g.beginPath();g.roundRect(-3.2,-24.6,8.8,3.4,1.2);g.fill();g.stroke();g.beginPath();g.moveTo(1.2,-21.2);g.quadraticCurveTo(2.6,-17.4,7,-16);g.stroke();for(const[x,y]of[[1.5,-20.6],[3.4,-17.9],[6.2,-16.2]]){ell('#ffd24a',x,y,1.25,1.25)}}
  if(p.mag&&T-p.mag<.9){const u=(T-p.mag)/.9;g.globalAlpha=1-u;for(let i=0;i<8;i++){const q=i*.785+u*2,r=8+u*14,x=Math.cos(q)*r,y=-20+Math.sin(q)*r*1.2,z=2.6*(1-u)+1;poly(i%2?'#ffd738':'#fff',[x,y-z*1.7],[x+z*.5,y],[x,y+z*1.7],[x-z*.5,y]);poly(i%2?'#ffd738':'#fff',[x-z*1.7,y],[x,y-z*.5],[x+z*1.7,y],[x,y+z*.5])}g.globalAlpha=1}
  if(p.chef){rr(-7,-49,14,9,4,'#fff');ell('#fff',-4,-48,5,4.5);ell('#fff',4,-48,5,4.5);rr(-7.5,-43,15,5,1.5,'#e9edf2')}
+ if(p.bag){g.strokeStyle='#5d3a1f';g.lineWidth=1.3;g.beginPath();g.arc(9+sw*.8,-11,3,3.14,0);g.stroke();rr(4.5+sw*.8,-11,9,7.5,1.6,p.long?'#b04bc4':'#8a5a34');ell('#ffd24a',9+sw*.8,-8,1,1)}
  if(p.eat&&!p.up){const l=Math.max(0,Math.sin(p.ph))*7;g.lineWidth=3.4;g.strokeStyle=p.k;g.beginPath();g.moveTo(7,-20);g.lineTo(11,-15-l*.6);g.stroke();ell('#46a04a',7,-15.5,5,2.4);g.fillStyle='#fff';g.beginPath();g.arc(7,-15.5,5.6,0,3.15);g.fill();g.lineWidth=1.3;g.strokeStyle='#8a5a34';g.beginPath();g.moveTo(11,-15-l*.6);g.lineTo(6,-18-l);g.stroke()}
  if(p.read){g.lineWidth=3.4;g.strokeStyle=p.k;g.beginPath();g.moveTo(-6,-20);g.lineTo(1,-14);g.moveTo(7,-20);g.lineTo(9,-14);g.stroke();poly('#e2543c',[-2,-20],[5,-17.5],[12,-20],[12,-11],[5,-8.5],[-2,-11]);poly('#fff',[-1,-20.5],[5,-18.3],[5,-10],[-1,-12]);poly('#f1ead8',[11,-20.5],[5,-18.3],[5,-10],[11,-12])}
  if(p.mal){const l=Math.sin(T*1.4)*4;g.lineWidth=3.4;g.strokeStyle=p.k;g.beginPath();g.moveTo(7,-20);g.lineTo(15,-17+l*.4);g.stroke();g.lineWidth=2;g.strokeStyle='#8a5a34';g.beginPath();g.moveTo(14,-19+l*.4);g.lineTo(23+l,-12);g.stroke();ell('#e2843c',23+l,-12,3,3)}
+ if(p.sad){const w=Math.sin(T*2+p.ph*.1);for(const[x,y,r]of[[-6,-51,5],[0,-54,6.5],[7,-51,5],[1,-50,6]])ell('#8f97a3',x+w,y,r,r*.72)}
  g.restore()}
 
 // ---------- กล้องและภาพรวม ----------
-let W=1,H=1,D=1,zoom=1,cam=[30,215],goal=null;const S=()=>Math.min(W/1380,H/880)*zoom;
+let W=1,H=1,D=1,zoom=1,cam=[30,215],goal=null;const S=()=>Math.min(W/(W<760?1460:1700),H/(W<760?880:1000))*zoom,HOME=()=>W<760?[30,215]:[-160,120];
 const toS=(x,y,z)=>{const[a,b]=P(x,y,z),s=S();return[(a-cam[0])*s+W/2,(b-cam[1])*s+H/2]};
-const clampCam=()=>{cam[0]=Math.max(-620,Math.min(720,cam[0]));cam[1]=Math.max(-120,Math.min(620,cam[1]))};
+const clampCam=()=>{cam[0]=Math.max(-1000,Math.min(720,cam[0]));cam[1]=Math.max(-120,Math.min(620,cam[1]))};
 let zoomed=false;
 function size(){W=cv.clientWidth;H=cv.clientHeight;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;if(!zoomed)zoom=W<760?1+(760-W)/230:1}
 function tag(t,x,y,bg,fg,f){g.font=`700 ${f}px Anuphan,"Leelawadee UI",sans-serif`;g.textAlign='center';g.textBaseline='middle';const w=g.measureText(t).width+f*1.1,h=f*1.75;rr(x-w/2,y-h/2,w,h,h*.3,bg);g.fillStyle=fg;g.fillText(t,x,y+1)}
 const glow=(x,y,r,c)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)};
 const inLot=p=>{for(let i=0;i<9;i++){const[X,Y]=lot(i);if(p.x>X+.3&&p.x<X+5.7&&p.y>Y+.3&&p.y<Y+5.65)return lay[i]}return''};
-function draw(){const s=S();const me=ppl.find(p=>p.nui);at=inLot(me);if(trail){goal=P(me.x,me.y,1)}ppl.forEach(p=>{const k=inLot(p);p.hid=k&&!isOpen(k)});const seen=[...ppl.filter(p=>!p.hid),...MAS];g.setTransform(D,0,0,D,0,0);g.fillStyle='#7cc760';g.fillRect(0,0,W,H);
+function draw(){const s=S();const me=ppl.find(p=>p.nui);at=inLot(me);if(trail){goal=P(me.x,me.y,1)}ppl.forEach(p=>{const k=inLot(p);p.hid=k&&!isOpen(k)});const seen=[...ppl.filter(p=>!p.hid),...MAS,...(touring?[GUIDE]:[])];g.setTransform(D,0,0,D,0,0);g.fillStyle='#7cc760';g.fillRect(0,0,W,H);
  g.setTransform(s*D,0,0,s*D,(W/2-cam[0]*s)*D,(H/2-cam[1]*s)*D);ground();
- const m=[...seen,...strollers(),...lay.flatMap((k,i)=>K[k].cast?K[k].cast(...lot(i)):[])].map(p=>({d:p.x+p.y,p})).sort((a,b)=>a.d-b.d);let j=0;
+ const m=[...seen,...strollers(),...council(),...lay.flatMap((k,i)=>K[k].cast?K[k].cast(...lot(i)):[])].map(p=>({d:p.x+p.y,p})).sort((a,b)=>a.d-b.d);let j=0;
  for(const it of items){while(j<m.length&&m[j].d<it.d)man(m[j++].p);it.f()}while(j<m.length)man(m[j++].p);birds();
  g.setTransform(D,0,0,D,0,0);
  if(sky){g.globalCompositeOperation='multiply';g.fillStyle=sky==1?'#ffc48f':'#5a6bb0';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';const q=sky==1?.5:1;
@@ -481,27 +681,82 @@ function draw(){const s=S();const me=ppl.find(p=>p.nui);at=inLot(me);if(trail){g
  const over=(p,z)=>toS(p.x,p.y,(p.capy?1.6:z)+bz(p.x,p.y));
  for(const p of seen)if(p.n&&s>.7&&!(p.st>0)&&!p.chat)tag(p.n,...over(p,2.1),'#fff','#12331f',13);
  [...lay,'temple'].forEach((k,i)=>{const[X,Y]=lot(i),o=k=='temple'?0:isOpen(k),[a,b]=k=='temple'?toS(TX+5,TY+2.9,8):o?toS(X+.3,Y+.3,2.35):toS(X+3,Y+3,K[k].h+(k=='studio'?3.3:k=='library'?3:2.4));tag(nm(k),a,b,k==sel?'#ffd738':k=='temple'?'#b3261e':'#17472c',k==sel?'#12331f':'#fff',f)});
- if(s>.5){const[X,Y]=lot(lay.indexOf('open')),[a,b]=toS(X+.3,Y+.3,2.35);tag('วันนี้: '+today(),a,b-f*1.95,'#fff','#12331f',13)}
+ if(s>.5&&(!touring||sel=='open')){const[X,Y]=lot(lay.indexOf('open')),[a,b]=toS(X+.3,Y+.3,2.35);tag('วันนี้: '+today(),a,b-f*1.95,'#fff','#12331f',13)}
  tag(K.lake.n,...toS(EX(4.5),EY(9.75),3.3),sel=='lake'?'#ffd738':'#b3261e',sel=='lake'?'#12331f':'#fff',f);
- bub=[];if(s>.5)bubbles();
- lay.forEach((k,i)=>{const t=K[k].talk;if(!t||(snd?!tk||tk.e<T:T%4.4>3.4))return;const[X,Y]=lot(i),[x,y,w]=snd?tk.l:t[(T/4.4|0)%t.length];if(s<.5)return;put(w,toS(X+x,Y+y,2.6))});
- for(const p of seen.reverse())if(p.st>0&&(s>.5||p.nui))put(p.say,over(p,2.4));for(const b of bub.reverse())tag(b.t,b.x,b.y,b.bg,'#12331f',13)}
+ tag(K.calm.n,...toS(CX+3.4,CY+2,2.5),sel=='calm'?'#ffd738':'#b3261e',sel=='calm'?'#12331f':'#fff',f);
+ if(s>1||sel=='calm'&&s>.75)ST.forEach(([u,v],i)=>{const[a,b]=toS(CX+u,CY+v);tag(i+1+' '+FIVE[i].n,a,b+(i==4?30:25)*s,'#fff','#12331f',13)}),tag('กราบขอขมา',...toS(BW[0]+CX+.75,BW[1]+CY+.75),'#fff','#12331f',13);
+ bub=[];if(touring)tag('ไกด์',...over(GUIDE,2.2),'#ffd738','#12331f',16);else if(s>.5)bubbles();
+ lay.forEach((k,i)=>{const t=K[k].talk;if(touring||!t||(snd?!tk||tk.e<T:T%4.4>3.4))return;const[X,Y]=lot(i),[x,y,w]=snd?tk.l:t[(T/4.4|0)%t.length];if(s<.5)return;put(w,toS(X+x,Y+y,2.6))});
+ for(const p of seen.reverse())if(!touring&&p.st>0&&(s>.5||p.nui))put(p.say,over(p,2.4));for(const b of bub.reverse())tag(b.t,b.x,b.y,b.bg,'#12331f',13)}
 let last=0;function loop(t){const dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;
  duck(dt);if(goal){for(const i of[0,1])cam[i]+=(goal[i]-cam[i])*Math.min(1,dt*6);if(Math.hypot(goal[0]-cam[0],goal[1]-cam[1])<1)goal=null}
  if(run){T+=dt;ppl.forEach(p=>step(p,dt));for(const p of MAS){p.st-=dt;if(p.mas&&!p.chat&&(p.nx-=dt)<0){if(inView(p)&&utter(p,p.s[0])){p.say=p.s[0];p.st=5;p.nx=13+R()*10}else p.nx=1.5}}chats(dt);if(kans&&T-kans.t>10)kans=null;if(snd&&!busy&&!chat&&(kans||R()<dt*.45)){const i=lay.findIndex(k=>K[k].talk),L=K[lay[i]].talk,l=kans?kans.l:pick(L.filter(l=>!l[4])),[X,Y]=lot(i);if(voice(l[3],l[2],X+l[0],Y+l[1],1)){tk={l,e:T+3.4};const n=L[L.indexOf(l)+1];kans=!l[4]&&n&&n[4]?{l:n,t:T}:null}}}if(cv.getBoundingClientRect().bottom>0)draw();requestAnimationFrame(loop)}
 
 // ---------- ปุ่มและแผงข้อมูล ----------
 function crowd(n){if(chat)bye();const v=ppl.filter(p=>!p.n);while(v.length<n)v.push(mk());v.length=n;ppl=[...ppl.filter(p=>p.n),...v]}
-function panel(){const r=K[sel];$('tabs').innerHTML=['temple','lake',...lay].map(k=>`<button data-k="${k}" aria-pressed="${k==sel}"></button>`).join('');[...$('tabs').children].forEach(b=>b.textContent=nm(b.dataset.k));
- $('rname').textContent=nm(sel);$('rtext').textContent=r.t;const a=$('rlink');a.hidden=!r.l;a.style.display=r.l?'':'none';if(r.l){a.textContent=r.l[0];a.href=r.l[1]}}
+function panel(){const r=K[sel];$('tabs').innerHTML=['calm','temple','lake',...lay].map(k=>`<button data-k="${k}" aria-pressed="${k==sel}"></button>`).join('');[...$('tabs').children].forEach(b=>b.textContent=nm(b.dataset.k));
+ $('rname').textContent=nm(sel);$('rtext').textContent=r.t;const a=$('rlink');a.hidden=!r.l;a.style.display=r.l?'':'none';if(r.l){a.textContent=r.l[0];a.href=r.l[1]}$('go').hidden=sel!='calm'}
 const met=()=>$('hint').hidden=true;
-function choose(k,move){sel=k;panel();met();$('card').hidden=false;if(move)$('stage').scrollIntoView({block:'nearest'});if(!trail){const[X,Y]=lot(lay.indexOf(k));goal=zoom>1.05?(k=='temple'?P(TX+5,TY+5,1.5):k=='lake'?P(EX(3.8),EY(2.6)):P(X+3,Y+3)):null;if(goal&&W<760)goal[1]+=70/S()}}
+function choose(k,move){sel=k;panel();met();$('card').hidden=false;if(move)$('stage').scrollIntoView({block:'nearest'});if(!trail){const[X,Y]=lot(lay.indexOf(k));goal=zoom>1.05?(k=='temple'?P(TX+5,TY+5,1.5):k=='lake'?P(EX(3.8),EY(2.6)):k=='calm'?P(CX+6.6,CY+5,1):P(X+3,Y+3)):null;if(goal&&W<760)goal[1]+=70/S()}}
 $('tabs').onclick=e=>{const k=e.target.dataset.k;if(k)choose(k,1)};
 $('shut').onclick=()=>$('card').hidden=true;
 $('roof').onclick=()=>{all=!all;$('roof').setAttribute('aria-pressed',all);$('roof').textContent=all?'ปิดหลังคา':'เปิดหลังคาทั้งเมือง'};
+// ---------- พาเดิน 5 ขั้น : หน้าแรกเป็นคำชี้แจง แล้วหายใจทีละขั้น กดไปต่อเองเมื่อพร้อม ----------
+let touring=0,GUIDE;
+let fs='start',ft=0,fr=0,quietBefore=false;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PUT=['ทรัพย์สินมีค่า','กระเป๋าและสัมภาระ','เรื่องหนักที่แบกมา','รองเท้า'];let kept=[];
+const PG=['story','why','start','lock',0,'bow',1,2,3,4,'end'];
+function five(k){fs=k;ft=performance.now();const s=k=='bow'?BOW:FIVE[k],end=k=='end',why=k=='why',go=k=='start',lock=k=='lock',tale=k=='story',on=k=='bow'?0:k,hide=(i,v)=>$(i).hidden=v;$('five').scrollTop=0;
+ $('fdots').innerHTML=FIVE.map((e,i)=>`<span class="${i===on||end?'on':''}">${e.n}</span>`).join('');
+ $('fh').textContent=k=='bow'?s.h:s?`ขั้นที่ ${k+1}: ${s.h}`:end?'ครบ 5 ขั้นแล้ว':why?'ที่มาของ 5 ขั้น':lock?'วางทุกอย่างไว้ในล็อกเกอร์':tale?'ทำไมถึงมีสภาใจนิ่ง':'สภาใจนิ่ง';hide('fyi',!s);hide('fem',!s&&!lock&&!tale);if(s||lock||tale)$('fem').src=EM[lock?6:tale||k=='bow'?5:k];hide('flock',!lock);if(go)kept=[];if(lock)locker();hide('fair',!s);hide('froot',!why);hide('fnote',!!s);hide('fsay',go||tale);hide('fback',go||tale);hide('fdo',tale);hide('fstory',!tale);$('fstory').innerHTML=tale?STORY.map(w=>`<p>${w}</p>`).join(''):'';
+ $('fyi').textContent=s?s.yi:'';$('fdo').textContent=s?s.d:end?'อย่าลืมรับของที่ล็อกเกอร์คืนนะ\n\nครั้งหน้าไม่ต้องเปิดหน้านี้ก็ได้ แตะนิ้วทีละนิ้ว หายใจนิ้วละครั้ง แล้วพูดในใจว่า ปล่อย กลับ ขอบคุณ ฟัง นิ่ง':why?'เรียงเป็น 5 ขั้นเท่ากับนิ้วมือ จะได้จำง่ายและทำตามได้ทุกที่':lock?'ก่อนเข้าสภา แตะเพื่อวางทีละอย่าง ด้วยความตั้งใจที่จะละวาง':'พักใจ 5 ขั้น ขั้นละไม่ถึง 1 นาที นั่งในท่าที่สบาย แล้วค่อยๆ ไปด้วยกัน';
+ $('fsay').textContent=s?'“'+s.w+'”':end?'ขอบคุณที่ดูแลใจตัวเองวันนี้':why?FIST:lock?'ตอนที่มีความทุกข์ สิ่งมีค่าที่สุดไม่ใช่สมบัติที่ติดตัวมา แต่คือใจของเรา':'';
+ $('froot').innerHTML=why?ROOT.map(([no,n,img,r],i)=>`<div><img src="${EM[i]}" alt="${img}"><i>${[...FIVE[i].y].reverse().map(v=>v?'<s></s>':'<s class="x"></s>').join('')}</i><span><b>${i+1}. ${FIVE[i].n}</b> จากบทที่ ${no} ${n}<br>${img}<br>${r}</span></div>`).join(''):'';
+ $('fnote').textContent=go?NOTE+'\n\n'+CARE:why?'ส่วนกราบขอขมากรรมเพิ่มเข้ามาระหว่าง “ปล่อย” กับ “กลับ” เพื่อทบทวนใจ ไม่ได้มาจากอี้จิง\n\n'+NOTE:lock?'แต่งกายสุภาพตามสบายได้เลย ที่นี่ไม่ใช่วัด':tale?'นุ้ยไม่ใช่อาจารย์ทางธรรม เป็นเพียงผู้แบ่งปันเท่านั้น\n\nถ้าไม่สบายกายต่อเนื่อง ควรไปพบแพทย์ ที่นี่เป็นที่พักใจ ไม่ใช่การรักษา':end?NOTE.split('\n')[0]+'\n'+CARE:'';
+ $('fnext').textContent=tale?'ที่มาของ 5 ขั้น':why?'เริ่มเดิน 5 ขั้น':go?'เริ่ม':lock?'เดินเข้าสภา':end?'กลับเข้าเมือง':k===4?'จบ':'ไปต่อ';$('five').style.setProperty('--fc',s?s.c:'#fff');cancelAnimationFrame(fr);if(s)air()}
+function locker(){$('flock').innerHTML=PUT.map((w,i)=>`<button data-i="${i}" aria-pressed="${!!kept[i]}">${w}<small>${kept[i]?'วางไว้แล้ว':'แตะเพื่อวาง'}</small></button>`).join('')}
+$('flock').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;kept[i]=!kept[i];b.setAttribute('aria-pressed',kept[i]);b.lastChild.textContent=kept[i]?'วางไว้แล้ว':'แตะเพื่อวาง'};
+function air(){const s=fs=='bow'?BOW:FIVE[fs];if(!s||!$('five').open)return;const t=(performance.now()-ft)/1000,c=s.i+s.o,u=c?t%c:0,inn=u<s.i;
+ let z=.8,w=s.a;if(c){z=inn?.5+.5*Math.sin(u/s.i*1.5708):.5+.5*Math.cos((u-s.i)/s.o*1.5708);const r=t/c|0;w=(inn?s.a:s.b)+(r<(s.max||5)?`\n${r+1}/${s.max||5}`:'')}
+ $('fball').style.transform=`scale(${still?.85:z})`;if($('fcue').textContent!=w)$('fcue').textContent=w;fr=requestAnimationFrame(air)}
+const enter=k=>{quietBefore=snd;if(snd)$('snd').click();$('five').showModal();five(k)};$('go5').onclick=()=>enter('start');$('why').onclick=()=>enter('story');$('ems').innerHTML=FIVE.map((e,i)=>`<span><img src="${EM[i]}" alt="">${e.n}</span>`).join('');
+$('fx').onclick=()=>$('five').close();$('five').onclose=()=>{cancelAnimationFrame(fr);if(quietBefore&&!snd)$('snd').click()};
+$('fback').onclick=()=>five(PG[PG.indexOf(fs)-1]);$('fnext').onclick=()=>fs=='end'?$('five').close():five(PG[PG.indexOf(fs)+1]);
+// ---------- เคาะระฆัง 3 ครั้ง เรียกนุ้ย : คำถาม 5 ข้อ คำตอบล็อกไว้ แก้ข้อความได้ตรงนี้ ----------
+// ปุ่มท้ายคำตอบ: [ข้อความ, ลิงก์ หรือชื่อห้องที่จะพาไป]
+const HELLO='สวัสดีค่ะ นุ้ยได้ยินเสียงระฆังแล้ว\nยินดีต้อนรับสู่เมืองของนุ้ยนะคะ อยากถามเรื่องไหน แตะได้เลยค่ะ';
+const QA=[
+ ['นุ้ยเป็นใคร ทำช่องเกี่ยวกับอะไร','นุ้ยทำงานโรงพยาบาลมา 18 ปี แล้วออกมาทำธุรกิจคนเดียวค่ะ ช่องนี้แบ่งปันเรื่องที่นุ้ยทำจริง ทั้งการทำงานคนเดียว วิธีใช้ AI เป็นเครื่องมือ อาหารวีแกน และการดูแลใจ',[['ดูช่อง YouTube',YT]]],
+ ['อยากเริ่มธุรกิจคนเดียว เริ่มตรงไหนดี','เริ่มจากจดสิ่งที่เราทำได้ และสิ่งที่คนชอบมาขอให้ช่วยค่ะ เลือกมาแค่ 1 อย่าง แล้วลองช่วยคนจริงสัก 1 คนก่อน ยังไม่ต้องรีบลาออกนะคะ',[['ดูคลิป 5 ข้อก่อนลาออก','https://youtu.be/0m7mcEMu6zk']]],
+ ['เครียด ใจไม่นิ่ง ทำยังไงดี','หายใจช้าๆ สัก 3 ครั้งก่อนนะคะ แล้วลองเดินไปที่สภาใจนิ่ง มี 5 ขั้นให้ทำตามได้เลย\n\nนุ้ยเป็นเพียงผู้แบ่งปัน ไม่ใช่ผู้เชี่ยวชาญ ถ้ารู้สึกไม่ไหว โทรสายด่วนสุขภาพจิต 1323 ได้ตลอด 24 ชั่วโมงค่ะ',[['พาไปสภาใจนิ่ง','calm']]],
+ ['อยากลองกินวีแกน เริ่มยังไง','เริ่มวันละ 1 มื้อก็ได้ค่ะ เอาเมนูที่ชอบอยู่แล้ว มาเปลี่ยนเนื้อสัตว์เป็นเต้าหู้ เห็ด หรือถั่ว นุ้ยกินวีแกนมา 20 ปี ก็ทำเมนูง่ายๆ แบบนี้ค่ะ\n\nวันนี้ครัวเปิดของเราทำ{menu}',[['พาไปครัวเปิด','open']]],
+ ['มีอีบุ๊กอะไรบ้าง','มี 2 เล่มค่ะ เล่มทำสติ๊กเกอร์ไลน์ กับ Claude Design 101 สำหรับคนที่อยากลงมือทำสินค้าชิ้นแรก กดดูรายละเอียดก่อนได้เลยค่ะ',[['อีบุ๊กสติ๊กเกอร์ไลน์','https://nuijanya.github.io/sticker/'],['Claude Design 101','https://nuijanya.github.io/claude/']]]];
+let ac=null,beat=0,hushed=false,after=null;
+// เสียงขันทิเบตสังเคราะห์เอง: หลายความถี่ค่อยๆ จางใน 6 วินาที
+function ding(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const n=ac.currentTime;[[196,.3,6],[197.3,.22,6],[531,.13,4.2],[533.5,.09,4],[1010,.05,2.2],[1640,.025,1]].forEach(([f,v,d])=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f;a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(v,n+.012);a.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(a).connect(ac.destination);o.start(n);o.stop(n+d)})}catch(e){}}
+const beats=()=>[...$('beats').children].forEach((e,i)=>e.className=i<beat?'on':'');
+$('gong').onclick=()=>{ding();const b=$('gong');b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),1900);if(beat>=3)return;beat++;beats();$('bcount').textContent=beat<3?`เคาะแล้ว ${beat} ครั้ง อีก ${3-beat} ครั้ง`:'ครบ 3 ครั้งแล้ว กดเรียกนุ้ยได้เลย';$('cn').disabled=beat<3};
+$('call').onclick=()=>{endTour();beat=0;beats();$('bcount').textContent='แตะที่ระฆังได้เลย';$('cn').disabled=true;$('abell').hidden=false;$('achat').hidden=true;hushed=snd;if(snd)$('snd').click();$('ask').showModal();$('gong').focus()};
+const bubble=(w,me)=>{const p=document.createElement('p');p.textContent=w;if(me)p.className='me';$('alog').append(p);return p};
+$('cn').onclick=()=>{$('abell').hidden=true;$('achat').hidden=false;$('alog').innerHTML='';bubble(HELLO);$('aq').innerHTML=QA.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join('');$('ask').scrollTop=0;face();$('aname').focus({preventScroll:true})};
+// วาดตัวนุ้ยคนเดียวกับในเมืองลงวงกลม
+function face(){const m=mk({n:'นุ้ย',c:'#8db2f0',h:'#17130f',s:['']}),old=g;Object.assign(m,{nui:1,x:0,y:0,f:1,mv:0,ph:0,q:[],vr:1,k:SK[0]});g=$('ava').getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,152,152);g.setTransform(3.4,0,0,3.4,76,165);try{man(m)}finally{g=old}}
+$('aq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[q,a,to]=QA[b.dataset.i],top=bubble(q,1);bubble(a.replace('{menu}',today()));const d=document.createElement('div');d.className='do';for(const[w,k]of to){const x=document.createElement(K[k]?'button':'a');x.textContent=w;if(K[k])x.onclick=()=>{after=()=>{zoomed=true;zoom=Math.max(zoom,1.9);choose(k,1)};$('ask').close()};else{x.href=k;x.target='_blank';x.rel='noopener'}d.append(x)}$('alog').append(d);b.remove();top.tabIndex=-1;top.focus({preventScroll:true});top.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})};
+$('tell').href=YT;$('ax').onclick=()=>$('ask').close();$('ask').onclose=()=>{if(hushed&&!snd)$('snd').click();hushed=false;const f=after;after=null;if(f)f()};
+$('gotour').onclick=()=>{after=()=>stop(0);$('ask').close()};
+// ---------- ไกด์พาชมเมือง ----------
+const GSAY=['ยินดีต้อนรับค่ะ เริ่มที่บ้านนุ้ย ใจกลางเมือง','ที่นี่คือสตูดิโอ นุ้ยทำคลิปแบ่งปันที่นี่ค่ะ','ร้านอีบุ๊ก แวะเลือกดูได้ตามสบายค่ะ','ครัวเปิดวีแกน เมนูเปลี่ยนทุกวันค่ะ','สถานปฏิบัติธรรม เดินเบาๆ นะคะ','อุทยานเหลียนฮวา นั่งพักริมน้ำได้เลยค่ะ','สุดท้ายคือสภาใจนิ่ง ที่พักใจของทุกคนค่ะ'];
+const STOPS=['home','studio','shop','open','temple','lake','calm'];let was=null;
+function stop(i){if(trail)$('follow').click();if(!GUIDE){GUIDE=mk({n:'ไกด์',c:'#2fa39a',h:'#3b2a1f',long:1,s:['']});GUIDE.vr=1}if(!touring)was=[zoom,zoomed];
+ const k=STOPS[i],[X,Y]=lot(Math.max(0,lay.indexOf(k)));touring=0;hush();choose(k);[GUIDE.x,GUIDE.y]=k=='temple'?[TX+5.8,-2.4]:k=='lake'?[EX(4.5),EY(9.7)]:k=='calm'?[GX+2.6,GY+.4]:[X+4.6,Y+6.5];Object.assign(GUIDE,{f:-1,mv:0,say:GSAY[i],st:9});touring=i+1;
+ zoomed=true;zoom=W<760?Math.max(was[0],3.3):1.9;goal=P(GUIDE.x-(k=='calm'?3:1.6),GUIDE.y-(k=='calm'?0:2.6),1.2);if(W<760)goal[1]+=60/S();const c=document.querySelector('#card');if(c)c.hidden=true;
+ $('tour').hidden=false;$('tname').textContent=`ไกด์พาชมเมือง ${i+1}/${STOPS.length}: ${nm(k)}`;$('tsay').textContent=GSAY[i];$('tnext').textContent=i<STOPS.length-1?'ไปต่อ':'จบทัวร์';$('stage').scrollIntoView({block:'nearest'});utter(GUIDE,GSAY[i],1)}
+function endTour(){if(!touring)return;touring=0;$('tour').hidden=true;hush();[zoom,zoomed]=was;goal=HOME()}
+$('tnext').onclick=()=>touring&&touring<STOPS.length?stop(touring):endTour();$('tx').onclick=endTour;
+const choose0=choose;choose=(k,m)=>{if(touring){endTour();goal=null}choose0(k,m)};
 $('mus').onclick=()=>music(!mus);
 $('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd);$('snd').textContent=snd?'ปิดเสียงพูด':'เปิดเสียงพูด';if(!snd)return hush();const p=ppl.find(p=>p.nui);p.say=p.s[0];p.st=3.2;p.nx=20;utter(p,p.say,1)};
-$('follow').onclick=()=>{trail=!trail;$('follow').setAttribute('aria-pressed',trail);zoomed=true;zoom=trail?Math.max(zoom,2.2):(W<760?1+(760-W)/230:1);goal=trail?null:[30,215]};
+$('follow').onclick=()=>{trail=!trail;$('follow').setAttribute('aria-pressed',trail);zoomed=true;zoom=trail?Math.max(zoom,2.2):(W<760?1+(760-W)/230:1);goal=trail?null:HOME()};
 $('play').hidden=run;
 const pl=()=>$('play').textContent=run?'หยุดเดิน':'เดินต่อ';$('play').onclick=()=>{run=!run;pl()};
 const sk=()=>[...$('sky').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==sky));$('sky').onclick=e=>{if(e.target.dataset.s){sky=+e.target.dataset.s;sk()}};
@@ -514,13 +769,13 @@ cv.onpointerup=e=>{const d=dr;dr=null;if(!d||d[2]>8)return;
  const p=[...MAS,...ppl].find(p=>{if(p.hid)return 0;const[a,b]=toS(p.x,p.y,.8);return Math.hypot(a-x,b-y)<16*Math.max(1,S())});if(p){met();if(p.chat||talkTo(p))return;if(chat&&snd)bye();p.say=pick(p.s);p.st=3.2;p.nx=20;utter(p,p.say,1);return}
  const a=((x-W/2)/S()+cam[0])/24,B0=((y-H/2)/S()+cam[1]);
  const hit=(u,v,n,h)=>{for(let z=0;z<=h;z+=.4){const b=(B0+z*24)/12,X=(a+b)/2,Y=(b-a)/2;if(X>=u&&X<=u+n&&Y>=v&&Y<=v+n)return 1}};
- const i=[8,7,5,6,4,2,3,1,0].find(i=>hit(...lot(i),6,isOpen(lay[i])?0:K[lay[i]].h+1));if(i>=0)choose(lay[i]);else if(hit(TX,TY,10,4))choose('temple');else if(hit(LX,LY,10.8,1))choose('lake')};
+ const i=[8,7,5,6,4,2,3,1,0].find(i=>hit(...lot(i),6,isOpen(lay[i])?0:K[lay[i]].h+1));if(i>=0)choose(lay[i]);else if(hit(TX,TY,10,4))choose('temple');else if(hit(LX,LY,10.8,1))choose('lake');else if(hit(CX,CY,10,3)||hit(GX,GY-2,4.2,1.5)||hit(WA,GY-1,2,1.5)||hit(WA+2,GY-1,2,1.5)||hit(WA+4,GY-1,2,1.5)||hit(WA+6,GY-1,2,1.5))choose('calm')};
 
 
 ppl=TEAM.map(mk);crowd(18);for(let i=0;i<1200;i++)ppl.forEach(p=>p.nui||step(p,.05));ppl.forEach(p=>{p.st=0});
-build();panel();pl();sk();size();const ro=new ResizeObserver(size);ro.observe(cv);requestAnimationFrame(loop);
+build();panel();pl();sk();size();cam=HOME();const ro=new ResizeObserver(size);ro.observe(cv);requestAnimationFrame(loop);
 }
 </script>
 </body>
 </html>
-<!-- 2026-12-31 13:36 -->
+<!-- 2026-12-31 23:45 -->
