@@ -2,14 +2,15 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<!-- Google Analytics -->
+<!-- Google Analytics: เริ่มนับหลังผู้ชมกดยอมรับเท่านั้น -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
-const ga=n=>{try{gtag('event',n)}catch(e){}};
-gtag('js',new Date());
-// หน้าแนวนอนเป็นหน้าเมืองซ้อนอยู่ข้างใน จึงไม่นับเป็นการเข้าชมซ้ำ · ปิดข้อมูลโฆษณา
-gtag('config','G-VR8839RGS4',{send_page_view:window.top===window,page_location:location.href.split('#')[0],allow_google_signals:false,allow_ad_personalization_signals:false});
-if(location.hostname==='nuijanya.github.io'){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-VR8839RGS4';document.head.append(s)}
+const GID='G-VR8839RGS4';let gaOn=false;const ga=n=>{if(gaOn)gtag('event',n)};
+const ckGet=()=>{try{return localStorage.getItem('city-cookie')}catch(e){return null}};
+const gaStart=()=>{if(gaOn)return;gaOn=true;window['ga-disable-'+GID]=false;if(window.gaInit)return;window.gaInit=1;gtag('js',new Date());
+gtag('config',GID,{send_page_view:window.top===window,page_location:location.href.split('#')[0],allow_google_signals:false,allow_ad_personalization_signals:false});
+if(location.hostname==='nuijanya.github.io'){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GID;document.head.append(s)}};
+const gaStop=()=>{gaOn=false;window['ga-disable-'+GID]=true;document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>/^_ga/.test(n)).forEach(n=>['','; domain='+location.hostname].forEach(d=>document.cookie=n+'=; max-age=0; path=/'+d))};
 document.addEventListener('click',e=>{const c=s=>e.target.closest&&e.target.closest(s);if(c('#tmg .go'))ga('magic_box_spin');else if(c('#tlk a'))ga('contact_click');else if(c('#tmg a'))ga('home_idea_click')},true);
 </script>
 <title>เมืองบริหารแบบโซโล่</title>
@@ -225,6 +226,10 @@ footer{color:#fff;text-align:center;padding:14px 16px 24px;font-size:15px}
 #wel{left:10px;bottom:10px;transform:none;width:min(330px,52vw);padding:12px 14px}#wel h2{font-size:18px}#wel p{font-size:15px;margin:2px 0 8px}#wel button{font-size:17px;min-height:48px;padding:5px 10px}#wel button+button{margin-top:8px}
 }
 /*ux-end*/
+/* แถบขออนุญาตคุกกี้: สูงเท่าแถบชื่ออาคารด้านล่าง ไม่บังปุ่มเลือกเส้นทาง */
+#ck{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;justify-content:center;min-height:66px;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#fff8e6;border-top:3px solid var(--sun)}
+#ck[hidden],body:has(>#lf) #ck{display:none}#ck span{display:inline-block}#ck p{font-size:15px;line-height:1.35;max-width:420px}#ck button{flex:none;font-size:15px;min-height:44px;padding:8px 12px;white-space:nowrap}
+footer .ckb{min-height:44px;padding:4px 8px;margin:0;border:0;background:none;color:inherit;font-size:14px;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -273,7 +278,12 @@ footer{color:#fff;text-align:center;padding:14px 16px 24px;font-size:15px}
   </div><div id="nav"><button id="tl" aria-label="เลื่อนดูอาคารทางซ้าย">‹</button><div class="scroll" id="tabs"></div><button id="tr" aria-label="เลื่อนดูอาคารทางขวา">›</button><button id="more" aria-expanded="false" aria-controls="opts">ฤดู เพลง เสียง</button></div>
 </div></div>
 
-<footer>© นุ้ย Nuisolopreneur · บริหารแบบโซโล่<br>ห้ามนำไปใช้ต่อโดยไม่ได้รับอนุญาต<br><small>เนื้อหาเรื่องการดูแลใจเป็นการแบ่งปันเท่านั้น นุ้ยไม่ใช่อาจารย์ทางธรรม อาจารย์ในเมืองเป็นตัวละครสมมติ</small><br><small>เว็บนี้ใช้ Google Analytics และคุกกี้ เพื่อนับจำนวนผู้เข้าชม</small></footer>
+<div id="ck" role="region" aria-label="ขออนุญาตใช้คุกกี้" hidden><p><span>ขอใช้คุกกี้นับจำนวน</span><span>ผู้เข้าชมได้ไหมคะ</span></p><button data-c="no">ไม่ยอมรับ</button><button data-c="yes">ยอมรับ</button></div>
+<script>{const k=document.getElementById('ck'),use=v=>{k.hidden=!!v;v==='yes'?gaStart():gaStop()};use(ckGet());
+k.onclick=e=>{const v=e.target.dataset.c;if(!v)return;try{localStorage.setItem('city-cookie',v)}catch(x){}use(v)};
+addEventListener('storage',e=>{if(e.key==='city-cookie')use(e.newValue)});
+document.addEventListener('click',e=>{if(e.target.classList.contains('ckb'))k.hidden=false})}</script>
+<footer>© นุ้ย Nuisolopreneur · บริหารแบบโซโล่<br>ห้ามนำไปใช้ต่อโดยไม่ได้รับอนุญาต<br><small>เนื้อหาเรื่องการดูแลใจเป็นการแบ่งปันเท่านั้น นุ้ยไม่ใช่อาจารย์ทางธรรม อาจารย์ในเมืองเป็นตัวละครสมมติ</small><br><small>เว็บนี้ใช้ Google Analytics และคุกกี้ เพื่อนับจำนวนผู้เข้าชม เมื่อคุณกดยอมรับเท่านั้น</small><br><button class="ckb">เปลี่ยนการตั้งค่าคุกกี้</button></footer>
 
 <script src="tour.js?v=d039341f"></script>
 <script>
