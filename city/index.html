@@ -285,7 +285,7 @@ addEventListener('storage',e=>{if(e.key==='city-cookie')use(e.newValue)});
 document.addEventListener('click',e=>{if(e.target.classList.contains('ckb'))k.hidden=false})}</script>
 <footer>© นุ้ย Nuisolopreneur · บริหารแบบโซโล่<br>ห้ามนำไปใช้ต่อโดยไม่ได้รับอนุญาต<br><small>เนื้อหาเรื่องการดูแลใจเป็นการแบ่งปันเท่านั้น นุ้ยไม่ใช่อาจารย์ทางธรรม อาจารย์ในเมืองเป็นตัวละครสมมติ</small><br><small>เว็บนี้ใช้ Google Analytics และคุกกี้ เพื่อนับจำนวนผู้เข้าชม เมื่อคุณกดยอมรับเท่านั้น</small><br><button class="ckb">เปลี่ยนการตั้งค่าคุกกี้</button></footer>
 
-<script src="tour.js?v=d039341f"></script>
+<script src="tour.js?v=292490c0"></script>
 <script>
 {
 let $=i=>document.getElementById(i), cv=$('c'), g=cv.getContext('2d'), R=Math.random, pick=a=>a[R()*a.length|0];
@@ -961,7 +961,7 @@ const moreB=document.querySelector('#more'),opts=on=>{if(!moreB)return;$('bar').
 const choose0=choose;choose=(k,m)=>{opts(false);if(bare)whole(0);if(touring){endTour();goal=null}choose0(k,m);seeTab();zoomIn(k)};
 // เดินเข้าไปข้างในแบบ 360 องศา (tour.js)
 const been=new Set(),last12=()=>Object.keys(K).every(k=>k=='sala'||been.has(k));let led=false;
-const inOpts=k=>({name:nm(k),link:k=='sala'?K[k].l:k=='seminar'?['ติดต่อนุ้ยที่หน้าช่อง','https://www.youtube.com/@Nuisolopreneur']:null,season,sky,still,menu:today(),EMI,FIVE,man:(c,p)=>{const old=g;g=c;g.save();g.translate(85,p.sit?196:224);g.scale(4.35,4.35);try{man(p)}finally{g.restore();g=old}},done:()=>{inside=0;if(hushed&&!snd)$('snd').click();hushed=false;been.add(k);if(!led&&k!='sala'&&last12()){led=true;choose('sala',1);$('rtext').textContent='ชมครบ 12 ที่แล้วค่ะ ที่สุดท้ายอยู่ปลายสะพานทอง\n\n'+K.sala.t}else{aft();zoomIn(sel)}$('walk').focus({preventScroll:true})}});
+const inOpts=k=>({name:nm(k),link:k=='sala'?K[k].l:k=='seminar'?['คุยงานกับนุ้ยเป็นการส่วนตัว','https://docs.google.com/forms/d/1OGWDj33aB8E1kEOE0kBgsmxVDxcKEjU4cC2Hw9HCXfU/viewform']:null,season,sky,still,menu:today(),EMI,FIVE,man:(c,p)=>{const old=g;g=c;g.save();g.translate(85,p.sit?196:224);g.scale(4.35,4.35);try{man(p)}finally{g.restore();g=old}},done:()=>{inside=0;if(hushed&&!snd)$('snd').click();hushed=false;been.add(k);if(!led&&k!='sala'&&last12()){led=true;choose('sala',1);$('rtext').textContent='ชมครบ 12 ที่แล้วค่ะ ที่สุดท้ายอยู่ปลายสะพานทอง\n\n'+K.sala.t}else{aft();zoomIn(sel)}$('walk').focus({preventScroll:true})}});
 $('walk').onclick=()=>{hushed=snd;if(snd)$('snd').click();const k=sel;zgo=Math.min(4.5,zoom*1.7);setTimeout(()=>{inside=1;ga('enter_'+k);if(!Tour.open(k,inOpts(k))){inside=0;$('walk').textContent='เครื่องนี้เปิดภาพสามมิติไม่ได้';$('walk').disabled=true}},still?0:420)};
 Tour.opts=inOpts;
 // ปุ่มใหญ่กลางจอ: ยังไม่เลือกอาคาร = เปิดรายชื่อ, เลือกแล้ว = เข้าไปเลย
